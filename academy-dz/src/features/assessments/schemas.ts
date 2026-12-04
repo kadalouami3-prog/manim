@@ -127,7 +127,7 @@ const optionalInt = (min: number, max: number) =>
     });
 
 /** datetime-local value ("2026-12-04T10:30") interpreted in Algeria (UTC+1, no DST). */
-const optionalDateTime = z
+export const optionalDateTime = z
   .string()
   .trim()
   .transform((v, ctx) => {

@@ -253,7 +253,12 @@
       "catalog": "Browse courses",
       "questions": "Question bank",
       "questionsShort": "Questions",
-      "results": "My results"
+      "results": "My results",
+      "achievements": "Achievements & challenges",
+      "achievementsShort": "Badges",
+      "leaderboard": "Leaderboard",
+      "leaderboardShort": "Ranking",
+      "challenges": "Weekly challenges"
     },
     "account": "My account",
     "student": {
@@ -268,7 +273,13 @@
       "levelMissingAction": "Set my level",
       "yourLevel": "Your level: {level}",
       "emptyTitle": "No activity yet",
-      "emptyText": "Your progress in lessons, exercises and tests will appear here as soon as you start learning."
+      "emptyText": "Your progress in lessons, exercises and tests will appear here as soon as you start learning.",
+      "continue": "Pick up where you left off",
+      "resumeAt": "at {time}",
+      "week": "Your last 7 days",
+      "weekChartLabel": "Points earned on each of the last 7 days",
+      "dayTooltip": "{day}: {points} points, {lessons} lessons completed",
+      "weekSummary": "{points} points this week, active on {days} of 7 days"
     },
     "teacher": {
       "title": "Teacher dashboard",
@@ -1088,5 +1099,112 @@
     "timerWarning": "The timer ({count} min) starts when you click and keeps running if you leave. Your answers save automatically.",
     "previous": "Your previous attempts",
     "viewResult": "View result"
+  },
+  "video": {
+    "completed": "Lesson completed by watching the video 🎉",
+    "resumed": "Resuming the video at {time}.",
+    "restart": "Start from the beginning"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Results, achievements, payments and course reviews.",
+    "bellUnread": "Notifications: {count} unread",
+    "markAll": "Mark all as read",
+    "error": "Couldn’t update notifications. Try again.",
+    "new": "New",
+    "delete": "Delete notification",
+    "empty": "No notifications",
+    "emptyText": "Your exam results and new achievements will show up here.",
+    "kinds": {
+      "achievement": "Achievement",
+      "challenge": "Challenge",
+      "exam_results": "Exam results",
+      "payment": "Payment",
+      "message": "Message",
+      "course_approved": "Course approved",
+      "course_rejected": "Course needs changes",
+      "other": "Notification"
+    }
+  },
+  "challenges": {
+    "title": "Current challenges",
+    "none": "No challenges running for your level right now.",
+    "metrics": {
+      "lessons_completed": "{done} of {target} lessons completed",
+      "exercises_attempted": "{done} of {target} exercises tried",
+      "exams_submitted": "{done} of {target} exams submitted",
+      "points_earned": "{done} of {target} points"
+    },
+    "done": "Challenge done (+{points} pts)",
+    "endsAt": "Ends {date} · +{points} pts"
+  },
+  "achievements": {
+    "title": "Achievements & challenges",
+    "subtitle": "You’ve earned {earned} of {total} achievements.",
+    "badges": "Achievements",
+    "earnedOn": "Earned on {date}",
+    "pointsShort": "pts"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "subtitle": "Ranked by points earned from lessons, exercises and exams.",
+    "period": "Period",
+    "scope": "Scope",
+    "periods": {
+      "week": "This week",
+      "month": "This month",
+      "all": "All time"
+    },
+    "myLevel": "My level",
+    "allLevels": "All levels",
+    "privacy": {
+      "public": "Other students see your name on the leaderboard.",
+      "anonymous": "Others see you under a pseudonym; only you see your name.",
+      "hidden": "You’re hidden from the leaderboard."
+    },
+    "changePrivacy": "Change privacy",
+    "empty": "No ranking yet",
+    "emptyText": "Complete a lesson or an exercise to top the board.",
+    "you": "you"
+  },
+  "adminChallenges": {
+    "title": "Weekly challenges",
+    "subtitle": "Challenges with point rewards, counted automatically from student activity.",
+    "new": "New challenge",
+    "list": "All challenges",
+    "empty": "No challenges yet.",
+    "running": "Running",
+    "ended": "Ended",
+    "scheduled": "Scheduled",
+    "inactive": "Disabled",
+    "allLevels": "All levels",
+    "completions": "Completed by {count} students",
+    "metrics": {
+      "lessons_completed": "Lessons completed",
+      "exercises_attempted": "Exercises tried",
+      "exams_submitted": "Exams submitted",
+      "points_earned": "Points earned"
+    },
+    "fields": {
+      "title": "Challenge title",
+      "description": "Description",
+      "metric": "What counts",
+      "level": "Level",
+      "target": "Target",
+      "reward": "Reward (points)",
+      "startsAt": "Starts (Algeria time)",
+      "endsAt": "Ends (Algeria time)"
+    },
+    "optional": "optional",
+    "create": "Create challenge",
+    "created": "Challenge created.",
+    "active": "Active",
+    "delete": "Delete challenge {title}",
+    "confirmDelete": "Delete this challenge for good? Its completion list goes too (points already awarded stay).",
+    "errors": {
+      "order": "The end must be after the start.",
+      "invalid": "Check this field.",
+      "save": "Couldn’t save. Try again."
+    }
   }
 }

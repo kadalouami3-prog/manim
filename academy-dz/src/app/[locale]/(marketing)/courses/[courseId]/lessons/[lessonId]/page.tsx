@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, FileText, Link2, Lock } from "luci
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { RichText } from "@/components/content/rich-text";
+import { LessonVideo } from "@/components/content/lesson-video";
 import { VideoEmbed } from "@/components/content/video-embed";
 import { CompleteLessonButton } from "@/components/courses/learning-buttons";
 import { Alert } from "@/components/ui/alert";
@@ -14,6 +15,7 @@ import { getViewer } from "@/lib/auth/session";
 import { getCourseView, getCourseViewAsViewer, type CourseView } from "@/lib/data/courses";
 import { createClient } from "@/lib/supabase/server";
 import { cn, formatNumber } from "@/lib/utils";
+import { resumePoint } from "@/lib/video-tracking";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -39,7 +41,7 @@ async function LessonView({ params }: { params: Promise<{ courseId: string; less
   const lesson = view.lessons[index];
 
   const supabase = await createClient();
-  const [{ data: content }, { data: canView }, { data: canAccess }, { data: resources }, progress, t, locale] = await Promise.all([
+  const [{ data: content }, { data: canView }, { data: canAccess }, { data: resources }, progress, { data: here }, t, locale] = await Promise.all([
     supabase.from("lesson_contents").select("body, video_provider, video_ref").eq("lesson_id", lessonId).maybeSingle(),
     supabase.rpc("can_view_lesson_content", { _lesson_id: lessonId }),
     supabase.rpc("can_access_course", { _course_id: courseId }),
@@ -47,6 +49,9 @@ async function LessonView({ params }: { params: Promise<{ courseId: string; less
     viewer
       ? supabase.from("lesson_progress").select("lesson_id").eq("course_id", courseId).eq("student_id", viewer.id).eq("status", "completed")
       : Promise.resolve({ data: [] as { lesson_id: string }[] }),
+    viewer
+      ? supabase.from("lesson_progress").select("position_seconds").eq("student_id", viewer.id).eq("lesson_id", lessonId).maybeSingle()
+      : Promise.resolve({ data: null }),
     getTranslations(),
     getLocale(),
   ]);
@@ -117,7 +122,20 @@ async function LessonView({ params }: { params: Promise<{ courseId: string; less
             </div>
           ) : (
             <div className="mt-6 flex flex-col gap-6">
-              {content?.video_provider && content.video_ref ? <VideoEmbed provider={content.video_provider} videoRef={content.video_ref} title={lesson.title} /> : null}
+              {content?.video_provider && content.video_ref ? (
+                viewer ? (
+                  <LessonVideo
+                    provider={content.video_provider}
+                    videoRef={content.video_ref}
+                    title={lesson.title}
+                    courseId={courseId}
+                    lessonId={lessonId}
+                    start={resumePoint(here?.position_seconds ?? 0, lesson.duration_seconds)}
+                  />
+                ) : (
+                  <VideoEmbed provider={content.video_provider} videoRef={content.video_ref} title={lesson.title} />
+                )
+              ) : null}
               {content?.body ? <RichText source={content.body} className="text-[17px]" /> : null}
               {resources && resources.length > 0 ? (
                 <section aria-labelledby="lesson-files" className="rounded-2xl border bg-card p-4">

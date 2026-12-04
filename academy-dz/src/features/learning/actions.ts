@@ -48,3 +48,34 @@ export async function completeLessonAction(courseId: string, lessonId: string): 
   updateTag(`learner:${viewer.id}`);
   return { ok: true };
 }
+
+export type VideoProgressResult =
+  | { ok: true; completed: boolean; newlyCompleted: boolean }
+  | { ok: false; error: "auth" | "denied" | "error" };
+
+/**
+ * Reports the resume position and the seconds watched since the last report.
+ * The database caps watched time by real time and completes the lesson after
+ * 90% of its duration (points are awarded by triggers, once).
+ */
+export async function saveVideoProgressAction(courseId: string, lessonId: string, position: number, watched: number): Promise<VideoProgressResult> {
+  const viewer = await getViewer();
+  if (!viewer || viewer.status !== "active") return { ok: false, error: "auth" };
+  if (!uuid.safeParse(courseId).success || !uuid.safeParse(lessonId).success) return { ok: false, error: "error" };
+  const nums = z.object({ position: z.number().min(0).max(86400), watched: z.number().min(0).max(3600) });
+  const parsed = nums.safeParse({ position, watched });
+  if (!parsed.success) return { ok: false, error: "error" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("save_video_progress", {
+    _lesson_id: lessonId,
+    _position: Math.floor(parsed.data.position),
+    _watched: Math.floor(parsed.data.watched),
+  });
+  if (error) return { ok: false, error: error.code === "42501" ? "denied" : "error" };
+  const result = data as { completed: boolean; newly_completed: boolean };
+  if (result.newly_completed) {
+    await supabase.rpc("enroll_in_course", { _course_id: courseId });
+    updateTag(`learner:${viewer.id}`);
+  }
+  return { ok: true, completed: result.completed, newlyCompleted: result.newly_completed };
+}

@@ -253,7 +253,12 @@
       "catalog": "Catalogue",
       "questions": "Banque de questions",
       "questionsShort": "Questions",
-      "results": "Mes résultats"
+      "results": "Mes résultats",
+      "achievements": "Badges et défis",
+      "achievementsShort": "Badges",
+      "leaderboard": "Classement",
+      "leaderboardShort": "Classement",
+      "challenges": "Défis hebdomadaires"
     },
     "account": "Mon compte",
     "student": {
@@ -268,7 +273,13 @@
       "levelMissingAction": "Indiquer mon niveau",
       "yourLevel": "Votre niveau : {level}",
       "emptyTitle": "Aucune activité pour l'instant",
-      "emptyText": "Votre progression dans les leçons, exercices et tests apparaîtra ici dès que vous commencerez."
+      "emptyText": "Votre progression dans les leçons, exercices et tests apparaîtra ici dès que vous commencerez.",
+      "continue": "Reprendre là où vous en étiez",
+      "resumeAt": "à {time}",
+      "week": "Votre activité sur 7 jours",
+      "weekChartLabel": "Points gagnés chacun des 7 derniers jours",
+      "dayTooltip": "{day} : {points} points, {lessons} leçon(s) terminée(s)",
+      "weekSummary": "{points} points cette semaine, actif {days} jour(s) sur 7"
     },
     "teacher": {
       "title": "Tableau de bord enseignant",
@@ -1088,5 +1099,112 @@
     "timerWarning": "Le minuteur ({count} min) démarre au clic et ne s’arrête pas si vous quittez la page. Vos réponses sont enregistrées automatiquement.",
     "previous": "Vos tentatives précédentes",
     "viewResult": "Voir le résultat"
+  },
+  "video": {
+    "completed": "Leçon terminée en regardant la vidéo 🎉",
+    "resumed": "La vidéo reprend à {time}.",
+    "restart": "Recommencer depuis le début"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Résultats, badges, paiements et validation des cours.",
+    "bellUnread": "Notifications : {count} non lue(s)",
+    "markAll": "Tout marquer comme lu",
+    "error": "Impossible de mettre à jour les notifications. Réessayez.",
+    "new": "Nouveau",
+    "delete": "Supprimer la notification",
+    "empty": "Aucune notification",
+    "emptyText": "Vos résultats d’examens et nouveaux badges apparaîtront ici.",
+    "kinds": {
+      "achievement": "Badge",
+      "challenge": "Défi",
+      "exam_results": "Résultats d’examen",
+      "payment": "Paiement",
+      "message": "Message",
+      "course_approved": "Cours validé",
+      "course_rejected": "Cours à corriger",
+      "other": "Notification"
+    }
+  },
+  "challenges": {
+    "title": "Défis en cours",
+    "none": "Aucun défi en cours pour votre niveau.",
+    "metrics": {
+      "lessons_completed": "{done} / {target} leçons terminées",
+      "exercises_attempted": "{done} / {target} exercices travaillés",
+      "exams_submitted": "{done} / {target} examens rendus",
+      "points_earned": "{done} / {target} points"
+    },
+    "done": "Défi réussi (+{points} pts)",
+    "endsAt": "Fin le {date} · +{points} pts"
+  },
+  "achievements": {
+    "title": "Badges et défis",
+    "subtitle": "{earned} badge(s) obtenu(s) sur {total}.",
+    "badges": "Badges",
+    "earnedOn": "Obtenu le {date}",
+    "pointsShort": "pts"
+  },
+  "leaderboard": {
+    "title": "Classement",
+    "subtitle": "Classement selon les points gagnés en leçons, exercices et examens.",
+    "period": "Période",
+    "scope": "Portée",
+    "periods": {
+      "week": "Cette semaine",
+      "month": "Ce mois-ci",
+      "all": "Depuis le début"
+    },
+    "myLevel": "Mon niveau",
+    "allLevels": "Tous les niveaux",
+    "privacy": {
+      "public": "Votre nom est visible des autres élèves dans le classement.",
+      "anonymous": "Les autres vous voient sous un pseudonyme ; vous seul voyez votre nom.",
+      "hidden": "Vous êtes masqué du classement."
+    },
+    "changePrivacy": "Modifier la confidentialité",
+    "empty": "Pas encore de classement",
+    "emptyText": "Terminez une leçon ou un exercice pour ouvrir le classement.",
+    "you": "vous"
+  },
+  "adminChallenges": {
+    "title": "Défis hebdomadaires",
+    "subtitle": "Des défis récompensés en points, comptés automatiquement à partir de l’activité des élèves.",
+    "new": "Nouveau défi",
+    "list": "Tous les défis",
+    "empty": "Aucun défi pour l’instant.",
+    "running": "En cours",
+    "ended": "Terminé",
+    "scheduled": "Programmé",
+    "inactive": "Désactivé",
+    "allLevels": "Tous les niveaux",
+    "completions": "Réussi par {count} élève(s)",
+    "metrics": {
+      "lessons_completed": "Leçons terminées",
+      "exercises_attempted": "Exercices travaillés",
+      "exams_submitted": "Examens rendus",
+      "points_earned": "Points gagnés"
+    },
+    "fields": {
+      "title": "Titre du défi",
+      "description": "Description",
+      "metric": "Ce qui compte",
+      "level": "Niveau",
+      "target": "Objectif",
+      "reward": "Récompense (points)",
+      "startsAt": "Début (heure d’Algérie)",
+      "endsAt": "Fin (heure d’Algérie)"
+    },
+    "optional": "facultatif",
+    "create": "Créer le défi",
+    "created": "Défi créé.",
+    "active": "Actif",
+    "delete": "Supprimer le défi {title}",
+    "confirmDelete": "Supprimer définitivement ce défi ? La liste des élèves qui l’ont réussi sera supprimée (les points restent acquis).",
+    "errors": {
+      "order": "La fin doit être après le début.",
+      "invalid": "Vérifiez ce champ.",
+      "save": "Enregistrement impossible. Réessayez."
+    }
   }
 }

@@ -133,6 +133,15 @@ Key safeguards (all covered by `tests/db`):
   dynamic SQL) comparing values at sample points. Teachers cannot publish
   stand-alone exams/exercises without review, and an exam's question list is
   frozen once students have attempts.
+* Engagement (`20261204101400_engagement.sql`): `save_video_progress` is the
+  only way to write watched time; it caps each report by the real time since
+  the previous one and completes a lesson after 90% of its duration.
+  Achievements and challenges are re-evaluated by a trigger on
+  `daily_activity` (every lesson, exercise, exam and point counts); each award
+  is recorded before its points so nested evaluations never double-award or
+  double-notify. `get_my_achievements` / `get_my_challenges` feed the student
+  pages; `get_leaderboard` applies the privacy choice (name, pseudonym,
+  hidden).
 * Paid lesson content (`lesson_contents`) is readable only with an active
   enrolment or a subscription that covers the course's level.
 * `verify_payment` (staff) and `confirm_provider_payment` (webhook, server
@@ -165,6 +174,9 @@ Key safeguards (all covered by `tests/db`):
   `trust: false`. Videos are stored as *provider + id* only and embedded
   through privacy-friendly URLs we build ourselves (youtube-nocookie,
   Vimeo `dnt`, Bunny Stream); the CSP only allows those frame origins.
+  The lesson player talks to them through their postMessage protocols
+  (YouTube iframe API, Vimeo player API, player.js) without loading any SDK,
+  and only accepts messages from the player's own origin and window.
 * Files: browsers upload straight to private storage buckets whose policies
   call `can_manage_course`; downloads go through `/api/resources/:id`, which
   re-checks access under RLS and redirects to a 60-second signed URL.
@@ -180,7 +192,8 @@ Key safeguards (all covered by `tests/db`):
 | 3 ✅ | Users & roles admin (search, suspend, grant roles), curriculum & chapters editor, platform settings UI, audit log viewer |
 | 4 ✅ | Course builder (sections, lessons, LaTeX editor with live preview, resources upload, review workflow), public catalogue & search |
 | 5 ✅ | Question bank (all question types), exercises with step-by-step solutions, exam engine (timer, autosave, randomization, server grading, manual grading, corrections release) |
-| 6 | Video player (YouTube/Vimeo/Bunny, resume), progress tracking, achievements, leaderboard, notifications, messaging, comments, live classes |
+| 6 ✅ | Video player (YouTube/Vimeo/Bunny, resume, watched time), progress tracking, achievements, weekly challenges, leaderboard, notifications |
+| 6b | Messaging, course comments and live classes (database ready: `communication_live` migration) |
 | 7 | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |
 | 8 | Analytics dashboards with charts, performance budget, accessibility audit, backups & restore drill |
 | 9 | Production launch checklist, final guides |

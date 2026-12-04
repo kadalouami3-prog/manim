@@ -253,7 +253,12 @@
       "catalog": "تصفح الدورات",
       "questions": "بنك الأسئلة",
       "questionsShort": "الأسئلة",
-      "results": "نتائجي"
+      "results": "نتائجي",
+      "achievements": "الإنجازات والتحديات",
+      "achievementsShort": "إنجازاتي",
+      "leaderboard": "لوحة الترتيب",
+      "leaderboardShort": "الترتيب",
+      "challenges": "التحديات الأسبوعية"
     },
     "account": "حسابي",
     "student": {
@@ -268,7 +273,13 @@
       "levelMissingAction": "حدّد مستواك",
       "yourLevel": "مستواك: {level}",
       "emptyTitle": "لا يوجد نشاط بعد",
-      "emptyText": "سيظهر هنا تقدّمك في الدروس والتمارين والاختبارات فور بدئك التعلّم."
+      "emptyText": "سيظهر هنا تقدّمك في الدروس والتمارين والاختبارات فور بدئك التعلّم.",
+      "continue": "واصل من حيث توقفت",
+      "resumeAt": "عند {time}",
+      "week": "نشاطك في آخر 7 أيام",
+      "weekChartLabel": "النقاط المكتسبة في كل يوم من آخر 7 أيام",
+      "dayTooltip": "{day}: {points} نقطة، {lessons} درس مكتمل",
+      "weekSummary": "{points} نقطة هذا الأسبوع، نشاط في {days} من 7 أيام"
     },
     "teacher": {
       "title": "لوحة الأستاذ",
@@ -1088,5 +1099,112 @@
     "timerWarning": "يبدأ العدّاد ({count} د) عند الضغط، ولا يتوقف إذا غادرت الصفحة. تُحفظ إجاباتك تلقائيًا.",
     "previous": "محاولاتك السابقة",
     "viewResult": "عرض النتيجة"
+  },
+  "video": {
+    "completed": "أكملت الدرس بمشاهدة الفيديو 🎉",
+    "resumed": "يستأنف الفيديو من {time}.",
+    "restart": "ابدأ من البداية"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "subtitle": "نتائج الاختبارات، الإنجازات، الدفع ومراجعة الدورات.",
+    "bellUnread": "الإشعارات: {count} غير مقروءة",
+    "markAll": "تعليم الكل كمقروء",
+    "error": "تعذر تحديث الإشعارات. حاول مرة أخرى.",
+    "new": "جديد",
+    "delete": "حذف الإشعار",
+    "empty": "لا توجد إشعارات",
+    "emptyText": "ستجد هنا نتائج اختباراتك وإنجازاتك الجديدة.",
+    "kinds": {
+      "achievement": "إنجاز",
+      "challenge": "تحدٍّ",
+      "exam_results": "نتائج اختبار",
+      "payment": "الدفع",
+      "message": "رسالة",
+      "course_approved": "قبول دورة",
+      "course_rejected": "دورة تحتاج تعديلًا",
+      "other": "إشعار"
+    }
+  },
+  "challenges": {
+    "title": "التحديات الجارية",
+    "none": "لا توجد تحديات جارية لمستواك حاليًا.",
+    "metrics": {
+      "lessons_completed": "{done} من {target} دروس مكتملة",
+      "exercises_attempted": "{done} من {target} تمارين",
+      "exams_submitted": "{done} من {target} اختبارات مسلَّمة",
+      "points_earned": "{done} من {target} نقطة"
+    },
+    "done": "أنجزت التحدي (+{points} ن)",
+    "endsAt": "ينتهي {date} · +{points} ن"
+  },
+  "achievements": {
+    "title": "الإنجازات والتحديات",
+    "subtitle": "حصلت على {earned} من {total} إنجازات.",
+    "badges": "الإنجازات",
+    "earnedOn": "حصلت عليه في {date}",
+    "pointsShort": "ن"
+  },
+  "leaderboard": {
+    "title": "لوحة الترتيب",
+    "subtitle": "الترتيب حسب النقاط المكتسبة من الدروس والتمارين والاختبارات.",
+    "period": "الفترة",
+    "scope": "المجال",
+    "periods": {
+      "week": "هذا الأسبوع",
+      "month": "هذا الشهر",
+      "all": "منذ البداية"
+    },
+    "myLevel": "مستواي",
+    "allLevels": "كل المستويات",
+    "privacy": {
+      "public": "يظهر اسمك للتلاميذ الآخرين في الترتيب.",
+      "anonymous": "تظهر للآخرين باسم مستعار؛ أنت وحدك ترى اسمك.",
+      "hidden": "أنت مخفي من الترتيب."
+    },
+    "changePrivacy": "تغيير الخصوصية",
+    "empty": "لا يوجد ترتيب بعد",
+    "emptyText": "أكمل درسًا أو تمرينًا لتكون أول المتصدرين.",
+    "you": "أنت"
+  },
+  "adminChallenges": {
+    "title": "التحديات الأسبوعية",
+    "subtitle": "تحديات بمكافآت نقاط؛ تُحتسب تلقائيًا من نشاط التلاميذ.",
+    "new": "تحدٍّ جديد",
+    "list": "كل التحديات",
+    "empty": "لا توجد تحديات بعد.",
+    "running": "جارٍ",
+    "ended": "انتهى",
+    "scheduled": "مبرمج",
+    "inactive": "موقوف",
+    "allLevels": "كل المستويات",
+    "completions": "أنجزه {count} تلميذ",
+    "metrics": {
+      "lessons_completed": "دروس مكتملة",
+      "exercises_attempted": "تمارين",
+      "exams_submitted": "اختبارات مسلَّمة",
+      "points_earned": "نقاط مكتسبة"
+    },
+    "fields": {
+      "title": "عنوان التحدي",
+      "description": "الوصف",
+      "metric": "ما يُحتسب",
+      "level": "المستوى",
+      "target": "الهدف",
+      "reward": "المكافأة (نقاط)",
+      "startsAt": "يبدأ (بتوقيت الجزائر)",
+      "endsAt": "ينتهي (بتوقيت الجزائر)"
+    },
+    "optional": "اختياري",
+    "create": "إنشاء التحدي",
+    "created": "تم إنشاء التحدي.",
+    "active": "مفعّل",
+    "delete": "حذف التحدي {title}",
+    "confirmDelete": "حذف هذا التحدي نهائيًا؟ تُحذف معه قائمة من أنجزوه (تبقى النقاط الممنوحة).",
+    "errors": {
+      "order": "يجب أن تكون النهاية بعد البداية.",
+      "invalid": "تحقق من هذا الحقل.",
+      "save": "تعذر الحفظ. حاول مرة أخرى."
+    }
   }
 }

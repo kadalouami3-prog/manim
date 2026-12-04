@@ -23,8 +23,8 @@ designed for phones first.
 | 3 | Admin: users & roles management, curriculum editor, platform settings, audit log | ✅ done |
 | 4 | Course builder, review workflow, catalogue & search, lesson viewer with progress | ✅ done |
 | 5 | Question bank, exercises, exam engine, grading | ✅ done |
-| 6 | Video, progress, gamification, notifications | next (database ready) |
-| 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | planned (database ready) |
+| 6 | Video, progress, gamification, notifications | ✅ done |
+| 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | next (database ready) |
 | 8 | Analytics, hardening, performance | planned |
 | 9 | Production deployment & guides | planned |
 
@@ -56,6 +56,15 @@ designed for phones first.
   autosave, server grading (including equivalent math expressions), manual
   grading of essays, results released immediately / after closing / on
   publication with notifications, "My results" for students.
+- Lesson videos resume where the student stopped; watched time is recorded
+  (capped by real time in the database) and a lesson with a duration
+  completes itself after 90% is watched.
+- Gamification: achievements with progress, weekly challenges created by the
+  administrator and counted automatically, a leaderboard (week / month / all
+  time, per level) that honours each student's privacy choice, a 7-day
+  activity chart and "continue where you left off" on the student dashboard.
+- Notifications: header bell with the unread count, notification centre
+  (open, mark all as read, delete).
 - Profile page: personal details, wilaya, level/stream, leaderboard privacy,
   interface language.
 

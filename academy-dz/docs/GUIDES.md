@@ -21,6 +21,13 @@ grow with each phase.
   platform always keeps an administrator.
 - **إعدادات المنصة (settings):** registrations, teacher applications, course
   review, support e-mail and bank transfer instructions.
+- **التحديات الأسبوعية (weekly challenges):** create a challenge with a
+  title, what counts (lessons completed, exercises, exams submitted or points
+  earned), a target, a reward in points, a level (or all levels) and its
+  dates (Algeria time; the default is next Sunday to the Sunday after).
+  Students see it with a progress bar; when they reach the target they get
+  the points and a notification automatically. Disable or delete it at any
+  time (points already awarded stay).
 - **سجل العمليات (audit log):** every role change, suspension, settings
   change and review decision, with who did it, when, and the before/after
   values. It cannot be edited or deleted.
@@ -72,7 +79,8 @@ grow with each phase.
    `## heading`, `**bold**`, `- list`, and formulas in LaTeX: `$f(x)=x^2$`
    inside a sentence, `$$\lim_{x\to 0} \frac{\sin x}{x}=1$$` on its own
    line. Paste a **YouTube, Vimeo or Bunny Stream** link for the video (an
-   *unlisted* video is best), link the lesson to a curriculum chapter, tick
+   *unlisted* video is best) and enter its **duration**: students who watch
+   90% of it complete the lesson automatically. Link the lesson to a curriculum chapter, tick
    **منشور** when it is ready, and **معاينة مجانية** to let anyone watch it
    even in a paid course. Attach PDFs, images, Word/PowerPoint files (up to
    100 MB) or links under **الملفات المرفقة**: only people who may access the
@@ -150,8 +158,19 @@ grow with each phase.
    from another device. Submit with **تسليم** (or it is submitted when time is
    up). Your score and corrections appear according to the teacher's rule;
    **نتائجي** lists all your attempts.
-7. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
+7. **Videos** start where you stopped (press «ابدأ من البداية» to start
+   over). When the teacher gave the lesson a duration, watching 90% of it
+   completes the lesson for you. Your dashboard shows «واصل من حيث توقفت»,
+   your last 7 days and the current challenges.
+8. **الإنجازات والتحديات** shows every achievement (earned, or locked with
+   your progress) and the weekly challenges. **لوحة الترتيب** ranks students
+   by points this week, this month or since the beginning, in your level or
+   in all levels.
+9. **The bell** at the top shows unread notifications (results, achievements,
+   challenges, payments). Open one to go to the page it is about, or mark all
+   as read.
+10. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
    interface language, and how you appear on the leaderboard: real name,
    pseudonym (default) or hidden.
-8. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
+11. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
    link valid on any device.

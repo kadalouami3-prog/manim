@@ -1,7 +1,10 @@
 import {
   BookOpen,
   BookOpenCheck,
+  Award,
   ClipboardCheck,
+  Target,
+  Trophy,
   FileQuestion,
   Library,
   SearchCheck,
@@ -23,6 +26,7 @@ import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { Link } from "@/i18n/navigation";
 import { areasFor, requireViewer, type DashboardArea } from "@/lib/auth/session";
 import { BottomNav, MobileSidebar, SidebarNav, type DashNavGroup, type DashNavItem } from "./nav";
+import { NotificationBell } from "./notification-bell";
 import { UserMenu } from "./user-menu";
 
 const AREA_ICON: Record<DashboardArea, React.ReactNode> = {
@@ -46,6 +50,7 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
       items.push(
         { href: "/dashboard/admin/users", label: t("dashboard.nav.users"), icon: <Users aria-hidden /> },
         { href: "/dashboard/admin/applications", label: t("dashboard.nav.applications"), icon: <FileCheck2 aria-hidden /> },
+        { href: "/dashboard/admin/challenges", label: t("dashboard.nav.challenges"), icon: <Target aria-hidden /> },
         { href: "/dashboard/admin/settings", label: t("dashboard.nav.settings"), icon: <Settings aria-hidden /> },
         { href: "/dashboard/admin/audit", label: t("dashboard.nav.audit"), icon: <ScrollText aria-hidden /> },
       );
@@ -66,6 +71,8 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
       items.push(
         { href: "/dashboard/student/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> },
         { href: "/dashboard/student/attempts", label: t("dashboard.nav.results"), icon: <ClipboardCheck aria-hidden /> },
+        { href: "/dashboard/student/achievements", label: t("dashboard.nav.achievements"), shortLabel: t("dashboard.nav.achievementsShort"), icon: <Award aria-hidden /> },
+        { href: "/dashboard/student/leaderboard", label: t("dashboard.nav.leaderboard"), shortLabel: t("dashboard.nav.leaderboardShort"), icon: <Trophy aria-hidden /> },
         { href: "/courses", label: t("dashboard.nav.catalog"), icon: <Library aria-hidden /> },
       );
     }
@@ -81,10 +88,10 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
   }
   groups.push({ title: t("dashboard.account"), items: accountItems });
 
-  // Phones: a single-role user gets that area's pages; several roles get one entry per area.
+  // Phones: a single-role user gets that area's first pages + profile; several roles get one entry per area.
   const bottomItems: DashNavItem[] = (
     areas.length === 1
-      ? [...groups[0].items, ...accountItems]
+      ? [...groups[0].items.slice(0, 4), ...accountItems]
       : [
           ...areas.map((area) => ({
             href: `/dashboard/${area}`,
@@ -119,6 +126,7 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
           </p>
           <div className="ms-auto flex items-center gap-1">
             <LanguageSwitcher />
+            <NotificationBell />
             <UserMenu name={viewer.fullName} email={viewer.email} roleLabel={roleLabel} />
           </div>
         </header>
