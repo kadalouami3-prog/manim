@@ -21,8 +21,8 @@ designed for phones first.
 | 1 | Architecture, database schema (63 tables, RLS everywhere), security tests | ✅ done |
 | 2 | Visual identity, landing page, navigation, authentication, responsive dashboards | ✅ done |
 | 3 | Admin: users & roles management, curriculum editor, platform settings, audit log | ✅ done |
-| 4 | Course, chapter and lesson management (math & physics) | next |
-| 5 | Exercises, exam engine, grading | planned (database ready) |
+| 4 | Course builder, review workflow, catalogue & search, lesson viewer with progress | ✅ done |
+| 5 | Exercises, exam engine, grading | next (database ready) |
 | 6 | Video, progress, gamification, notifications | planned (database ready) |
 | 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | planned (database ready) |
 | 8 | Analytics, hardening, performance | planned |
@@ -41,7 +41,15 @@ designed for phones first.
   (approve / reject with a note), user search with role grant/revoke and
   suspension, platform settings, audit log viewer.
 - Content manager: curriculum editor (chapters per level, subject and stream,
-  ordering, visibility; chapters used by content cannot be deleted).
+  ordering, visibility; chapters used by content cannot be deleted) and the
+  course review queue (preview, approve, or send back with a note).
+- Teacher: course builder (sections, lessons, Markdown + LaTeX editor with
+  live preview, YouTube/Vimeo/Bunny videos, protected file attachments,
+  cover image), submission for review, archive.
+- Student & visitors: public course catalogue with accent-insensitive Arabic
+  search and level/subject filters, course pages, enrolment, lesson viewer
+  (free previews, locked premium content enforced by the database), lesson
+  completion with points, "My courses" with progress.
 - Profile page: personal details, wilaya, level/stream, leaderboard privacy,
   interface language.
 

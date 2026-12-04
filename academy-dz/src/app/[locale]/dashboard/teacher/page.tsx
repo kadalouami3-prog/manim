@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { BookOpen, FilePen, Globe, Presentation, Users } from "lucide-react";
+import { BookOpen, FilePen, Globe, Plus, Presentation, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader, StatCard } from "@/components/dashboard/page-header";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Link } from "@/i18n/navigation";
 import { requireArea } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { formatNumber } from "@/lib/utils";
@@ -15,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TeacherDashboard() {
   const viewer = await requireArea("teacher");
   const t = await getTranslations("dashboard.teacher");
+  const tc = await getTranslations();
   const locale = await getLocale();
   const supabase = await createClient();
 
@@ -36,7 +39,19 @@ export default async function TeacherDashboard() {
         <StatCard label={t("students")} value={n(students ?? 0)} icon={<Users aria-hidden />} tone="margin" />
       </div>
       {list.length === 0 ? (
-        <EmptyState className="mt-6 bg-card" icon={Presentation} title={t("emptyTitle")}>
+        <EmptyState
+          className="mt-6 bg-card"
+          icon={Presentation}
+          title={t("emptyTitle")}
+          action={
+            <Button asChild>
+              <Link href="/dashboard/teacher/courses/new">
+                <Plus aria-hidden />
+                {tc("teacherCourses.new")}
+              </Link>
+            </Button>
+          }
+        >
           {t("emptyText")}
         </EmptyState>
       ) : null}

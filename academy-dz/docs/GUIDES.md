@@ -1,6 +1,6 @@
 # Guides
 
-These guides describe what is available **now** (end of phase 3). They will
+These guides describe what is available **now** (end of phase 4). They will
 grow with each phase.
 
 ## Super administrator
@@ -30,7 +30,12 @@ grow with each phase.
 ## Content manager
 
 - **إدارة المحتوى:** number of courses awaiting review, open content reports
-  and chapters. The course review screen arrives in phase 4.
+  and chapters.
+- **مراجعة الدورات (course reviews):** every course a teacher submitted, with
+  the teacher's message. **معاينة الدورة** opens the course and all its
+  lessons exactly as students will see them (you can read drafts). Then
+  **موافقة ونشر** publishes it, or write a note and **طلب تعديلات** to send it
+  back; the teacher is notified with your note either way.
 - **المسار الدراسي (curriculum):** choose a level and a subject, then
   **إضافة فصل** to add a chapter (Arabic title required, French/English
   optional, short description). For secondary levels, tick the streams the
@@ -50,8 +55,36 @@ grow with each phase.
    You can edit these details while the application is pending.
 3. When the administration approves the application, signing in takes you to
    **فضاء الأستاذ**, with your courses, published/draft counts and enrolled
-   students. Course creation tools arrive in phase 4.
+   students.
 4. A student account can also apply from **طلب التدريس** in the menu.
+
+### Creating a course
+
+1. **دوراتي → دورة جديدة:** title, level, subject (only subjects taught at
+   that level are offered), streams for secondary levels, description, and
+   access: **free** for everyone, or **paid** (available to subscribers and,
+   optionally, for a single purchase price in DZD).
+2. In the course page, **إضافة قسم** creates sections (for example one per
+   chapter) and **إضافة درس** adds a lesson and opens its editor. Arrows
+   reorder sections and lessons.
+3. **Lesson editor:** write the lesson in the text box; the preview beside it
+   (or the **معاينة** tab on a phone) shows the result live. Formatting:
+   `## heading`, `**bold**`, `- list`, and formulas in LaTeX: `$f(x)=x^2$`
+   inside a sentence, `$$\lim_{x\to 0} \frac{\sin x}{x}=1$$` on its own
+   line. Paste a **YouTube, Vimeo or Bunny Stream** link for the video (an
+   *unlisted* video is best), link the lesson to a curriculum chapter, tick
+   **منشور** when it is ready, and **معاينة مجانية** to let anyone watch it
+   even in a paid course. Attach PDFs, images, Word/PowerPoint files (up to
+   100 MB) or links under **الملفات المرفقة**: only people who may access the
+   course can open them (each download link is valid for one minute).
+4. Upload a **cover image** and press **إرسال للمراجعة** with an optional
+   message. When the content team approves it, the course appears in the
+   public catalogue; if they ask for changes, their note is shown at the top
+   of the course page. (If the super admin turned review off, you see
+   **نشر الدورة** instead.)
+5. A published course can be hidden again with **إخفاء الدورة (أرشفة)**.
+   Changes to a published course are live immediately. Only drafts can be
+   deleted.
 
 ## Student
 
@@ -60,8 +93,17 @@ grow with each phase.
 2. **فضاء التلميذ** shows your level and your real progress: points, streak
    days, completed lessons, solved exercises and achievements (all zero for
    a new account).
-3. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
+3. **الدورات** (in the site menu) lists every published course: search by
+   words (spelling variants such as أ/ا or ة/ه are understood) and filter by
+   level and subject. On a course page, **ابدأ الدورة** enrols you in a free
+   course (or a paid one if your subscription covers it). Lessons marked
+   **معاينة مجانية** are open to everyone.
+4. In a lesson: watch the video, read the text and formulas, download the
+   attached files, then press **أنهيت هذا الدرس**: you earn points (once per
+   lesson) and move to the next lesson. **دوراتي** in your dashboard shows
+   every enrolled course with a progress bar.
+5. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
    interface language, and how you appear on the leaderboard: real name,
    pseudonym (default) or hidden.
-4. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
+6. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
    link valid on any device.

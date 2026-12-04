@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { Suspense, useTransition } from "react";
 import { Check, Languages } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { DropdownMenu } from "radix-ui";
@@ -8,7 +8,19 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
+/**
+ * The current path is only known at request time on pages with dynamic
+ * segments, so the menu streams in; the placeholder keeps the same size.
+ */
 export function LanguageSwitcher({ className }: { className?: string }) {
+  return (
+    <Suspense fallback={<span className={cn("inline-block h-10 w-16", className)} aria-hidden />}>
+      <LanguageMenu className={className} />
+    </Suspense>
+  );
+}
+
+function LanguageMenu({ className }: { className?: string }) {
   const locale = useLocale();
   const t = useTranslations();
   const router = useRouter();

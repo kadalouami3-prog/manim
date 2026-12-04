@@ -8,6 +8,7 @@ import { MobileNav, type NavItem } from "./mobile-nav";
 export async function SiteHeader() {
   const t = await getTranslations("nav");
   const items: NavItem[] = [
+    { href: "/courses", label: t("courses") },
     { href: "/#curriculum", label: t("curriculum") },
     { href: "/#features", label: t("features") },
     { href: "/#math", label: t("math") },

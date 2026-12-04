@@ -7,7 +7,7 @@ async function expectNoHorizontalScroll(page: import("@playwright/test").Page) {
 }
 
 test.describe("responsive layouts", () => {
-  for (const path of ["/", "/login", "/signup", "/legal", "/fr"]) {
+  for (const path of ["/", "/courses", "/login", "/signup", "/legal", "/fr"]) {
     test(`no horizontal scrolling on ${path}`, async ({ page }) => {
       await page.goto(path);
       await expectNoHorizontalScroll(page);

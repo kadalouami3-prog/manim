@@ -149,13 +149,26 @@ Key safeguards (all covered by `tests/db`):
 * Security headers: CSP (`frame-ancestors 'none'`, Supabase-only
   `connect-src`), HSTS in production, `nosniff`, `X-Frame-Options`, strict
   referrer and permissions policies.
+* Teacher-authored content: Markdown + LaTeX rendered by `react-markdown`
+  with `remark-math`/`rehype-katex`; raw HTML is skipped, images are not
+  rendered, dangerous link protocols are stripped and KaTeX runs with
+  `trust: false`. Videos are stored as *provider + id* only and embedded
+  through privacy-friendly URLs we build ourselves (youtube-nocookie,
+  Vimeo `dnt`, Bunny Stream); the CSP only allows those frame origins.
+* Files: browsers upload straight to private storage buckets whose policies
+  call `can_manage_course`; downloads go through `/api/resources/:id`, which
+  re-checks access under RLS and redirects to a 60-second signed URL.
+* Caching: the published catalogue and course pages are cached with
+  `use cache` (anonymous client, tags `courses` and `course:<id>`), and every
+  authoring or review action calls `updateTag`. Per-user data (enrolment,
+  progress, access, locked content) is always read live under RLS.
 
 ## 6. Roadmap
 
 | Phase | Deliverables |
 |---|---|
-| 3 | Users & roles admin (search, suspend, grant roles), curriculum & chapters editor, platform settings UI, audit log viewer |
-| 4 | Course builder (sections, lessons, LaTeX editor with live preview, resources upload, review workflow), public catalogue & search |
+| 3 ✅ | Users & roles admin (search, suspend, grant roles), curriculum & chapters editor, platform settings UI, audit log viewer |
+| 4 ✅ | Course builder (sections, lessons, LaTeX editor with live preview, resources upload, review workflow), public catalogue & search |
 | 5 | Question bank (all question types), exercises with step-by-step solutions, exam engine (timer, autosave, randomization, server grading, manual grading, corrections release) |
 | 6 | Video player (YouTube/Vimeo/Bunny, resume), progress tracking, achievements, leaderboard, notifications, messaging, comments, live classes |
 | 7 | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |

@@ -1,5 +1,8 @@
 import {
+  BookOpen,
   BookOpenCheck,
+  Library,
+  SearchCheck,
   ClipboardList,
   FileCheck2,
   GraduationCap,
@@ -46,7 +49,19 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
       );
     }
     if (area === "content") {
-      items.push({ href: "/dashboard/content/curriculum", label: t("dashboard.nav.curriculum"), icon: <ListTree aria-hidden /> });
+      items.push(
+        { href: "/dashboard/content/reviews", label: t("dashboard.nav.reviews"), icon: <SearchCheck aria-hidden /> },
+        { href: "/dashboard/content/curriculum", label: t("dashboard.nav.curriculum"), icon: <ListTree aria-hidden /> },
+      );
+    }
+    if (area === "teacher") {
+      items.push({ href: "/dashboard/teacher/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> });
+    }
+    if (area === "student") {
+      items.push(
+        { href: "/dashboard/student/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> },
+        { href: "/courses", label: t("dashboard.nav.catalog"), icon: <Library aria-hidden /> },
+      );
     }
     return { title: t(`dashboard.areas.${area}`), items };
   });
@@ -60,15 +75,20 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
   }
   groups.push({ title: t("dashboard.account"), items: accountItems });
 
-  const bottomItems: DashNavItem[] = [
-    ...areas.map((area) => ({
-      href: `/dashboard/${area}`,
-      label: areas.length === 1 ? t("dashboard.nav.overview") : t(`dashboard.areas.${area}`),
-      icon: AREA_ICON[area],
-      exact: area !== "admin",
-    })),
-    ...accountItems,
-  ].slice(0, 5);
+  // Phones: a single-role user gets that area's pages; several roles get one entry per area.
+  const bottomItems: DashNavItem[] = (
+    areas.length === 1
+      ? [...groups[0].items, ...accountItems]
+      : [
+          ...areas.map((area) => ({
+            href: `/dashboard/${area}`,
+            label: t(`dashboard.areas.${area}`),
+            icon: AREA_ICON[area],
+            exact: area !== "admin",
+          })),
+          ...accountItems,
+        ]
+  ).slice(0, 5);
 
   const roleLabel = viewer.roles.length ? viewer.roles.map((r) => t(`roles.${r}`)).join(" · ") : t("dashboard.pending.statuses.pending");
   const navLabel = t("nav.mainNavigation");

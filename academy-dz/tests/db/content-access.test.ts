@@ -276,3 +276,46 @@ describe("chapter editing safeguards", () => {
     await admin.from("chapters").delete().eq("id", used!.id);
   });
 });
+
+describe("course outline editing", () => {
+  it("teachers reorder their own sections and lessons atomically; others cannot", async () => {
+    const t = await createUser(["teacher"]);
+    const courseId = await createCourse(t.id, { status: "draft" });
+    const { data: sections } = await t.client
+      .from("course_sections")
+      .insert([0, 1, 2].map((i) => ({ course_id: courseId, title: `قسم ${i}`, sort_order: i })))
+      .select("id");
+    const [s1, s2, s3] = sections!.map((s) => s.id);
+
+    const other = await createUser(["teacher"]);
+    expect((await other.client.rpc("reorder_course_sections", { _course_id: courseId, _ids: [s3, s2, s1] })).error).not.toBeNull();
+    expect((await t.client.rpc("reorder_course_sections", { _course_id: courseId, _ids: [s3, s1] })).error).not.toBeNull();
+    expect((await t.client.rpc("reorder_course_sections", { _course_id: courseId, _ids: [s3, s1, s2] })).error).toBeNull();
+    const { data: order } = await admin.from("course_sections").select("id").eq("course_id", courseId).order("sort_order");
+    expect(order?.map((r) => r.id)).toEqual([s3, s1, s2]);
+
+    const { data: lessons } = await t.client
+      .from("lessons")
+      .insert([0, 1].map((i) => ({ course_id: courseId, section_id: s1, title: `درس ${i}`, sort_order: i })))
+      .select("id");
+    const [l1, l2] = lessons!.map((l) => l.id);
+    // A lesson list from another section is rejected.
+    expect((await t.client.rpc("reorder_course_lessons", { _course_id: courseId, _section_id: s2, _ids: [l2, l1] })).error).not.toBeNull();
+    expect((await t.client.rpc("reorder_course_lessons", { _course_id: courseId, _section_id: s1, _ids: [l2, l1] })).error).toBeNull();
+    const { data: lessonOrder } = await admin.from("lessons").select("id").eq("section_id", s1).order("sort_order");
+    expect(lessonOrder?.map((r) => r.id)).toEqual([l2, l1]);
+  });
+
+  it("a review decision notifies the teacher with the reviewer's note", async () => {
+    const t = await createUser(["teacher"]);
+    const courseId = await createCourse(t.id, { status: "draft" });
+    expect((await t.client.rpc("submit_course_for_review", { _course_id: courseId, _message: "جاهزة" })).error).toBeNull();
+    const cm = await createUser(["content_manager"]);
+    expect((await cm.client.rpc("review_course", { _course_id: courseId, _approve: false, _note: "أضف تمارين محلولة" })).error).toBeNull();
+
+    const { data: notes } = await t.client.from("notifications").select("kind, body, link").eq("user_id", t.id);
+    expect(notes).toContainEqual({ kind: "course_rejected", body: "أضف تمارين محلولة", link: `/dashboard/teacher/courses/${courseId}` });
+    const { data: request } = await t.client.from("review_requests").select("status, reviewer_note").eq("course_id", courseId).single();
+    expect(request).toEqual({ status: "rejected", reviewer_note: "أضف تمارين محلولة" });
+  });
+});

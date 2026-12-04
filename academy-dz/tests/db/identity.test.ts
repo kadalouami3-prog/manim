@@ -235,10 +235,14 @@ describe("teacher applications", () => {
 
 describe("platform settings", () => {
   it("anonymous users read public settings only; students cannot write", async () => {
+    await sql(`insert into platform_settings (key, value, is_public) values ('test.private_flag', 'true', false) on conflict (key) do nothing`);
     const { data } = await anon().from("platform_settings").select("key");
     const keys = (data ?? []).map((r) => r.key);
     expect(keys).toContain("registration.open");
-    expect(keys).not.toContain("content.require_review");
+    // Teachers need to know whether publishing goes through review.
+    expect(keys).toContain("content.require_review");
+    expect(keys).not.toContain("test.private_flag");
+    await sql(`delete from platform_settings where key = 'test.private_flag'`);
 
     const s = await createUser(["student"]);
     const { error } = await s.client.from("platform_settings").update({ value: false }).eq("key", "registration.open");

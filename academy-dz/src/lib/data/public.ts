@@ -135,6 +135,7 @@ export async function getPublicSettings() {
   return {
     registrationOpen: raw["registration.open"] !== false,
     teacherApplicationsOpen: raw["teachers.applications_open"] !== false,
+    requireReview: raw["content.require_review"] !== false,
     supportEmail: typeof raw["support.contact_email"] === "string" ? (raw["support.contact_email"] as string) : null,
     bankTransferInstructions:
       typeof raw["payments.bank_transfer_instructions"] === "string"
