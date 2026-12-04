@@ -1,0 +1,214 @@
+import { describe, expect, it } from "vitest";
+import { randomUUID } from "node:crypto";
+import { admin, anon, createUser, sql } from "./helpers";
+
+describe("sign-up trigger", () => {
+  it("creates a profile, the student role and the student profile", async () => {
+    const email = `signup-${randomUUID().slice(0, 8)}@example.com`;
+    const { data, error } = await anon().auth.signUp({
+      email,
+      password: "Signup-Pass-123",
+      options: { data: { full_name: "  أمين  ", level_code: "2AS", stream_code: "M" } },
+    });
+    expect(error).toBeNull();
+    const id = data.user!.id;
+    const [row] = await sql<{ full_name: string; roles: string[]; level: string; stream: string }>(
+      `select p.full_name, array(select role::text from user_roles where user_id = p.id) roles,
+              l.code level, s.code stream
+       from profiles p join student_profiles sp on sp.user_id = p.id
+       left join levels l on l.id = sp.level_id left join streams s on s.id = sp.stream_id
+       where p.id = $1`,
+      [id],
+    );
+    expect(row).toEqual({ full_name: "أمين", roles: ["student"], level: "2AS", stream: "M" });
+  });
+
+  it("drops a stream that does not belong to the chosen level", async () => {
+    const { data } = await anon().auth.signUp({
+      email: `signup-${randomUUID().slice(0, 8)}@example.com`,
+      password: "Signup-Pass-123",
+      options: { data: { level_code: "1AS", stream_code: "SE" } },
+    });
+    const [row] = await sql<{ stream_id: string | null }>(
+      `select stream_id from student_profiles where user_id = $1`,
+      [data.user!.id],
+    );
+    expect(row.stream_id).toBeNull();
+  });
+
+  it("teacher sign-up only creates a pending application, never a role", async () => {
+    const { data } = await anon().auth.signUp({
+      email: `teacher-${randomUUID().slice(0, 8)}@example.com`,
+      password: "Signup-Pass-123",
+      options: { data: { account_type: "teacher", role: "super_admin" } },
+    });
+    const roles = await sql(`select role from user_roles where user_id = $1`, [data.user!.id]);
+    const apps = await sql<{ status: string }>(`select status from teacher_applications where user_id = $1`, [data.user!.id]);
+    expect(roles).toHaveLength(0);
+    expect(apps).toEqual([{ status: "pending" }]);
+  });
+});
+
+describe("role-based access control", () => {
+  it("a student cannot grant themselves any role", async () => {
+    const s = await createUser(["student"]);
+    const { error } = await s.client.from("user_roles").insert({ user_id: s.id, role: "teacher" });
+    expect(error).not.toBeNull();
+    const { data } = await s.client.rpc("my_roles");
+    expect(data).toEqual(["student"]);
+  });
+
+  it("a content manager cannot grant super_admin, a super admin can grant teacher", async () => {
+    const cm = await createUser(["content_manager"]);
+    const sa = await createUser(["super_admin"]);
+    const target = await createUser(["student"]);
+
+    const { error: cmError } = await cm.client.from("user_roles").insert({ user_id: target.id, role: "super_admin" });
+    expect(cmError).not.toBeNull();
+
+    const { error: saError } = await sa.client.from("user_roles").insert({ user_id: target.id, role: "teacher" });
+    expect(saError).toBeNull();
+    const audit = await sql(`select 1 from audit_logs where entity_type = 'user_roles' and entity_id = $1 and actor_id = $2`, [
+      target.id,
+      sa.id,
+    ]);
+    expect(audit.length).toBeGreaterThan(0);
+  });
+
+  it("the last super admin cannot be removed", async () => {
+    const [{ count }] = await sql<{ count: string }>(`select count(*) from user_roles where role = 'super_admin'`);
+    // Remove all but one super admin through SQL to set up the scenario safely.
+    const sa = await createUser(["super_admin"]);
+    await sql(`delete from user_roles where role = 'super_admin' and user_id <> $1`, [sa.id]);
+    const { error } = await sa.client.from("user_roles").delete().eq("user_id", sa.id).eq("role", "super_admin");
+    const remaining = await sql(`select 1 from user_roles where role = 'super_admin'`);
+    // PostgREST reports the trigger error; the role must still exist.
+    expect(error?.message ?? "").toMatch(/last super admin/i);
+    expect(remaining.length).toBe(1);
+    expect(Number(count)).toBeGreaterThanOrEqual(0);
+  });
+
+  it("suspending an account removes role privileges immediately", async () => {
+    const sa = await createUser(["super_admin"]);
+    const teacher = await createUser(["teacher"]);
+    expect((await teacher.client.rpc("has_role", { _role: "teacher" })).data).toBe(true);
+
+    const { error } = await sa.client.rpc("admin_set_user_status", {
+      _user_id: teacher.id,
+      _status: "suspended",
+      _reason: "test",
+    });
+    expect(error).toBeNull();
+    expect((await teacher.client.rpc("has_role", { _role: "teacher" })).data).toBe(false);
+    expect((await teacher.client.rpc("my_permissions")).data).toEqual([]);
+  });
+
+  it("users cannot suspend themselves or be suspended by non-admins", async () => {
+    const sa = await createUser(["super_admin"]);
+    const student = await createUser(["student"]);
+    const self = await sa.client.rpc("admin_set_user_status", { _user_id: sa.id, _status: "suspended" });
+    expect(self.error?.message).toMatch(/own account/);
+    const other = await student.client.rpc("admin_set_user_status", { _user_id: sa.id, _status: "suspended" });
+    expect(other.error?.code).toBe("42501");
+  });
+});
+
+describe("profile privacy", () => {
+  it("students see only their own profile; staff with users.view see others", async () => {
+    const a = await createUser(["student"]);
+    const b = await createUser(["student"]);
+    const cm = await createUser(["content_manager"]);
+
+    const { data: asA } = await a.client.from("profiles").select("id").in("id", [a.id, b.id]);
+    expect(asA?.map((r) => r.id)).toEqual([a.id]);
+
+    const { data: asCm } = await cm.client.from("profiles").select("id").in("id", [a.id, b.id]);
+    expect(asCm).toHaveLength(2);
+  });
+
+  it("users can edit safe profile fields but not status or email", async () => {
+    const a = await createUser(["student"]);
+    const ok = await a.client.from("profiles").update({ full_name: "اسم جديد", wilaya_code: 16 }).eq("id", a.id);
+    expect(ok.error).toBeNull();
+    const bad = await a.client.from("profiles").update({ status: "suspended" }).eq("id", a.id);
+    expect(bad.error?.code).toBe("42501");
+    const badEmail = await a.client.from("profiles").update({ email: "x@y.z" }).eq("id", a.id);
+    expect(badEmail.error?.code).toBe("42501");
+  });
+
+  it("get_public_profiles exposes names but no contact data", async () => {
+    const a = await createUser(["student"]);
+    const b = await createUser(["student"]);
+    const { data } = await a.client.rpc("get_public_profiles", { _ids: [b.id] });
+    expect(data).toHaveLength(1);
+    expect(Object.keys(data![0]).sort()).toEqual(["avatar_path", "display_name", "id", "is_teacher"]);
+  });
+
+  it("anonymous visitors cannot read profiles or audit logs", async () => {
+    const { data: p } = await anon().from("profiles").select("id").limit(1);
+    expect(p ?? []).toHaveLength(0);
+    const s = await createUser(["student"]);
+    const { data: logs } = await s.client.from("audit_logs").select("id").limit(1);
+    expect(logs).toHaveLength(0);
+  });
+});
+
+describe("teacher applications", () => {
+  it("approval grants the teacher role and creates the public teacher profile", async () => {
+    const applicant = await createUser(["student"]);
+    await sql(`delete from user_roles where user_id = $1`, [applicant.id]);
+    const { data: app, error } = await applicant.client
+      .from("teacher_applications")
+      .insert({ motivation: "أحب التدريس", years_experience: 5 })
+      .select("id")
+      .single();
+    expect(error).toBeNull();
+
+    const student = await createUser(["student"]);
+    const denied = await student.client.rpc("review_teacher_application", { _application_id: app!.id, _approve: true });
+    expect(denied.error?.code).toBe("42501");
+
+    const sa = await createUser(["super_admin"]);
+    const approved = await sa.client.rpc("review_teacher_application", { _application_id: app!.id, _approve: true });
+    expect(approved.error).toBeNull();
+    expect((await applicant.client.rpc("my_roles")).data).toEqual(["teacher"]);
+    const { data: tp } = await anon().from("teacher_profiles").select("user_id").eq("user_id", applicant.id);
+    expect(tp).toHaveLength(1);
+  });
+});
+
+describe("platform settings", () => {
+  it("anonymous users read public settings only; students cannot write", async () => {
+    const { data } = await anon().from("platform_settings").select("key");
+    const keys = (data ?? []).map((r) => r.key);
+    expect(keys).toContain("registration.open");
+    expect(keys).not.toContain("content.require_review");
+
+    const s = await createUser(["student"]);
+    const { error } = await s.client.from("platform_settings").update({ value: false }).eq("key", "registration.open");
+    // RLS filters the row out: no error, but nothing changes.
+    expect(error).toBeNull();
+    const [row] = await sql<{ value: boolean }>(`select value from platform_settings where key = 'registration.open'`);
+    expect(row.value).toBe(true);
+  });
+});
+
+describe("rate limiting", () => {
+  it("blocks after the configured number of hits per window", async () => {
+    const s = await createUser(["student"]);
+    const results: boolean[] = [];
+    for (let i = 0; i < 4; i++) {
+      const { data } = await s.client.rpc("check_rate_limit", { _action: "test.action", _max_hits: 3, _window_seconds: 60 });
+      results.push(data as boolean);
+    }
+    expect(results).toEqual([true, true, true, false]);
+  });
+
+  it("the key-based limiter is reserved for server code", async () => {
+    const s = await createUser(["student"]);
+    const { error } = await s.client.rpc("check_rate_limit_key", { _key: "ip:1.2.3.4", _max_hits: 1, _window_seconds: 60 });
+    expect(error).not.toBeNull();
+    const { data } = await admin.rpc("check_rate_limit_key", { _key: "ip:1.2.3.4", _max_hits: 1, _window_seconds: 60 });
+    expect(data).toBe(true);
+  });
+});
