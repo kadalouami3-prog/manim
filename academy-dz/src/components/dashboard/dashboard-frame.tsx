@@ -1,0 +1,104 @@
+import { BookOpenCheck, ClipboardList, FileCheck2, GraduationCap, LayoutDashboard, Presentation, ShieldCheck, UserRound } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { Logo } from "@/components/brand/logo";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { Link } from "@/i18n/navigation";
+import { areasFor, requireViewer, type DashboardArea } from "@/lib/auth/session";
+import { BottomNav, SidebarNav, type DashNavGroup, type DashNavItem } from "./nav";
+import { UserMenu } from "./user-menu";
+
+const AREA_ICON: Record<DashboardArea, React.ReactNode> = {
+  admin: <ShieldCheck aria-hidden />,
+  content: <BookOpenCheck aria-hidden />,
+  teacher: <Presentation aria-hidden />,
+  student: <GraduationCap aria-hidden />,
+};
+
+/** Authenticated shell: sidebar on large screens, bottom navigation on phones. */
+export async function DashboardFrame({ children }: { children: React.ReactNode }) {
+  const viewer = await requireViewer("/dashboard");
+  const t = await getTranslations();
+  const areas = areasFor(viewer);
+
+  const groups: DashNavGroup[] = areas.map((area) => {
+    const items: DashNavItem[] = [
+      { href: `/dashboard/${area}`, label: t("dashboard.nav.overview"), icon: <LayoutDashboard aria-hidden />, exact: true },
+    ];
+    if (area === "admin") {
+      items.push({ href: "/dashboard/admin/applications", label: t("dashboard.nav.applications"), icon: <FileCheck2 aria-hidden /> });
+    }
+    return { title: t(`dashboard.areas.${area}`), items };
+  });
+
+  const canApply = !viewer.roles.includes("teacher") && !viewer.roles.includes("super_admin");
+  const accountItems: DashNavItem[] = [
+    { href: "/dashboard/profile", label: t("dashboard.nav.profile"), icon: <UserRound aria-hidden /> },
+  ];
+  if (canApply) {
+    accountItems.push({ href: "/dashboard/application", label: t("dashboard.nav.application"), icon: <ClipboardList aria-hidden /> });
+  }
+  groups.push({ title: t("dashboard.account"), items: accountItems });
+
+  const bottomItems: DashNavItem[] = [
+    ...areas.map((area) => ({
+      href: `/dashboard/${area}`,
+      label: areas.length === 1 ? t("dashboard.nav.overview") : t(`dashboard.areas.${area}`),
+      icon: AREA_ICON[area],
+      exact: area !== "admin",
+    })),
+    ...accountItems,
+  ].slice(0, 5);
+
+  const roleLabel = viewer.roles.length ? viewer.roles.map((r) => t(`roles.${r}`)).join(" · ") : t("dashboard.pending.statuses.pending");
+  const navLabel = t("nav.mainNavigation");
+
+  return (
+    <div className="min-h-dvh bg-surface lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh flex-col gap-6 overflow-y-auto border-e bg-card px-3 py-5 lg:flex">
+        <Link href="/" className="mx-3 rounded-lg" aria-label="ACADEMY DZ">
+          <Logo />
+        </Link>
+        <SidebarNav groups={groups} label={navLabel} />
+      </aside>
+
+      <div className="flex min-h-dvh min-w-0 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-card/90 px-4 backdrop-blur sm:px-6 lg:px-10">
+          <Link href="/" className="rounded-lg lg:hidden" aria-label="ACADEMY DZ">
+            <Logo compact />
+          </Link>
+          <p className="hidden truncate text-sm text-muted-foreground sm:block">
+            {t("dashboard.greeting", { name: viewer.fullName || viewer.email })}
+          </p>
+          <div className="ms-auto flex items-center gap-1">
+            <LanguageSwitcher />
+            <UserMenu name={viewer.fullName} email={viewer.email} roleLabel={roleLabel} />
+          </div>
+        </header>
+        <main id="main" className="flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:pb-10">
+          <div className="mx-auto max-w-6xl">{children}</div>
+        </main>
+      </div>
+
+      <BottomNav items={bottomItems} label={navLabel} />
+    </div>
+  );
+}
+
+export function DashboardFrameSkeleton() {
+  return (
+    <div className="min-h-dvh bg-surface lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]" aria-busy>
+      <aside className="hidden border-e bg-card lg:block" />
+      <div>
+        <div className="h-16 border-b bg-card" />
+        <div className="mx-auto max-w-6xl space-y-4 px-4 pt-6 sm:px-6 lg:px-10">
+          <div className="h-8 w-56 animate-pulse rounded-lg bg-card" />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 4 }, (_, i) => (
+              <div key={i} className="h-24 animate-pulse rounded-2xl bg-card" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

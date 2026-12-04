@@ -1,0 +1,7 @@
+# Minimal Supabase CLI configuration, used by `supabase db push` in the
+# "deploy database migrations" GitHub workflow. Local development uses the
+# Docker stack in supabase/local instead of `supabase start`.
+project_id = "academy-dz"
+
+[db]
+major_version = 17

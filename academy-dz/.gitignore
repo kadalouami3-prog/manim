@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# test output
+/test-results/
+/playwright-report/
+/blob-report/
+
+# The repository root ignores every lib/ folder (Python packaging); this app's
+# source code lives in src/lib and must be committed.
+!/src/lib/

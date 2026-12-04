@@ -5,6 +5,7 @@
 #   scripts/db-local.sh reset    down + up (fresh database)
 #   scripts/db-local.sh migrate  apply migrations that have not run yet
 #   scripts/db-local.sh psql     open a psql shell as the postgres role
+#   DB_SETUP=bundle scripts/db-local.sh up   apply the single-file bundle instead
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -58,7 +59,13 @@ case "${1:-up}" in
     wait_for "database" "pg_isready -h 127.0.0.1 -p 54322 -U postgres"
     wait_for "auth schema" "psql '$DB_URL' -tAc \"select 1 from information_schema.columns where table_schema='auth' and table_name='users' and column_name='is_anonymous'\" | grep -q 1"
     wait_for "storage schema" "psql '$DB_URL' -tAc \"select 1 from information_schema.columns where table_schema='storage' and table_name='buckets' and column_name='allowed_mime_types'\" | grep -q 1"
-    migrate
+    if [ "${DB_SETUP:-migrations}" = "bundle" ]; then
+      # Same path as the phone setup: one paste of supabase/setup/all-migrations.sql.
+      echo "Applying supabase/setup/all-migrations.sql"
+      psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f "$ROOT/supabase/setup/all-migrations.sql"
+    else
+      migrate
+    fi
     wait_for "API gateway" "curl -sf http://127.0.0.1:54321/auth/v1/health"
     echo "Local stack ready:"
     echo "  API:      http://127.0.0.1:54321   (NEXT_PUBLIC_SUPABASE_URL)"

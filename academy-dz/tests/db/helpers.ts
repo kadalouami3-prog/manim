@@ -48,6 +48,7 @@ export async function createUser(roles: Role[] = ["student"], meta: Record<strin
     email,
     password: PASSWORD,
     email_confirm: true,
+    app_metadata: { created_by_admin: true },
     user_metadata: { full_name: "Test User", ...meta },
   });
   if (error || !data.user) throw error ?? new Error("createUser failed");

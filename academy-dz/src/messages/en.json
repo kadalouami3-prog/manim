@@ -1,0 +1,386 @@
+{
+  "metadata": {
+    "title": "ACADEMY DZ — Mathematics & Physics",
+    "description": "Algerian learning platform for mathematics and physical sciences in middle and secondary school, with BEM and BAC preparation."
+  },
+  "common": {
+    "appName": "ACADEMY DZ",
+    "loading": "Loading…",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "back": "Back",
+    "retry": "Try again",
+    "close": "Close",
+    "menu": "Menu",
+    "optional": "optional",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "dashboard": "Dashboard",
+    "language": "Language",
+    "home": "Home",
+    "skipToContent": "Skip to content",
+    "select": "Select…",
+    "none": "—",
+    "dzd": "{amount} DZD"
+  },
+  "languages": {
+    "ar": "العربية",
+    "fr": "Français",
+    "en": "English"
+  },
+  "roles": {
+    "super_admin": "Super admin",
+    "content_manager": "Content manager",
+    "teacher": "Teacher",
+    "student": "Student"
+  },
+  "cycles": {
+    "middle": "Middle school",
+    "secondary": "Secondary school"
+  },
+  "nav": {
+    "curriculum": "Curriculum",
+    "features": "Features",
+    "math": "Maths & physics",
+    "pricing": "Plans",
+    "teachers": "For teachers",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNavigation": "Main navigation"
+  },
+  "landing": {
+    "hero": {
+      "title": "Maths and physics, explained like your teacher would… any time",
+      "subtitle": "Lessons organised by the Algerian curriculum, from first year of middle school to the BAC: videos, summaries, step-by-step worked exercises and instantly graded tests.",
+      "ctaPrimary": "Start for free",
+      "ctaSecondary": "Browse the curriculum",
+      "noCard": "The free account needs no payment method.",
+      "notebookTitle": "Lesson: exponential functions",
+      "notebookLevel": "3rd year secondary — Experimental sciences",
+      "notebookStep1": "Consider the function",
+      "notebookStep2": "Its derivative:",
+      "notebookStep3": "So f is strictly increasing on",
+      "notebookPhysics": "Newton's second law",
+      "notebookCheck": "Check my answer"
+    },
+    "curriculum": {
+      "title": "The full Algerian curriculum, level by level",
+      "subtitle": "Pick your level and stream to go straight to your lessons, exercises and past papers.",
+      "bem": "BEM preparation",
+      "bac": "BAC preparation",
+      "streams": "Streams",
+      "subjects": "Subjects",
+      "unavailable": "The curriculum cannot be loaded right now. Please try again later."
+    },
+    "features": {
+      "title": "Everything students and teachers need, in one place",
+      "students": "For students",
+      "teachers": "For teachers",
+      "s1t": "Structured video lessons",
+      "s1d": "Pick up where you left off and see your progress in every chapter.",
+      "s2t": "Fully worked exercises",
+      "s2d": "Step-by-step solutions with clear maths on your phone.",
+      "s3t": "Instantly graded tests",
+      "s3d": "Timer, automatic answer saving and a score with corrections.",
+      "s4t": "Strengths and weak spots",
+      "s4d": "Know which chapters to revise before the exam.",
+      "t1t": "Publish lessons easily",
+      "t1d": "Videos, PDFs and LaTeX for equations.",
+      "t2t": "Build smart tests",
+      "t2d": "Many question types, random order, automatic or manual grading.",
+      "t3t": "Follow your students",
+      "t3d": "Results, attendance and the hardest chapters for each student.",
+      "t4t": "Live classes",
+      "t4d": "Schedule sessions on Google Meet or Zoom and track attendance."
+    },
+    "math": {
+      "title": "Professional maths and physics typesetting",
+      "subtitle": "Formulas render in clear mathematical type that adapts to your phone screen, just like in the textbook.",
+      "limits": "Limits",
+      "derivatives": "Derivatives",
+      "sequences": "Sequences",
+      "probability": "Probability",
+      "mechanics": "Mechanics",
+      "electricity": "Electricity",
+      "nuclear": "Nuclear transformations",
+      "waves": "Waves"
+    },
+    "how": {
+      "title": "Three steps to get started",
+      "step1t": "Create your account",
+      "step1d": "With your email, in under a minute.",
+      "step2t": "Choose level and stream",
+      "step2d": "We only show content from your programme.",
+      "step3t": "Learn and test yourself",
+      "step3d": "Lessons, exercises and instantly graded tests."
+    },
+    "pricing": {
+      "title": "Start free, subscribe when you need to",
+      "subtitle": "Pay by postal or bank transfer, and soon with Edahabia and CIB cards.",
+      "freeName": "Free account",
+      "freeDesc": "Access to all free content and trial lessons.",
+      "freePrice": "Free",
+      "freeF1": "Free lessons and exercises",
+      "freeF2": "Progress tracking and badges",
+      "freeF3": "Free past-paper archive",
+      "perPeriod": "/ {days} days",
+      "choose": "Choose this plan",
+      "plansSoon": "Subscription plans will be announced soon by the platform team."
+    },
+    "cta": {
+      "title": "Ready for your next exam?",
+      "subtitle": "Create your free account and start revising today.",
+      "teacherTitle": "Are you a teacher?",
+      "teacherText": "Apply to join and publish your lessons for thousands of students.",
+      "teacherButton": "Join as a teacher"
+    }
+  },
+  "footer": {
+    "tagline": "An Algerian platform for learning mathematics and physical sciences.",
+    "platform": "Platform",
+    "account": "Account",
+    "legal": "Terms & privacy",
+    "contact": "Contact",
+    "rights": "© {year} ACADEMY DZ. All rights reserved."
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back. Enter your details to continue.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "signupLink": "Create a free account"
+    },
+    "signup": {
+      "title": "Create account",
+      "subtitle": "Join ACADEMY DZ for free.",
+      "student": "Student",
+      "teacher": "Teacher",
+      "accountType": "Account type",
+      "teacherNote": "Your application will be reviewed by the platform team before teacher access is enabled.",
+      "level": "School level",
+      "stream": "Stream",
+      "streamHint": "From first year of secondary school",
+      "terms": "I accept the <link>terms of use and privacy policy</link>",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in",
+      "closed": "Registration is temporarily closed."
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "passwordHint": "At least 8 characters, with a letter and a number.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "text": "We sent a confirmation link to {email}. Open it to activate your account.",
+      "hint": "Nothing yet? Check your spam folder.",
+      "back": "Back to sign in"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we will send you a link to choose a new password.",
+      "submit": "Send link",
+      "sent": "If this email is registered, you will receive a message within minutes.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "Pick a strong password you have not used before.",
+      "submit": "Save password",
+      "success": "Your password has been changed."
+    },
+    "errors": {
+      "invalid_credentials": "Incorrect email or password.",
+      "email_not_confirmed": "Your email is not confirmed yet. Check the confirmation email.",
+      "user_already_exists": "An account with this email already exists.",
+      "weak_password": "Password too weak. Choose a longer, less predictable one.",
+      "rate_limited": "Too many attempts. Please wait a moment and try again.",
+      "registration_closed": "Registration is temporarily closed.",
+      "account_suspended": "This account is suspended. Contact the platform team.",
+      "link_invalid": "This link is invalid or has expired. Request a new one.",
+      "session_missing": "Your session expired. Open the reset link from your email again.",
+      "invalid_input": "Please fix the highlighted fields.",
+      "unknown": "Something unexpected happened. Please try again."
+    }
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "passwordMin": "Password must be at least 8 characters.",
+    "passwordWeak": "Password must include at least one letter and one number.",
+    "passwordMax": "Password is too long.",
+    "nameMin": "Enter your full name (at least 2 characters).",
+    "nameMax": "Name is too long.",
+    "terms": "You must accept the terms to continue.",
+    "mismatch": "Passwords do not match.",
+    "phone": "Enter a valid phone number (e.g. 0550123456).",
+    "level": "Choose a valid level.",
+    "stream": "This stream does not match the selected level.",
+    "tooLong": "Text is too long."
+  },
+  "dashboard": {
+    "greeting": "Hello, {name}",
+    "areas": {
+      "student": "Student area",
+      "teacher": "Teacher area",
+      "content": "Content management",
+      "admin": "Administration"
+    },
+    "switchArea": "Switch area",
+    "nav": {
+      "overview": "Overview",
+      "profile": "Profile",
+      "users": "Users",
+      "applications": "Teacher applications",
+      "curriculum": "Curriculum",
+      "settings": "Platform settings",
+      "application": "Teacher application"
+    },
+    "account": "My account",
+    "student": {
+      "title": "Student dashboard",
+      "subtitle": "Your progress and activity in one place.",
+      "points": "Points",
+      "streak": "Day streak",
+      "lessons": "Lessons completed",
+      "exercises": "Exercises solved",
+      "achievements": "Badges",
+      "levelMissing": "You have not set your school level yet.",
+      "levelMissingAction": "Set my level",
+      "yourLevel": "Your level: {level}",
+      "emptyTitle": "No activity yet",
+      "emptyText": "Your progress in lessons, exercises and tests will appear here as soon as you start learning."
+    },
+    "teacher": {
+      "title": "Teacher dashboard",
+      "subtitle": "Your courses and students at a glance.",
+      "courses": "Courses",
+      "published": "Published",
+      "drafts": "Drafts",
+      "students": "Enrolled students",
+      "emptyTitle": "You have not created a course yet",
+      "emptyText": "Course and lesson authoring tools are the next development phase."
+    },
+    "admin": {
+      "title": "Administration",
+      "subtitle": "Live figures from the database.",
+      "totalUsers": "Total users",
+      "students": "Students",
+      "teachers": "Teachers",
+      "courses": "Courses",
+      "pendingApplications": "Pending teacher applications",
+      "recent": "Recent sign-ups",
+      "noRecent": "No sign-ups yet.",
+      "joined": "Joined {date}"
+    },
+    "content": {
+      "title": "Content management",
+      "subtitle": "Review content and organise the curriculum.",
+      "pendingReviews": "Courses awaiting review",
+      "openReports": "Open reports",
+      "chapters": "Chapters"
+    },
+    "pending": {
+      "title": "Your application is under review",
+      "text": "Thank you for your interest in teaching on ACADEMY DZ. The platform team will review your application and let you know the decision.",
+      "rejected": "Your application was not approved.",
+      "noteLabel": "Note from the team:",
+      "detailsTitle": "Tell us about yourself",
+      "detailsText": "Add details to help the team review your application.",
+      "subjects": "Subjects you teach",
+      "experience": "Years of experience",
+      "qualifications": "Qualifications (degree, institution…)",
+      "motivation": "Why do you want to teach on the platform?",
+      "submit": "Save application details",
+      "status": "Status: {status}",
+      "statuses": {
+        "pending": "Under review",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "noApplication": "There is no teacher application on your account.",
+      "apply": "Apply as a teacher",
+      "saved": "Application details saved.",
+      "error": "Could not save the application. Please try again.",
+      "submitted": "Your application has been sent to the administration.",
+      "alreadyTeacher": "Your account has the teacher role.",
+      "goTeacher": "Go to the teacher area",
+      "closed": "Teacher applications are currently closed."
+    },
+    "applications": {
+      "title": "Teacher applications",
+      "subtitle": "Review applications and approve or reject them. Approval grants the teacher role immediately.",
+      "empty": "No pending applications.",
+      "emptyText": "New teacher applications will appear here as soon as teachers sign up.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "note": "Note to the applicant",
+      "approved": "Application approved: teacher role granted.",
+      "rejected": "Application rejected.",
+      "error": "The action failed. The application may already have been reviewed.",
+      "years": "{years, plural, =0 {no experience} one {# year of experience} other {# years of experience}}",
+      "submitted": "Submitted on {date}",
+      "noDetails": "The applicant has not added any details yet."
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Your personal and school information.",
+    "personal": "Personal information",
+    "studies": "Studies",
+    "privacy": "Privacy",
+    "phone": "Phone",
+    "wilaya": "Wilaya",
+    "school": "School",
+    "locale": "Interface language",
+    "leaderboard": "Leaderboard visibility",
+    "leaderboardOptions": {
+      "public": "With my name",
+      "anonymous": "Under a pseudonym",
+      "hidden": "Do not show me"
+    },
+    "email": "Email",
+    "emailHint": "To change your email, contact support.",
+    "saved": "Changes saved.",
+    "error": "Could not save your changes. Please try again."
+  },
+  "legal": {
+    "title": "Terms of use and privacy policy",
+    "updated": "Last updated: {date}",
+    "intro": "This page describes the terms of use of ACADEMY DZ and how we handle your personal data. It must be reviewed by the administration with a legal professional before the official launch.",
+    "s1t": "Using the platform",
+    "s1d": "The platform is for learning mathematics and physical sciences. Every user provides accurate information, keeps their password secret and does not share their account or paid content.",
+    "s2t": "Educational content",
+    "s2d": "Content is published by approved teachers and reviewed by the administration. Teachers keep the rights to their materials; copying or republishing them without permission is not allowed.",
+    "s3t": "Data we collect",
+    "s3d": "Name, email, level and stream, optionally phone and wilaya, plus your progress, results and the payment receipts you upload. We never sell your data.",
+    "s4t": "Data protection",
+    "s4d": "Data is stored in a database protected by strict per-role permissions; payment receipts are visible only to the payer and the staff who verify payments. We comply with Algerian Law 18-07 on the protection of individuals in the processing of personal data.",
+    "s5t": "Subscriptions and payments",
+    "s5d": "No subscription is activated before a payment is actually confirmed, either by manual verification of the transfer receipt or by the payment gateway. Invoices remain available in your account.",
+    "s6t": "Your rights",
+    "s6d": "You can view and correct your data on your profile page and ask support to delete your account. You also choose how you appear on the leaderboard, or hide yourself completely."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page may have moved or the link is incorrect.",
+    "genericTitle": "Something went wrong",
+    "genericText": "We had a problem showing this page. You can try again.",
+    "forbiddenTitle": "Access denied",
+    "forbiddenText": "You do not have permission to view this page.",
+    "suspendedTitle": "Account suspended",
+    "suspendedText": "This account has been suspended. Contact the platform team for more information.",
+    "goHome": "Back to home"
+  }
+}

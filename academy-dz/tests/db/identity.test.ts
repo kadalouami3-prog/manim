@@ -49,6 +49,62 @@ describe("sign-up trigger", () => {
   });
 });
 
+describe("sign-up guards", () => {
+  async function setSetting(key: string, value: boolean) {
+    await sql(`update platform_settings set value = $2::jsonb where key = $1`, [key, JSON.stringify(value)]);
+  }
+
+  it("closing registration blocks public sign-up but not admin-created accounts", async () => {
+    await setSetting("registration.open", false);
+    try {
+      const email = `closed-${randomUUID().slice(0, 8)}@example.com`;
+      const { error } = await anon().auth.signUp({ email, password: "Closed-Pass-123" });
+      expect(error).not.toBeNull();
+      const [row] = await sql<{ n: number }>(`select count(*)::int as n from auth.users where email = $1`, [email]);
+      expect(row.n).toBe(0);
+      // Accounts created by staff through the server-side admin API still work.
+      const staff = await createUser(["student"]);
+      expect(staff.id).toBeTruthy();
+    } finally {
+      await setSetting("registration.open", true);
+    }
+  });
+
+  it("public sign-up cannot fake the admin flag through user metadata", async () => {
+    await setSetting("registration.open", false);
+    try {
+      const { error } = await anon().auth.signUp({
+        email: `fake-${randomUUID().slice(0, 8)}@example.com`,
+        password: "Closed-Pass-123",
+        options: { data: { created_by_admin: true } },
+      });
+      expect(error).not.toBeNull();
+    } finally {
+      await setSetting("registration.open", true);
+    }
+  });
+
+  it("closing teacher applications blocks teacher sign-up only", async () => {
+    await setSetting("teachers.applications_open", false);
+    try {
+      const teacher = await anon().auth.signUp({
+        email: `tclosed-${randomUUID().slice(0, 8)}@example.com`,
+        password: "Closed-Pass-123",
+        options: { data: { account_type: "teacher", full_name: "أستاذ" } },
+      });
+      expect(teacher.error).not.toBeNull();
+      const student = await anon().auth.signUp({
+        email: `sopen-${randomUUID().slice(0, 8)}@example.com`,
+        password: "Closed-Pass-123",
+        options: { data: { full_name: "تلميذ" } },
+      });
+      expect(student.error).toBeNull();
+    } finally {
+      await setSetting("teachers.applications_open", true);
+    }
+  });
+});
+
 describe("role-based access control", () => {
   it("a student cannot grant themselves any role", async () => {
     const s = await createUser(["student"]);
@@ -210,5 +266,34 @@ describe("rate limiting", () => {
     expect(error).not.toBeNull();
     const { data } = await admin.rpc("check_rate_limit_key", { _key: "ip:1.2.3.4", _max_hits: 1, _window_seconds: 60 });
     expect(data).toBe(true);
+  });
+});
+
+describe("super admin bootstrap", () => {
+  it("cannot be called by signed-in users", async () => {
+    const s = await createUser(["student"]);
+    const { error } = await s.client.rpc("bootstrap_super_admin", { _email: s.email });
+    expect(error).not.toBeNull();
+  });
+
+  it("works once from the SQL editor (postgres) and refuses when a super admin exists", async () => {
+    const target = await createUser(["student"]);
+    const { Client } = await import("pg");
+    const { DB_URL } = await import("./helpers");
+    const db = new Client({ connectionString: DB_URL });
+    await db.connect();
+    try {
+      await db.query("begin");
+      // Simulate a brand-new project: no super admin yet (triggers bypassed inside this transaction only).
+      await db.query("set local session_replication_role = replica");
+      await db.query("delete from public.user_roles where role = 'super_admin'");
+      await db.query("set local session_replication_role = origin");
+      const { rows } = await db.query("select public.bootstrap_super_admin($1) as id", [target.email.toUpperCase()]);
+      expect(rows[0].id).toBe(target.id);
+      await expect(db.query("select public.bootstrap_super_admin($1)", [target.email])).rejects.toThrow(/already exists/);
+    } finally {
+      await db.query("rollback").catch(() => {});
+      await db.end();
+    }
   });
 });

@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ACADEMY DZ
 
-## Getting Started
+Algerian learning platform for **mathematics and physics**, from 1st year
+middle school (1AM) to the BAC (3AS, all streams), with BEM and BAC
+preparation. Arabic first (right-to-left), French and English ready,
+designed for phones first.
 
-First, run the development server:
+| | |
+|---|---|
+| Frontend | Next.js 16 (App Router, React 19, TypeScript), Tailwind CSS 4, Radix UI |
+| Backend | Supabase: PostgreSQL with Row Level Security, Auth, Storage |
+| i18n | next-intl (`ar` default, `fr`, `en`) |
+| Mathematics | KaTeX, rendered on the server |
+| Tests | Vitest (unit + database security), Playwright (end-to-end, phone/tablet/desktop) |
+| Hosting | Vercel (app) + Supabase (database) + GitHub Actions (CI, migrations) |
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Status
+
+| Phase | Scope | State |
+|---|---|---|
+| 1 | Architecture, database schema (63 tables, RLS everywhere), security tests | ✅ done |
+| 2 | Visual identity, landing page, navigation, authentication, responsive dashboards | ✅ done |
+| 3 | Admin: users & roles management, curriculum editor, platform settings | next |
+| 4 | Course, chapter and lesson management (math & physics) | planned |
+| 5 | Exercises, exam engine, grading | planned (database ready) |
+| 6 | Video, progress, gamification, notifications | planned (database ready) |
+| 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | planned (database ready) |
+| 8 | Analytics, hardening, performance | planned |
+| 9 | Production deployment & guides | planned |
+
+## What works today
+
+- Landing page with the real curriculum structure and subscription plans read
+  from the database (no invented numbers).
+- Sign-up as **student** (level + stream) or **teacher** (creates an
+  application reviewed by the administration), e-mail confirmation, login,
+  logout, password reset by e-mail, suspended-account handling.
+- Role-based dashboards: student, teacher, content manager, super admin, each
+  protected on the server **and** in the database.
+- Super admin: live statistics, latest sign-ups, teacher application review
+  (approve / reject with a note).
+- Profile page: personal details, wilaya, level/stream, leaderboard privacy,
+  interface language.
+
+## Project layout
+
+```
+academy-dz/
+├─ src/
+│  ├─ app/[locale]/        pages (marketing, auth, dashboard), one tree per language
+│  ├─ app/auth/confirm/    e-mail link verification (server)
+│  ├─ components/          UI kit, layout, landing, dashboard, math (KaTeX)
+│  ├─ features/            server actions + validation per domain
+│  ├─ lib/                 Supabase clients, session/roles, cached public data
+│  ├─ messages/            ar.json / fr.json / en.json
+│  └─ proxy.ts             session refresh, locale routing, optimistic redirects
+├─ supabase/
+│  ├─ migrations/          the database (schema, RLS, functions, storage)
+│  ├─ templates/           Arabic e-mail templates
+│  └─ local/               Docker stack for local development & CI
+├─ tests/unit | db | e2e   unit, database security, browser tests
+└─ docs/                   ARCHITECTURE.md, SETUP.md, GUIDES.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local development (computer with Docker)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd academy-dz
+npm install
+npm run db:up            # local Supabase (Postgres, Auth, Storage, Mailpit) + migrations
+cp .env.example .env.local   # or use the local values printed by db:up
+npm run dev              # http://localhost:3000 — e-mails arrive at http://127.0.0.1:54324
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run lint` / `npm run typecheck` | code quality |
+| `npm test` | unit tests |
+| `npm run test:db` | database security tests (needs `db:up`) |
+| `npm run build && npm run test:e2e` | browser tests on desktop, phone and tablet |
+| `npm run db:reset` | wipe and recreate the local database |
 
-## Learn More
+## Deploying
 
-To learn more about Next.js, take a look at the following resources:
+See **[docs/SETUP.md](docs/SETUP.md)** — written to be followed from a phone browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — design, database, security model, roadmap
+- [docs/SETUP.md](docs/SETUP.md) — Supabase, Vercel, GitHub configuration step by step
+- [docs/GUIDES.md](docs/GUIDES.md) — guides for administrators, teachers and students

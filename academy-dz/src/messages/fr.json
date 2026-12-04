@@ -1,0 +1,386 @@
+{
+  "metadata": {
+    "title": "ACADEMY DZ — Mathématiques et physique",
+    "description": "Plateforme éducative algérienne de mathématiques et de sciences physiques pour le moyen et le secondaire, préparation au BEM et au BAC."
+  },
+  "common": {
+    "appName": "ACADEMY DZ",
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "menu": "Menu",
+    "optional": "facultatif",
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "signOut": "Se déconnecter",
+    "dashboard": "Tableau de bord",
+    "language": "Langue",
+    "home": "Accueil",
+    "skipToContent": "Aller au contenu",
+    "select": "Choisir…",
+    "none": "—",
+    "dzd": "{amount} DA"
+  },
+  "languages": {
+    "ar": "العربية",
+    "fr": "Français",
+    "en": "English"
+  },
+  "roles": {
+    "super_admin": "Administrateur",
+    "content_manager": "Responsable de contenu",
+    "teacher": "Enseignant",
+    "student": "Élève"
+  },
+  "cycles": {
+    "middle": "Enseignement moyen",
+    "secondary": "Enseignement secondaire"
+  },
+  "nav": {
+    "curriculum": "Programme",
+    "features": "Fonctionnalités",
+    "math": "Maths et physique",
+    "pricing": "Abonnements",
+    "teachers": "Enseignants",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNavigation": "Navigation principale"
+  },
+  "landing": {
+    "hero": {
+      "title": "Les maths et la physique, expliquées comme par votre professeur… à toute heure",
+      "subtitle": "Des cours organisés selon le programme algérien, de la 1re année moyenne au BAC : vidéos, résumés, exercices corrigés pas à pas et tests corrigés instantanément.",
+      "ctaPrimary": "Commencer gratuitement",
+      "ctaSecondary": "Voir le programme",
+      "noCard": "Le compte gratuit ne demande aucun moyen de paiement.",
+      "notebookTitle": "Leçon : fonctions exponentielles",
+      "notebookLevel": "3AS — Sciences expérimentales",
+      "notebookStep1": "Soit la fonction",
+      "notebookStep2": "Sa dérivée :",
+      "notebookStep3": "Donc f est strictement croissante sur",
+      "notebookPhysics": "Deuxième loi de Newton",
+      "notebookCheck": "Vérifier ma réponse"
+    },
+    "curriculum": {
+      "title": "Tout le programme algérien, niveau par niveau",
+      "subtitle": "Choisissez votre niveau et votre filière pour accéder directement à vos cours, exercices et sujets.",
+      "bem": "Préparation au BEM",
+      "bac": "Préparation au BAC",
+      "streams": "Filières",
+      "subjects": "Matières",
+      "unavailable": "Le programme ne peut pas être chargé pour le moment. Réessayez plus tard."
+    },
+    "features": {
+      "title": "Tout ce dont élèves et enseignants ont besoin, au même endroit",
+      "students": "Pour les élèves",
+      "teachers": "Pour les enseignants",
+      "s1t": "Cours vidéo structurés",
+      "s1d": "Reprenez là où vous vous êtes arrêté et suivez votre progression par chapitre.",
+      "s2t": "Exercices corrigés en détail",
+      "s2d": "Des corrections pas à pas, lisibles sur téléphone.",
+      "s3t": "Tests corrigés instantanément",
+      "s3d": "Minuteur, sauvegarde automatique et note avec correction.",
+      "s4t": "Points forts et points faibles",
+      "s4d": "Identifiez les chapitres à réviser avant l'examen.",
+      "t1t": "Publiez vos cours facilement",
+      "t1d": "Vidéos, PDF et saisie LaTeX des équations.",
+      "t2t": "Créez des tests intelligents",
+      "t2d": "Questions de plusieurs types, ordre aléatoire, correction automatique ou manuelle.",
+      "t3t": "Suivez vos élèves",
+      "t3d": "Résultats, assiduité et chapitres difficiles de chaque élève.",
+      "t4t": "Cours en direct",
+      "t4d": "Planifiez vos séances via Google Meet ou Zoom et enregistrez la présence."
+    },
+    "math": {
+      "title": "Une écriture mathématique et physique professionnelle",
+      "subtitle": "Les formules s'affichent avec une typographie mathématique claire, adaptée à l'écran du téléphone, comme dans le manuel scolaire.",
+      "limits": "Limites",
+      "derivatives": "Dérivation",
+      "sequences": "Suites",
+      "probability": "Probabilités",
+      "mechanics": "Mécanique",
+      "electricity": "Électricité",
+      "nuclear": "Transformations nucléaires",
+      "waves": "Ondes"
+    },
+    "how": {
+      "title": "Trois étapes pour commencer",
+      "step1t": "Créez votre compte",
+      "step1d": "Par e-mail, en moins d'une minute.",
+      "step2t": "Choisissez niveau et filière",
+      "step2d": "Nous affichons uniquement le contenu de votre programme.",
+      "step3t": "Apprenez et évaluez-vous",
+      "step3d": "Cours, exercices et tests corrigés instantanément."
+    },
+    "pricing": {
+      "title": "Commencez gratuitement, abonnez-vous si besoin",
+      "subtitle": "Paiement par virement postal ou bancaire, et bientôt par carte Edahabia et CIB.",
+      "freeName": "Compte gratuit",
+      "freeDesc": "Accès à tout le contenu gratuit et aux leçons d'essai.",
+      "freePrice": "Gratuit",
+      "freeF1": "Cours et exercices gratuits",
+      "freeF2": "Suivi de progression et badges",
+      "freeF3": "Archive des sujets gratuits",
+      "perPeriod": "/ {days} jours",
+      "choose": "Choisir cet abonnement",
+      "plansSoon": "Les offres d'abonnement seront annoncées prochainement par l'administration."
+    },
+    "cta": {
+      "title": "Prêt pour le prochain examen ?",
+      "subtitle": "Créez votre compte gratuit et commencez à réviser aujourd'hui.",
+      "teacherTitle": "Vous êtes enseignant ?",
+      "teacherText": "Déposez votre candidature et publiez vos cours pour des milliers d'élèves.",
+      "teacherButton": "Rejoindre comme enseignant"
+    }
+  },
+  "footer": {
+    "tagline": "Plateforme algérienne d'enseignement des mathématiques et des sciences physiques.",
+    "platform": "Plateforme",
+    "account": "Compte",
+    "legal": "Conditions et confidentialité",
+    "contact": "Contact",
+    "rights": "© {year} ACADEMY DZ. Tous droits réservés."
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Bon retour ! Saisissez vos identifiants pour continuer.",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Pas encore de compte ?",
+      "signupLink": "Créer un compte gratuit"
+    },
+    "signup": {
+      "title": "Créer un compte",
+      "subtitle": "Rejoignez ACADEMY DZ gratuitement.",
+      "student": "Élève",
+      "teacher": "Enseignant",
+      "accountType": "Type de compte",
+      "teacherNote": "Votre candidature sera examinée par l'administration avant l'activation des droits enseignant.",
+      "level": "Niveau scolaire",
+      "stream": "Filière",
+      "streamHint": "À partir de la 1re année secondaire",
+      "terms": "J'accepte les <link>conditions d'utilisation et la politique de confidentialité</link>",
+      "submit": "Créer le compte",
+      "haveAccount": "Déjà inscrit ?",
+      "loginLink": "Se connecter",
+      "closed": "Les inscriptions sont temporairement fermées."
+    },
+    "fields": {
+      "fullName": "Nom complet",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "passwordHint": "Au moins 8 caractères, avec une lettre et un chiffre.",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe"
+    },
+    "checkEmail": {
+      "title": "Vérifiez votre boîte mail",
+      "text": "Nous avons envoyé un lien de confirmation à {email}. Ouvrez-le pour activer votre compte.",
+      "hint": "Rien reçu ? Vérifiez vos courriers indésirables.",
+      "back": "Retour à la connexion"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "subtitle": "Indiquez votre e-mail, nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+      "submit": "Envoyer le lien",
+      "sent": "Si cette adresse est enregistrée, vous recevrez un e-mail dans quelques minutes.",
+      "back": "Retour à la connexion"
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "subtitle": "Choisissez un mot de passe robuste que vous n'avez jamais utilisé.",
+      "submit": "Enregistrer le mot de passe",
+      "success": "Mot de passe modifié avec succès."
+    },
+    "errors": {
+      "invalid_credentials": "E-mail ou mot de passe incorrect.",
+      "email_not_confirmed": "Votre adresse e-mail n'est pas encore confirmée. Consultez l'e-mail de confirmation.",
+      "user_already_exists": "Un compte existe déjà avec cette adresse e-mail.",
+      "weak_password": "Mot de passe trop faible. Choisissez-en un plus long et moins prévisible.",
+      "rate_limited": "Trop de tentatives. Patientez un instant puis réessayez.",
+      "registration_closed": "Les inscriptions sont temporairement fermées.",
+      "account_suspended": "Ce compte est suspendu. Contactez l'administration.",
+      "link_invalid": "Lien invalide ou expiré. Demandez-en un nouveau.",
+      "session_missing": "Session expirée. Rouvrez le lien de réinitialisation depuis votre e-mail.",
+      "invalid_input": "Veuillez corriger les champs signalés.",
+      "unknown": "Une erreur inattendue s'est produite. Veuillez réessayer."
+    }
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "email": "Saisissez une adresse e-mail valide.",
+    "passwordMin": "Le mot de passe doit contenir au moins 8 caractères.",
+    "passwordWeak": "Le mot de passe doit contenir au moins une lettre et un chiffre.",
+    "passwordMax": "Le mot de passe est trop long.",
+    "nameMin": "Saisissez votre nom complet (2 caractères minimum).",
+    "nameMax": "Le nom est trop long.",
+    "terms": "Vous devez accepter les conditions pour continuer.",
+    "mismatch": "Les mots de passe ne correspondent pas.",
+    "phone": "Saisissez un numéro valide (ex. 0550123456).",
+    "level": "Choisissez un niveau valide.",
+    "stream": "Cette filière ne correspond pas au niveau choisi.",
+    "tooLong": "Le texte est trop long."
+  },
+  "dashboard": {
+    "greeting": "Bonjour, {name}",
+    "areas": {
+      "student": "Espace élève",
+      "teacher": "Espace enseignant",
+      "content": "Gestion du contenu",
+      "admin": "Administration"
+    },
+    "switchArea": "Changer d'espace",
+    "nav": {
+      "overview": "Vue d'ensemble",
+      "profile": "Profil",
+      "users": "Utilisateurs",
+      "applications": "Candidatures enseignants",
+      "curriculum": "Programme",
+      "settings": "Paramètres",
+      "application": "Candidature enseignant"
+    },
+    "account": "Mon compte",
+    "student": {
+      "title": "Tableau de bord élève",
+      "subtitle": "Votre progression et votre activité au même endroit.",
+      "points": "Points",
+      "streak": "Jours consécutifs",
+      "lessons": "Leçons terminées",
+      "exercises": "Exercices résolus",
+      "achievements": "Badges",
+      "levelMissing": "Vous n'avez pas encore indiqué votre niveau.",
+      "levelMissingAction": "Indiquer mon niveau",
+      "yourLevel": "Votre niveau : {level}",
+      "emptyTitle": "Aucune activité pour l'instant",
+      "emptyText": "Votre progression dans les leçons, exercices et tests apparaîtra ici dès que vous commencerez."
+    },
+    "teacher": {
+      "title": "Tableau de bord enseignant",
+      "subtitle": "Vos cours et vos élèves en un coup d'œil.",
+      "courses": "Cours",
+      "published": "Publiés",
+      "drafts": "Brouillons",
+      "students": "Élèves inscrits",
+      "emptyTitle": "Vous n'avez encore créé aucun cours",
+      "emptyText": "Les outils de création de cours et de leçons constituent la prochaine étape du développement."
+    },
+    "admin": {
+      "title": "Administration",
+      "subtitle": "Chiffres réels issus de la base de données.",
+      "totalUsers": "Utilisateurs",
+      "students": "Élèves",
+      "teachers": "Enseignants",
+      "courses": "Cours",
+      "pendingApplications": "Candidatures en attente",
+      "recent": "Dernières inscriptions",
+      "noRecent": "Aucune inscription pour l'instant.",
+      "joined": "Inscrit le {date}"
+    },
+    "content": {
+      "title": "Gestion du contenu",
+      "subtitle": "Revue du contenu et organisation du programme.",
+      "pendingReviews": "Cours en attente de revue",
+      "openReports": "Signalements ouverts",
+      "chapters": "Chapitres enregistrés"
+    },
+    "pending": {
+      "title": "Votre candidature est en cours d'examen",
+      "text": "Merci de votre intérêt pour l'enseignement sur ACADEMY DZ. L'administration examinera votre demande et vous serez informé de la décision.",
+      "rejected": "Votre candidature n'a pas été retenue.",
+      "noteLabel": "Note de l'administration :",
+      "detailsTitle": "Présentez-vous",
+      "detailsText": "Ajoutez des informations pour aider l'administration à étudier votre demande.",
+      "subjects": "Matières enseignées",
+      "experience": "Années d'expérience",
+      "qualifications": "Qualifications (diplôme, établissement…)",
+      "motivation": "Pourquoi souhaitez-vous enseigner sur la plateforme ?",
+      "submit": "Enregistrer la candidature",
+      "status": "Statut : {status}",
+      "statuses": {
+        "pending": "En cours d'examen",
+        "approved": "Acceptée",
+        "rejected": "Refusée"
+      },
+      "noApplication": "Aucune candidature enseignant sur votre compte.",
+      "apply": "Postuler comme enseignant",
+      "saved": "Informations de candidature enregistrées.",
+      "error": "Impossible d'enregistrer la candidature. Réessayez.",
+      "submitted": "Votre candidature a été envoyée à l'administration.",
+      "alreadyTeacher": "Votre compte dispose du rôle d'enseignant.",
+      "goTeacher": "Aller à l'espace enseignant",
+      "closed": "Les candidatures enseignants sont actuellement fermées."
+    },
+    "applications": {
+      "title": "Candidatures enseignants",
+      "subtitle": "Examinez les candidatures puis acceptez-les ou refusez-les. L'acceptation accorde immédiatement le rôle d'enseignant.",
+      "empty": "Aucune candidature en attente.",
+      "emptyText": "Les nouvelles candidatures apparaîtront ici dès l'inscription des enseignants.",
+      "approve": "Accepter",
+      "reject": "Refuser",
+      "note": "Note pour le candidat",
+      "approved": "Candidature acceptée : rôle d'enseignant accordé.",
+      "rejected": "Candidature refusée.",
+      "error": "Action impossible. La candidature a peut-être déjà été traitée.",
+      "years": "{years, plural, =0 {sans expérience} one {# an d'expérience} other {# ans d'expérience}}",
+      "submitted": "Déposée le {date}",
+      "noDetails": "Le candidat n'a pas encore ajouté d'informations."
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "subtitle": "Vos informations personnelles et scolaires.",
+    "personal": "Informations personnelles",
+    "studies": "Scolarité",
+    "privacy": "Confidentialité",
+    "phone": "Téléphone",
+    "wilaya": "Wilaya",
+    "school": "Établissement",
+    "locale": "Langue de l'interface",
+    "leaderboard": "Affichage dans le classement",
+    "leaderboardOptions": {
+      "public": "Avec mon nom",
+      "anonymous": "Sous un pseudonyme",
+      "hidden": "Ne pas apparaître"
+    },
+    "email": "Adresse e-mail",
+    "emailHint": "Pour changer d'adresse e-mail, contactez le support.",
+    "saved": "Modifications enregistrées.",
+    "error": "Impossible d'enregistrer. Réessayez."
+  },
+  "legal": {
+    "title": "Conditions d'utilisation et politique de confidentialité",
+    "updated": "Dernière mise à jour : {date}",
+    "intro": "Cette page décrit les conditions d'utilisation d'ACADEMY DZ et la manière dont nous traitons vos données personnelles. Elle doit être relue par l'administration avec un juriste avant le lancement officiel.",
+    "s1t": "Utilisation de la plateforme",
+    "s1d": "La plateforme est destinée à l'apprentissage des mathématiques et des sciences physiques. Chaque utilisateur fournit des informations exactes, garde son mot de passe secret et ne partage ni son compte ni le contenu payant.",
+    "s2t": "Contenu pédagogique",
+    "s2d": "Le contenu est publié par des enseignants approuvés et relu par l'administration. Les enseignants conservent leurs droits sur leurs supports ; toute copie ou rediffusion sans autorisation est interdite.",
+    "s3t": "Données collectées",
+    "s3d": "Nom, e-mail, niveau et filière, et facultativement téléphone et wilaya, ainsi que votre progression, vos résultats et les reçus de paiement que vous envoyez. Nous ne vendons pas vos données.",
+    "s4t": "Protection des données",
+    "s4d": "Les données sont stockées dans une base protégée par des permissions strictes par rôle ; seuls le payeur et les personnes chargées de la vérification voient les reçus. Nous respectons la loi 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel.",
+    "s5t": "Abonnements et paiements",
+    "s5d": "Aucun abonnement n'est activé avant la confirmation effective du paiement, par vérification manuelle du reçu ou par confirmation de la passerelle de paiement. Les factures restent disponibles dans votre compte.",
+    "s6t": "Vos droits",
+    "s6d": "Vous pouvez consulter et corriger vos données depuis votre profil et demander la suppression de votre compte auprès du support. Vous choisissez aussi comment vous apparaissez dans le classement, ou vous pouvez le masquer."
+  },
+  "errors": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "La page a peut-être été déplacée ou le lien est incorrect.",
+    "genericTitle": "Une erreur s'est produite",
+    "genericText": "Un problème est survenu lors de l'affichage de cette page. Vous pouvez réessayer.",
+    "forbiddenTitle": "Accès refusé",
+    "forbiddenText": "Vous n'avez pas l'autorisation d'accéder à cette page.",
+    "suspendedTitle": "Compte suspendu",
+    "suspendedText": "Ce compte a été suspendu. Contactez l'administration pour plus d'informations.",
+    "goHome": "Retour à l'accueil"
+  }
+}

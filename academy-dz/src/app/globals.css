@@ -1,26 +1,198 @@
+/*
+  ACADEMY DZ design system
+  VOICE   everyday learning tool: calm, academic, precise
+  IDEA    the Algerian school notebook (كراس): ink-blue writing, a fine grid,
+          and the red margin rule used sparingly to mark what matters
+  COLOUR  white ground, ink blue (#2547b8) leads, flag green for success,
+          margin red (#d21034) as the sharp accent; deep ink night theme
+  TYPE    Noto Kufi Arabic (display) + IBM Plex Sans Arabic (text, Latin included)
+  LAYOUT  mobile-first; content up to 1240px; dashboard = sidebar on desktop,
+          bottom navigation on phones
+*/
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Noto Kufi Arabic Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --color-ink-50: #eef3ff;
+  --color-ink-100: #dce6ff;
+  --color-ink-200: #b9ccff;
+  --color-ink-300: #8eabf7;
+  --color-ink-400: #5f84ea;
+  --color-ink-500: #3a62d6;
+  --color-ink-600: #2547b8;
+  --color-ink-700: #1d3893;
+  --color-ink-800: #192f74;
+  --color-ink-900: #16255b;
+  --color-ink-950: #0e1738;
+
+  --color-flag-50: #e8f6ef;
+  --color-flag-100: #c9ead9;
+  --color-flag-600: #0b7a4b;
+  --color-flag-700: #075c38;
+
+  --color-margin-50: #fdeaee;
+  --color-margin-500: #d21034;
+  --color-margin-600: #b00d2b;
+
+  --breakpoint-xs: 400px;
+}
 
 :root {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --surface: #f5f7fc;
+  --card: #ffffff;
+  --muted-foreground: #4b5873;
+  --border: #dfe5f0;
+  --input: #c8d1e1;
+  --ring: #3a62d6;
+  --primary: #2547b8;
+  --primary-hover: #1d3893;
+  --primary-foreground: #ffffff;
+  --accent: #d21034;
+  --success: #0b7a4b;
+  --success-soft: #e8f6ef;
+  --danger: #b00d2b;
+  --danger-soft: #fdeaee;
+  --warning: #9a5b00;
+  --warning-soft: #fff4e0;
+  --grid-line: rgb(37 71 184 / 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #0a1020;
+    --foreground: #e7ecf7;
+    --surface: #0f1829;
+    --card: #111b2f;
+    --muted-foreground: #9fabc4;
+    --border: #22304d;
+    --input: #31415f;
+    --ring: #8eabf7;
+    --primary: #5f84ea;
+    --primary-hover: #8eabf7;
+    --primary-foreground: #0a1020;
+    --accent: #ff5c74;
+    --success: #4cc38a;
+    --success-soft: #0e2a1f;
+    --danger: #ff6b81;
+    --danger-soft: #3a121b;
+    --warning: #f0b453;
+    --warning-soft: #33250c;
+    --grid-line: rgb(142 171 247 / 0.07);
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Squared notebook paper */
+  .bg-notebook {
+    background-color: var(--card);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  /* The red margin rule of the cahier, on the inline-start side */
+  .margin-rule {
+    position: relative;
+  }
+  .margin-rule::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 2.25rem;
+    width: 1.5px;
+    background: var(--accent);
+    opacity: 0.75;
+  }
+}
+
+/* Mathematics: always left-to-right, isolated from Arabic text direction,
+   and scrollable instead of overflowing on narrow screens. */
+.katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 1.08em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+  margin-block: 0.75rem;
+}
+.katex-display > .katex {
+  white-space: nowrap;
 }

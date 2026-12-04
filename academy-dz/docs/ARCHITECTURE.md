@@ -1,0 +1,163 @@
+# ACADEMY DZ — Architecture
+
+## 1. Principles
+
+1. **The database is the security boundary.** Every table has Row Level
+   Security; every privilege is granted explicitly (per table, often per
+   column). The web app is never the only check: a direct call to the
+   Supabase API with a stolen browser key can do exactly what the UI allows,
+   nothing more.
+2. **Critical transitions are database functions.** Grading, payment
+   verification, subscription activation, teacher approval, enrolment,
+   moderation: each is one atomic, audited Postgres function that re-checks
+   permissions. The UI calls them; it never assembles the result itself.
+3. **No fake data.** Statistics are live `COUNT`s, plans and curriculum come
+   from tables, payments are only "paid" after a staff member or the payment
+   gateway confirms them. Educational content is created by teachers.
+4. **Phone first, Arabic first.** RTL by default, logical CSS properties,
+   16 px inputs (no iOS zoom), bottom navigation on phones, KaTeX forced LTR
+   and horizontally scrollable.
+
+## 2. System overview
+
+```mermaid
+flowchart LR
+  B[Browser / phone] -- HTTPS --> V[Vercel: Next.js]
+  B -- "Auth (sign-in, sign-up, reset)\npublishable key" --> SA[Supabase Auth]
+  V -- "user JWT (cookies)\nRLS applies" --> PG[(Postgres + RLS)]
+  V -- "secret key, server only\n(staff tasks, webhooks)" --> PG
+  SA --> PG
+  V --> ST[Supabase Storage]
+  SA -- e-mails --> M[SMTP provider]
+  GH[GitHub Actions] -- "migrations (manual)" --> PG
+  GH -- "CI: lint, types, unit,\nDB security, e2e" --> GH
+```
+
+* **Proxy** (`src/proxy.ts`, Next.js 16's renamed middleware) refreshes the
+  Supabase session cookie, picks the locale and redirects signed-out users
+  away from `/dashboard` *optimistically*. Pages re-verify on the server.
+* **Server Components** read data as the signed-in user (`lib/supabase/server.ts`),
+  so RLS filters every query.
+* **Public, cacheable data** (curriculum, plans, public settings, wilayas) is
+  read with a cookie-less anonymous client inside `'use cache'` functions
+  (`lib/data/public.ts`), so the landing page is static and fast.
+* **Server Actions** validate input with Zod, call the database as the user,
+  and return error codes that the client translates. Next.js checks the
+  `Origin` header of every Server Action (CSRF protection).
+* **Authentication calls** (sign-in, sign-up, reset) run in the browser
+  against Supabase Auth so its per-IP rate limits apply to each visitor
+  instead of to Vercel's shared IPs. The session is stored in cookies and
+  verified by the server (`getClaims`) on every request.
+* E-mail links point to `/auth/confirm`, which verifies the one-time token on
+  the server (`verifyOtp`) and sets the session — links work across devices.
+
+## 3. Roles and permissions
+
+Roles live in `user_roles` (a user can hold several). Permissions are
+codes mapped to roles in `role_permissions`; `super_admin` implicitly holds
+all of them. Suspended accounts lose every role-based privilege immediately
+(`has_role` / `has_permission` require `profiles.status = 'active'`).
+
+| Permission | Super admin | Content manager | Teacher | Student |
+|---|:-:|:-:|:-:|:-:|
+| users.view | ✓ | ✓ | | |
+| users.manage, teachers.approve, settings.manage, audit.view | ✓ | | | |
+| curriculum.manage, courses.manage_all, courses.review, content.moderate, exams.manage_all | ✓ | ✓ | | |
+| analytics.view | ✓ | ✓ | | |
+| payments.view, payments.verify, billing.manage, announcements.platform | ✓ | | | |
+| courses.create, live.create | ✓ | | ✓ | |
+
+Ownership rules (a teacher manages *their* courses, a student sees *their*
+attempts, payments and messages) are written directly in the RLS policies.
+
+Dashboard areas: `/dashboard/admin`, `/dashboard/content`,
+`/dashboard/teacher`, `/dashboard/student`; `/dashboard` redirects to the
+first area the user may open. A teacher whose application is pending has
+no role yet and lands on `/dashboard/application`.
+
+## 4. Database
+
+63 tables in `public`, 11 migrations in `supabase/migrations/`.
+
+| Domain | Tables |
+|---|---|
+| Identity & access | profiles, user_roles, permissions, role_permissions, audit_logs, platform_settings, wilayas |
+| Curriculum | levels, streams, level_streams, subjects, level_subjects, chapters, chapter_streams |
+| People | student_profiles, teacher_profiles, teacher_subjects, teacher_applications |
+| Courses & content | courses, course_streams, course_sections, lessons, lesson_contents, resources, exam_papers, enrollments, review_requests |
+| Assessment | questions, question_choices, question_answer_keys, exercises, exercise_solutions, exercise_progress, exams, exam_sections, exam_questions, exam_attempts, attempt_answers, answer_grades |
+| Progress & gamification | lesson_progress, daily_activity, points_ledger, achievements, user_achievements, challenges, challenge_completions |
+| Subscriptions & payments | subscription_plans, subscriptions, payments, discount_codes, discount_redemptions, invoices, payment_events |
+| Communication & live | notifications, announcements, conversations, conversation_participants, messages, comments, content_reports, live_sessions, live_session_links, live_attendance |
+
+```mermaid
+erDiagram
+  profiles ||--o{ user_roles : has
+  profiles ||--o| student_profiles : "is student"
+  profiles ||--o| teacher_profiles : "is teacher"
+  profiles ||--o{ teacher_applications : submits
+  levels ||--o{ level_streams : offers
+  streams ||--o{ level_streams : ""
+  subjects ||--o{ chapters : contains
+  levels ||--o{ chapters : ""
+  teacher_profiles ||--o{ courses : teaches
+  courses ||--o{ course_sections : ""
+  course_sections ||--o{ lessons : ""
+  lessons ||--o| lesson_contents : "protected body/video"
+  courses ||--o{ enrollments : ""
+  profiles ||--o{ enrollments : ""
+  exams ||--o{ exam_sections : ""
+  exam_sections ||--o{ exam_questions : ""
+  questions ||--o{ exam_questions : ""
+  questions ||--o| question_answer_keys : "never readable by students"
+  exams ||--o{ exam_attempts : ""
+  exam_attempts ||--o{ attempt_answers : ""
+  attempt_answers ||--o| answer_grades : ""
+  subscription_plans ||--o{ subscriptions : ""
+  payments ||--o| subscriptions : activates
+  payments ||--o| invoices : ""
+  profiles ||--o{ payments : pays
+```
+
+Key safeguards (all covered by `tests/db`):
+
+* Answer keys, question bodies and other students' attempts are unreachable
+  for students; attempts and grades are written only by functions.
+* Paid lesson content (`lesson_contents`) is readable only with an active
+  enrolment or a subscription that covers the course's level.
+* `verify_payment` (staff) and `confirm_provider_payment` (webhook, server
+  only) are idempotent; amounts are re-computed in SQL, mismatches rejected.
+* Sign-up cannot grant roles; teacher sign-up only creates an application.
+  "Registration closed" is enforced by a deferred trigger on `auth.users`.
+* Rate limits (messages, comments, payment requests) are enforced in SQL.
+* Storage buckets: public avatars/covers; private resources, question images,
+  exam papers and payment receipts with folder-based policies; receipts are
+  immutable.
+* Arabic search: diacritics/tatweel stripped and letter variants unified
+  (`normalize_search_text`) + trigram indexes.
+
+## 5. Front end
+
+* Design language: the Algerian school notebook (كراس) — ink-blue primary
+  `#2547b8`, flag green for success, margin red `#d21034` as accent, squared
+  paper and red margin rule as motifs. Fonts: Noto Kufi Arabic (headings),
+  IBM Plex Sans Arabic (text). Dark mode follows the device setting.
+* Components: small in-house kit on Radix primitives (dialog, dropdown,
+  direction provider) + Tailwind; native `<select>` on purpose (best on phones).
+* Every page has loading (Suspense skeletons), empty and error states; a
+  localized 404 and error boundary exist for each language.
+* Security headers: CSP (`frame-ancestors 'none'`, Supabase-only
+  `connect-src`), HSTS in production, `nosniff`, `X-Frame-Options`, strict
+  referrer and permissions policies.
+
+## 6. Roadmap
+
+| Phase | Deliverables |
+|---|---|
+| 3 | Users & roles admin (search, suspend, grant roles), curriculum & chapters editor, platform settings UI, audit log viewer |
+| 4 | Course builder (sections, lessons, LaTeX editor with live preview, resources upload, review workflow), public catalogue & search |
+| 5 | Question bank (all question types), exercises with step-by-step solutions, exam engine (timer, autosave, randomization, server grading, manual grading, corrections release) |
+| 6 | Video player (YouTube/Vimeo/Bunny, resume), progress tracking, achievements, leaderboard, notifications, messaging, comments, live classes |
+| 7 | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |
+| 8 | Analytics dashboards with charts, performance budget, accessibility audit, backups & restore drill |
+| 9 | Production launch checklist, final guides |

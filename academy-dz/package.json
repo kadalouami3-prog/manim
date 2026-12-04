@@ -6,9 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:unit": "vitest run --project unit",
+    "test:db": "vitest run --project db",
+    "test:e2e": "playwright test --trace off",
+    "db:up": "bash scripts/db-local.sh up",
+    "db:down": "bash scripts/db-local.sh down",
+    "db:reset": "bash scripts/db-local.sh reset",
+    "db:migrate": "bash scripts/db-local.sh migrate"
   },
   "dependencies": {
+    "@fontsource-variable/noto-kufi-arabic": "^5.3.0",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
@@ -47,5 +57,8 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }

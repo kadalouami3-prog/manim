@@ -215,7 +215,7 @@ begin
         perform private.award_points(_user_id, _a.reward_points, 'achievement', _a.id);
       end if;
       insert into public.notifications (user_id, kind, title, body, link)
-      values (_user_id, 'achievement', _a.name_ar, _a.description_ar, '/dashboard/achievements');
+      values (_user_id, 'achievement', _a.name_ar, _a.description_ar, '/dashboard/student/achievements');
     end if;
   end loop;
 end;
