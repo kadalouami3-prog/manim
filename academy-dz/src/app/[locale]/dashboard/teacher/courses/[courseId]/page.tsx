@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { CourseAssessments } from "@/components/assessments/course-assessments";
 import { CourseForm } from "@/components/courses/course-form";
 import { CourseStatusPanel, CoverUploader } from "@/components/courses/course-tools";
 import { OutlineEditor, type OutlineLesson, type OutlineSection } from "@/components/courses/outline-editor";
@@ -81,6 +82,14 @@ export default async function CourseEditorPage({ params }: PageProps<"/[locale]/
             </CardHeader>
             <CardContent>
               <OutlineEditor courseId={course.id} sections={(sections ?? []) as OutlineSection[]} lessons={(lessons ?? []) as OutlineLesson[]} />
+            </CardContent>
+          </Card>
+          <Card className="order-2 min-w-0 lg:order-none">
+            <CardHeader>
+              <CardTitle>{t("teacherCourses.editor.assessments")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CourseAssessments courseId={course.id} />
             </CardContent>
           </Card>
           <Card className="order-3 min-w-0 lg:order-none">

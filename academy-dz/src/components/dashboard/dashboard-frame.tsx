@@ -1,6 +1,8 @@
 import {
   BookOpen,
   BookOpenCheck,
+  ClipboardCheck,
+  FileQuestion,
   Library,
   SearchCheck,
   ClipboardList,
@@ -55,11 +57,15 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
       );
     }
     if (area === "teacher") {
-      items.push({ href: "/dashboard/teacher/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> });
+      items.push(
+        { href: "/dashboard/teacher/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> },
+        { href: "/dashboard/teacher/questions", label: t("dashboard.nav.questions"), shortLabel: t("dashboard.nav.questionsShort"), icon: <FileQuestion aria-hidden /> },
+      );
     }
     if (area === "student") {
       items.push(
         { href: "/dashboard/student/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> },
+        { href: "/dashboard/student/attempts", label: t("dashboard.nav.results"), icon: <ClipboardCheck aria-hidden /> },
         { href: "/courses", label: t("dashboard.nav.catalog"), icon: <Library aria-hidden /> },
       );
     }

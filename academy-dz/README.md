@@ -22,8 +22,8 @@ designed for phones first.
 | 2 | Visual identity, landing page, navigation, authentication, responsive dashboards | ✅ done |
 | 3 | Admin: users & roles management, curriculum editor, platform settings, audit log | ✅ done |
 | 4 | Course builder, review workflow, catalogue & search, lesson viewer with progress | ✅ done |
-| 5 | Exercises, exam engine, grading | next (database ready) |
-| 6 | Video, progress, gamification, notifications | planned (database ready) |
+| 5 | Question bank, exercises, exam engine, grading | ✅ done |
+| 6 | Video, progress, gamification, notifications | next (database ready) |
 | 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | planned (database ready) |
 | 8 | Analytics, hardening, performance | planned |
 | 9 | Production deployment & guides | planned |
@@ -50,6 +50,12 @@ designed for phones first.
   search and level/subject filters, course pages, enrolment, lesson viewer
   (free previews, locked premium content enforced by the database), lesson
   completion with points, "My courses" with progress.
+- Question bank (7 question types, LaTeX, shared questions), course exercises
+  with step-by-step solutions (shown always, after an attempt, or on
+  release), and exams: timer, attempt limits, opening window, shuffling,
+  autosave, server grading (including equivalent math expressions), manual
+  grading of essays, results released immediately / after closing / on
+  publication with notifications, "My results" for students.
 - Profile page: personal details, wilaya, level/stream, leaderboard privacy,
   interface language.
 

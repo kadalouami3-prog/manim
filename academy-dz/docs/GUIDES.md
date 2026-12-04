@@ -86,6 +86,45 @@ grow with each phase.
    Changes to a published course are live immediately. Only drafts can be
    deleted.
 
+### Question bank
+
+1. **بنك الأسئلة → سؤال جديد:** choose the type, level and subject, write the
+   question (formulas allowed, with a live preview) and its answer:
+   * **اختيار من متعدد**: one or several correct options (several = the
+     student must tick exactly those);
+   * **صحيح أو خطأ**;
+   * **إجابة قصيرة**: one accepted answer per line; extra spaces, hamza forms
+     and diacritics are ignored;
+   * **إجابة عددية**: value, tolerance (absolute, or relative such as 0.02 =
+     ±2 %) and unit; students may type `9,81` or `9.81`;
+   * **عبارة رياضية**: any equivalent expression is accepted (`(x+1)^2` =
+     `x^2+2x+1`); the expression is checked when you leave the field;
+   * **إجابة مفصّلة**: graded by you after the exam.
+2. Add a **worked solution** (shown to students after the exam, according to
+   the exam's rule) and tick **مشاركة مع الأساتذة** to let colleagues reuse
+   the question (they cannot edit it).
+3. A question used in an exam cannot be deleted; remove it from the exam
+   first.
+
+### Exercises and exams (in a course)
+
+1. In the course editor, the **التمارين والاختبارات** card lists them.
+2. **تمرين:** statement, hints, a step-by-step solution, and when the solution
+   is shown: always, after the student presses «حاولت حلّه», or when you
+   tick **نشر الحل الآن**. Tick **منشور** to show it in the course.
+3. **اختبار:** save the settings first — duration (empty = untimed), number of
+   attempts, opening/closing time (Algeria time), shuffling, passing score,
+   and when results are shown: right after submitting, after closing, or
+   when you publish them. Then add questions from your bank (or **سؤال جديد**,
+   which brings you back to the exam), set the points of each, order them,
+   and tick **منشور**.
+4. Once a student has started, the questions and points are frozen (you can
+   still change the settings and the order).
+5. **النتائج:** attempts with scores and the class average. Open an attempt
+   to grade essays (or change an automatic grade) with a note for the
+   student. For exams whose results you publish yourself, press
+   **نشر النتائج**: students get a notification.
+
 ## Student
 
 1. Sign up with your name, e-mail, password, **level** (1AM → 3AS) and, from
@@ -102,8 +141,17 @@ grow with each phase.
    attached files, then press **أنهيت هذا الدرس**: you earn points (once per
    lesson) and move to the next lesson. **دوراتي** in your dashboard shows
    every enrolled course with a progress bar.
-5. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
+5. **Exercises:** read the statement, try it on paper, then press
+   «حاولت حلّه» to see the solution (unless the teacher releases it later),
+   and mark it «نجحت في حلّه» (points) or «أحتاج مساعدة».
+6. **Exams:** the exam page shows the duration, attempts and rules. Once you
+   press **ابدأ الاختبار** the timer runs even if you close the page; every
+   answer is saved automatically («محفوظ»), so you can reload or come back
+   from another device. Submit with **تسليم** (or it is submitted when time is
+   up). Your score and corrections appear according to the teacher's rule;
+   **نتائجي** lists all your attempts.
+7. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
    interface language, and how you appear on the leaderboard: real name,
    pseudonym (default) or hidden.
-6. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
+8. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
    link valid on any device.

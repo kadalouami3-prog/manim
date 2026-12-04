@@ -26,3 +26,15 @@ describe("<Tex>", () => {
     expect(container.querySelector("#a")).toBeNull();
   });
 });
+
+describe("KaTeX versions", () => {
+  it("the Markdown renderer uses the same KaTeX as the stylesheet", async () => {
+    // A mismatch silently breaks layout (fractions collapse) because the CSS
+    // targets another version's HTML structure.
+    const { createRequire } = await import("node:module");
+    const req = createRequire(import.meta.url);
+    const own = req("katex/package.json").version;
+    const viaRehype = createRequire(req.resolve("rehype-katex"))("katex/package.json").version;
+    expect(viaRehype).toBe(own);
+  });
+});

@@ -266,9 +266,10 @@ describe("rate limiting", () => {
 
   it("the key-based limiter is reserved for server code", async () => {
     const s = await createUser(["student"]);
-    const { error } = await s.client.rpc("check_rate_limit_key", { _key: "ip:1.2.3.4", _max_hits: 1, _window_seconds: 60 });
+    const limiterKey = `ip:test-${crypto.randomUUID()}`;
+    const { error } = await s.client.rpc("check_rate_limit_key", { _key: limiterKey, _max_hits: 1, _window_seconds: 60 });
     expect(error).not.toBeNull();
-    const { data } = await admin.rpc("check_rate_limit_key", { _key: "ip:1.2.3.4", _max_hits: 1, _window_seconds: 60 });
+    const { data } = await admin.rpc("check_rate_limit_key", { _key: limiterKey, _max_hits: 1, _window_seconds: 60 });
     expect(data).toBe(true);
   });
 });

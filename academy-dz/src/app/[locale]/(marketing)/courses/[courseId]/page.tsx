@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { BookOpen, CheckCircle2, Eye, Lock, PlayCircle, Video } from "lucide-react";
+import { BookOpen, CheckCircle2, ClipboardList, Eye, Lock, PencilLine, PlayCircle, Video } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { RichText } from "@/components/content/rich-text";
@@ -109,6 +109,8 @@ async function CourseDetail({ params }: { params: Promise<{ courseId: string }> 
             </h2>
             {view.lessons.length === 0 ? <p className="text-muted-foreground">{t("course.noLessons")}</p> : <Outline view={view} learner={learner} lessonHref={lessonHref} />}
           </section>
+
+          <Practice courseId={course.id} />
         </div>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-20 lg:self-start">
@@ -231,6 +233,68 @@ async function Outline({ view, learner, lessonHref }: { view: CourseView; learne
           </ol>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Exercises and exams of the course that the visitor may see (RLS filters drafts and locked content). */
+async function Practice({ courseId }: { courseId: string }) {
+  const viewer = await getViewer();
+  const supabase = await createClient();
+  const [t, { data: exercises }, { data: exams }, progress] = await Promise.all([
+    getTranslations(),
+    supabase.from("exercises").select("id, title, difficulty, status").eq("course_id", courseId).order("sort_order").order("created_at"),
+    supabase.from("exams").select("id, title, kind, duration_minutes, status").eq("course_id", courseId).order("created_at"),
+    viewer
+      ? supabase.from("exercise_progress").select("exercise_id, status").eq("student_id", viewer.id)
+      : Promise.resolve({ data: [] as { exercise_id: string; status: string }[] }),
+  ]);
+  if (!exercises?.length && !exams?.length) return null;
+  const solved = new Map((progress.data ?? []).map((p) => [p.exercise_id as string, p.status as string]));
+  return (
+    <div className="mt-8 grid gap-6 md:grid-cols-2">
+      {exercises?.length ? (
+        <section aria-labelledby="exercises">
+          <h2 id="exercises" className="mb-3 text-xl font-bold">
+            {t("exercises.heading")}
+          </h2>
+          <ul className="divide-y rounded-2xl border bg-card">
+            {exercises.map((x) => (
+              <li key={x.id}>
+                <Link href={`/courses/${courseId}/exercises/${x.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-surface">
+                  {solved.get(x.id) === "solved" ? (
+                    <CheckCircle2 aria-label={t("exercises.student.status.solved")} className="size-5 shrink-0 text-success" />
+                  ) : (
+                    <PencilLine aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+                  )}
+                  <span className="min-w-0 flex-1">{x.title}</span>
+                  {x.status !== "published" ? <Badge variant="warning">{t("teacherCourses.editor.lessonDraft")}</Badge> : null}
+                  <Badge variant="outline">{t(`assess.difficulty.${x.difficulty}`)}</Badge>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {exams?.length ? (
+        <section aria-labelledby="exams">
+          <h2 id="exams" className="mb-3 text-xl font-bold">
+            {t("exams.heading")}
+          </h2>
+          <ul className="divide-y rounded-2xl border bg-card">
+            {exams.map((e) => (
+              <li key={e.id}>
+                <Link href={`/courses/${courseId}/exams/${e.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-surface">
+                  <ClipboardList aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+                  <span className="min-w-0 flex-1">{e.title}</span>
+                  {e.status !== "published" ? <Badge variant="warning">{t("teacherCourses.editor.lessonDraft")}</Badge> : null}
+                  <Badge variant="outline">{e.duration_minutes ? t("examIntro.minutes", { count: e.duration_minutes }) : t(`assess.kinds.${e.kind}`)}</Badge>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -173,10 +173,11 @@ describe("exam attempts", () => {
 describe("exercises", () => {
   it("'after_attempt' solutions unlock once the student records an attempt", async () => {
     const teacher = await createUser(["teacher"]);
+    const courseId = await createCourse(teacher.id);
     const { math, l3as } = await ids();
     const { data: ex } = await teacher.client
       .from("exercises")
-      .insert({ subject_id: math, level_id: l3as, title: "تمرين", statement: "احسب $\\lim_{x\\to 0} \\frac{\\sin x}{x}$", status: "published" })
+      .insert({ course_id: courseId, subject_id: math, level_id: l3as, title: "تمرين", statement: "احسب $\\lim_{x\\to 0} \\frac{\\sin x}{x}$", status: "published" })
       .select("id")
       .single();
     await teacher.client.from("exercise_solutions").insert({ exercise_id: ex!.id, solution: "النهاية تساوي 1" });
@@ -186,5 +187,19 @@ describe("exercises", () => {
     expect((await s.client.from("exercise_solutions").select("solution").eq("exercise_id", ex!.id)).data).toHaveLength(0);
     expect((await s.client.from("exercise_progress").insert({ exercise_id: ex!.id, status: "attempted" })).error).toBeNull();
     expect((await s.client.from("exercise_solutions").select("solution").eq("exercise_id", ex!.id)).data).toHaveLength(1);
+  });
+
+  it("teachers cannot publish a stand-alone exercise without review", async () => {
+    const teacher = await createUser(["teacher"]);
+    const { math, l3as } = await ids();
+    const { error } = await teacher.client
+      .from("exercises")
+      .insert({ subject_id: math, level_id: l3as, title: "تمرين حر", statement: "x", status: "published" });
+    expect(error?.code).toBe("42501");
+    const manager = await createUser(["content_manager"]);
+    const ok = await manager.client
+      .from("exercises")
+      .insert({ subject_id: math, level_id: l3as, title: "تمرين حر", statement: "x", status: "published" });
+    expect(ok.error).toBeNull();
   });
 });

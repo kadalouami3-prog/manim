@@ -123,6 +123,16 @@ Key safeguards (all covered by `tests/db`):
 
 * Answer keys, question bodies and other students' attempts are unreachable
   for students; attempts and grades are written only by functions.
+* Exam engine (`20261204101300_exam_engine.sql`): `start_exam_attempt`
+  (window, attempt limit, timer, per-attempt question order),
+  `get_attempt_paper` (no answer keys), `save_attempt_answer` (autosave, only
+  while open, 30 s grace), `submit_exam_attempt`, automatic closing of expired
+  attempts, `get_attempt_review` (corrections only once the exam's review rule
+  allows), `grade_attempt_answer`, `publish_exam_results`. Every automatic type
+  is graded in SQL; math expressions by a safe evaluator (tokenizer → RPN, no
+  dynamic SQL) comparing values at sample points. Teachers cannot publish
+  stand-alone exams/exercises without review, and an exam's question list is
+  frozen once students have attempts.
 * Paid lesson content (`lesson_contents`) is readable only with an active
   enrolment or a subscription that covers the course's level.
 * `verify_payment` (staff) and `confirm_provider_payment` (webhook, server
@@ -169,7 +179,7 @@ Key safeguards (all covered by `tests/db`):
 |---|---|
 | 3 ✅ | Users & roles admin (search, suspend, grant roles), curriculum & chapters editor, platform settings UI, audit log viewer |
 | 4 ✅ | Course builder (sections, lessons, LaTeX editor with live preview, resources upload, review workflow), public catalogue & search |
-| 5 | Question bank (all question types), exercises with step-by-step solutions, exam engine (timer, autosave, randomization, server grading, manual grading, corrections release) |
+| 5 ✅ | Question bank (all question types), exercises with step-by-step solutions, exam engine (timer, autosave, randomization, server grading, manual grading, corrections release) |
 | 6 | Video player (YouTube/Vimeo/Bunny, resume), progress tracking, achievements, leaderboard, notifications, messaging, comments, live classes |
 | 7 | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |
 | 8 | Analytics dashboards with charts, performance budget, accessibility audit, backups & restore drill |
