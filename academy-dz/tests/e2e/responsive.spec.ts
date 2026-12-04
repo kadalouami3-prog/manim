@@ -34,4 +34,22 @@ test.describe("responsive layouts", () => {
     await expect(page).toHaveURL(/\/dashboard\/profile$/);
     await expectNoHorizontalScroll(page);
   });
+
+  test("every admin page is reachable from the phone menu", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phone layout only");
+    const sa = await createAccount(["super_admin"]);
+    await login(page, sa.email);
+    for (const [label, url] of [
+      ["المستخدمون", /\/dashboard\/admin\/users$/],
+      ["إعدادات المنصة", /\/dashboard\/admin\/settings$/],
+      ["سجل العمليات", /\/dashboard\/admin\/audit$/],
+      ["المسار الدراسي", /\/dashboard\/content\/curriculum$/],
+    ] as const) {
+      await page.getByRole("button", { name: "فتح القائمة" }).click();
+      await page.getByRole("dialog").getByRole("link", { name: label }).click();
+      await expect(page).toHaveURL(url);
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expectNoHorizontalScroll(page);
+    }
+  });
 });

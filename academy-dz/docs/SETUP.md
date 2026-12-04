@@ -107,17 +107,18 @@ You will create two free accounts — **Supabase** (database and logins) and
 
 ## Step 6 — First settings
 
-Until the settings screen arrives (phase 3), these are changed in the SQL
-Editor:
+In the dashboard open **الإدارة العامة → إعدادات المنصة** (on a phone: the
+☰ menu at the top). From there you can:
 
-```sql
--- Support e-mail shown in the footer
-update platform_settings set value = '"contact@your-domain.dz"' where key = 'support.contact_email';
--- Temporarily close registrations (enforced by the database)
-update platform_settings set value = 'false' where key = 'registration.open';
--- Close / reopen teacher applications
-update platform_settings set value = 'false' where key = 'teachers.applications_open';
-```
+- open or close new registrations (the database itself refuses sign-ups
+  while closed);
+- open or close teacher applications;
+- require (or not) a content manager's approval before a course is published;
+- set the support e-mail shown in the footer;
+- write the bank transfer instructions (CCP / BaridiMob) shown to students
+  who pay by transfer.
+
+Changes apply immediately and are recorded in **سجل العمليات** (audit log).
 
 Subscription plans are added from the billing screen in phase 7; until
 then the landing page honestly states that offers will be announced.

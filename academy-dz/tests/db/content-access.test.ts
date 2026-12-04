@@ -220,3 +220,59 @@ describe("curriculum management", () => {
     await admin.from("chapters").delete().eq("title_ar", "المتتاليات العددية");
   });
 });
+
+describe("chapter editing safeguards", () => {
+  it("reorders a subject's chapters atomically and rejects partial lists", async () => {
+    const { physics, l4am } = await ids();
+    await admin.from("chapters").delete().eq("level_id", l4am).eq("subject_id", physics);
+    const cm = await createUser(["content_manager"]);
+    const { data: created, error } = await cm.client
+      .from("chapters")
+      .insert(["الفصل أ", "الفصل ب", "الفصل ج"].map((title_ar, i) => ({ level_id: l4am, subject_id: physics, title_ar, sort_order: i })))
+      .select("id, title_ar");
+    expect(error).toBeNull();
+    const [a, b, c] = created!.map((r) => r.id);
+
+    const student = await createUser(["student"]);
+    const denied = await student.client.rpc("reorder_chapters", { _level_id: l4am, _subject_id: physics, _ids: [c, b, a] });
+    expect(denied.error).not.toBeNull();
+
+    const partial = await cm.client.rpc("reorder_chapters", { _level_id: l4am, _subject_id: physics, _ids: [c, a] });
+    expect(partial.error).not.toBeNull();
+    const duplicated = await cm.client.rpc("reorder_chapters", { _level_id: l4am, _subject_id: physics, _ids: [c, a, a] });
+    expect(duplicated.error).not.toBeNull();
+
+    const ok = await cm.client.rpc("reorder_chapters", { _level_id: l4am, _subject_id: physics, _ids: [c, a, b] });
+    expect(ok.error).toBeNull();
+    const { data: order } = await admin.from("chapters").select("id").eq("level_id", l4am).eq("subject_id", physics).order("sort_order");
+    expect(order?.map((r) => r.id)).toEqual([c, a, b]);
+    await admin.from("chapters").delete().eq("level_id", l4am).eq("subject_id", physics);
+  });
+
+  it("a chapter used by a lesson cannot be deleted, an unused one can", async () => {
+    const { physics, l4am } = await ids();
+    const cm = await createUser(["content_manager"]);
+    const { data: used } = await cm.client
+      .from("chapters")
+      .insert({ level_id: l4am, subject_id: physics, title_ar: "فصل مرتبط بدرس", sort_order: 90 })
+      .select("id")
+      .single();
+    const { data: unused } = await cm.client
+      .from("chapters")
+      .insert({ level_id: l4am, subject_id: physics, title_ar: "فصل غير مستعمل", sort_order: 91 })
+      .select("id")
+      .single();
+    const teacher = await createUser(["teacher"]);
+    const lessonId = await createLesson(await createCourse(teacher.id));
+    await sql(`update lessons set chapter_id = $1 where id = $2`, [used!.id, lessonId]);
+
+    const blocked = await cm.client.from("chapters").delete().eq("id", used!.id);
+    expect(blocked.error?.code).toBe("23503");
+    const allowed = await cm.client.from("chapters").delete().eq("id", unused!.id).select("id");
+    expect(allowed.error).toBeNull();
+    expect(allowed.data).toHaveLength(1);
+
+    await sql(`update lessons set chapter_id = null where id = $1`, [lessonId]);
+    await admin.from("chapters").delete().eq("id", used!.id);
+  });
+});

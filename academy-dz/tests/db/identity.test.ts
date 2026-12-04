@@ -297,3 +297,46 @@ describe("super admin bootstrap", () => {
     }
   });
 });
+
+describe("admin role management", () => {
+  it("super admins grant the teacher role together with a teacher profile", async () => {
+    const sa = await createUser(["super_admin"]);
+    const target = await createUser(["student"]);
+    const { error } = await sa.client.rpc("admin_set_role", { _user_id: target.id, _role: "teacher", _grant: true });
+    expect(error).toBeNull();
+    const [row] = await sql<{ n: number }>(
+      `select count(*)::int as n from teacher_profiles tp join user_roles ur on ur.user_id = tp.user_id and ur.role = 'teacher' where tp.user_id = $1`,
+      [target.id],
+    );
+    expect(row.n).toBe(1);
+    expect((await sa.client.rpc("admin_set_role", { _user_id: target.id, _role: "teacher", _grant: false })).error).toBeNull();
+    const roles = await sql<{ role: string }>(`select role from user_roles where user_id = $1`, [target.id]);
+    expect(roles.map((r) => r.role)).toEqual(["student"]);
+  });
+
+  it("content managers and teachers cannot change roles", async () => {
+    const target = await createUser(["student"]);
+    for (const role of ["content_manager", "teacher"] as const) {
+      const actor = await createUser([role]);
+      const { error } = await actor.client.rpc("admin_set_role", { _user_id: target.id, _role: "content_manager", _grant: true });
+      expect(error?.message).toMatch(/Not allowed/);
+    }
+  });
+
+  it("a super admin cannot remove their own super admin role", async () => {
+    const sa = await createUser(["super_admin"]);
+    const { error } = await sa.client.rpc("admin_set_role", { _user_id: sa.id, _role: "super_admin", _grant: false });
+    expect(error?.message).toMatch(/your own/);
+  });
+
+  it("role changes are written to the audit log", async () => {
+    const sa = await createUser(["super_admin"]);
+    const target = await createUser(["student"]);
+    await sa.client.rpc("admin_set_role", { _user_id: target.id, _role: "content_manager", _grant: true });
+    const logs = await sql<{ actor_id: string }>(
+      `select actor_id from audit_logs where entity_type = 'user_roles' and new_data ->> 'user_id' = $1`,
+      [target.id],
+    );
+    expect(logs.some((l) => l.actor_id === sa.id)).toBe(true);
+  });
+});

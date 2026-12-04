@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { publicEnv } from "@/lib/env";
@@ -10,6 +11,9 @@ import { publicEnv } from "@/lib/env";
 export async function createClient() {
   const env = publicEnv();
   const cookieStore = await cookies();
+  // supabase-js reads the clock to check token expiry: keep it out of any prerender
+  // (including runtime prefetches), so it always runs per request.
+  await io();
   return createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
     cookies: {
       getAll() {

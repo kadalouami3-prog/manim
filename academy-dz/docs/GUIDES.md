@@ -1,6 +1,6 @@
 # Guides
 
-These guides describe what is available **now** (end of phase 2). They will
+These guides describe what is available **now** (end of phase 3). They will
 grow with each phase.
 
 ## Super administrator
@@ -13,16 +13,34 @@ grow with each phase.
   Add an optional note and choose **قبول** (grants the teacher role and
   creates the teacher profile) or **رفض** (the applicant sees your note).
   Each decision is recorded in the audit log.
+- **المستخدمون (users):** search by name or e-mail and filter by role or
+  status. Open an account to see its details, **grant / revoke** a role
+  (super admin, content manager, teacher, student) or **suspend** it with a
+  reason (the person loses access at once) and **reactivate** it later.
+  You cannot remove your own super admin role or suspend yourself, so the
+  platform always keeps an administrator.
+- **إعدادات المنصة (settings):** registrations, teacher applications, course
+  review, support e-mail and bank transfer instructions.
+- **سجل العمليات (audit log):** every role change, suspension, settings
+  change and review decision, with who did it, when, and the before/after
+  values. It cannot be edited or deleted.
 - You also see the **content manager** area and can open every page.
-- Settings are changed in the SQL Editor for now (see `SETUP.md`, step 6).
+- On a phone, the ☰ button at the top opens the full menu.
 
 ## Content manager
 
 - **إدارة المحتوى:** number of courses awaiting review, open content reports
-  and chapters. The review and curriculum editors arrive in phases 3–4.
-- A super admin grants this role (dashboard tool in phase 3; until then:
-  `insert into user_roles (user_id, role) select id, 'content_manager' from profiles where email = '…';`
-  in the SQL Editor).
+  and chapters. The course review screen arrives in phase 4.
+- **المسار الدراسي (curriculum):** choose a level and a subject, then
+  **إضافة فصل** to add a chapter (Arabic title required, French/English
+  optional, short description). For secondary levels, tick the streams the
+  chapter concerns, or leave all unticked when it is common to every stream.
+  Untick **ظاهر للتلاميذ** to hide a chapter, use the arrows to reorder, and
+  the bin to delete. A chapter already used by lessons, exercises or exams
+  cannot be deleted (hide it instead), so no content loses its place.
+  Enter the official programme chapters yourself: the platform ships with
+  none, so that every title comes from the real curriculum.
+- A super admin grants this role from **المستخدمون**.
 
 ## Teacher
 

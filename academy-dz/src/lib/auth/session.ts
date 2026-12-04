@@ -93,3 +93,10 @@ export async function requireArea(area: DashboardArea): Promise<Viewer> {
 export function hasPermission(viewer: Viewer, permission: string): boolean {
   return viewer.roles.includes("super_admin") || viewer.permissions.includes(permission);
 }
+
+/** For Server Actions: the active viewer when they hold `permission`, otherwise null. The database re-checks. */
+export async function getStaff(permission: string): Promise<Viewer | null> {
+  const viewer = await getViewer();
+  if (!viewer || viewer.status !== "active" || !hasPermission(viewer, permission)) return null;
+  return viewer;
+}

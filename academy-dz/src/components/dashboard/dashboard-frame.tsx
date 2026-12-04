@@ -1,10 +1,23 @@
-import { BookOpenCheck, ClipboardList, FileCheck2, GraduationCap, LayoutDashboard, Presentation, ShieldCheck, UserRound } from "lucide-react";
+import {
+  BookOpenCheck,
+  ClipboardList,
+  FileCheck2,
+  GraduationCap,
+  LayoutDashboard,
+  ListTree,
+  Presentation,
+  ScrollText,
+  Settings,
+  ShieldCheck,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { Link } from "@/i18n/navigation";
 import { areasFor, requireViewer, type DashboardArea } from "@/lib/auth/session";
-import { BottomNav, SidebarNav, type DashNavGroup, type DashNavItem } from "./nav";
+import { BottomNav, MobileSidebar, SidebarNav, type DashNavGroup, type DashNavItem } from "./nav";
 import { UserMenu } from "./user-menu";
 
 const AREA_ICON: Record<DashboardArea, React.ReactNode> = {
@@ -25,7 +38,15 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
       { href: `/dashboard/${area}`, label: t("dashboard.nav.overview"), icon: <LayoutDashboard aria-hidden />, exact: true },
     ];
     if (area === "admin") {
-      items.push({ href: "/dashboard/admin/applications", label: t("dashboard.nav.applications"), icon: <FileCheck2 aria-hidden /> });
+      items.push(
+        { href: "/dashboard/admin/users", label: t("dashboard.nav.users"), icon: <Users aria-hidden /> },
+        { href: "/dashboard/admin/applications", label: t("dashboard.nav.applications"), icon: <FileCheck2 aria-hidden /> },
+        { href: "/dashboard/admin/settings", label: t("dashboard.nav.settings"), icon: <Settings aria-hidden /> },
+        { href: "/dashboard/admin/audit", label: t("dashboard.nav.audit"), icon: <ScrollText aria-hidden /> },
+      );
+    }
+    if (area === "content") {
+      items.push({ href: "/dashboard/content/curriculum", label: t("dashboard.nav.curriculum"), icon: <ListTree aria-hidden /> });
     }
     return { title: t(`dashboard.areas.${area}`), items };
   });
@@ -63,6 +84,7 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
 
       <div className="flex min-h-dvh min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-card/90 px-4 backdrop-blur sm:px-6 lg:px-10">
+          <MobileSidebar groups={groups} label={navLabel} openLabel={t("nav.openMenu")} closeLabel={t("nav.closeMenu")} header={<Logo />} />
           <Link href="/" className="rounded-lg lg:hidden" aria-label="ACADEMY DZ">
             <Logo compact />
           </Link>
