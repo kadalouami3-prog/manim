@@ -1,5 +1,8 @@
 # Putting ACADEMY DZ online — step by step
 
+> 🇩🇿 **النسخة العربية الكاملة:** [docs/ar/launch.md](ar/launch.md) (also covers
+> a custom domain, the platform status page and the post-deployment smoke test).
+
 Everything below can be done **from a phone browser** (Chrome or Safari).
 You will create two free accounts — **Supabase** (database and logins) and
 **Vercel** (the website) — and connect them to this GitHub repository.
@@ -92,6 +95,12 @@ You will create two free accounts — **Supabase** (database and logins) and
 6. If the final address differs from what you typed in step 3.2, update the
    Supabase *Site URL* and *Redirect URLs*.
 
+**Check:** open `https://your-site/api/health`. `"status":"ok"` means the site
+and the database work; `"degraded"` means a setting is wrong (the details are
+on the platform status page after step 5 — the public link reveals none on
+purpose). A build that stops with *ACADEMY DZ configuration problems* names
+the variable to fix (usually a secret placed in a `NEXT_PUBLIC_` variable).
+
 ## Step 5 — Make yourself the super administrator (≈ 2 min)
 
 1. Open your new site → **إنشاء حساب** → create your own account → confirm it
@@ -154,6 +163,8 @@ Payment by transfer works without this. To accept CIB and Edahabia cards:
 - [ ] Bank transfer instructions written, first plan created
 - [ ] (optional) `CHARGILY_SECRET_KEY` set and webhook URL registered
 - [ ] Nightly encrypted backup turned on and tested once ([BACKUPS.md](BACKUPS.md))
+- [ ] Dashboard → حالة المنصة shows no red item
+- [ ] Actions → *ACADEMY DZ — smoke test* green against your address
 
 ### Troubleshooting
 

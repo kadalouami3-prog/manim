@@ -1,7 +1,7 @@
 # Guides
 
-These guides describe what is available **now** (end of phase 8). They will
-grow with each phase.
+These guides describe what is available **now** (version 1.0, end of
+phase 9). Arabic versions, one per role, are in [docs/ar/](ar/README.md).
 
 ## Super administrator
 
@@ -20,7 +20,16 @@ grow with each phase.
   You cannot remove your own super admin role or suspend yourself, so the
   platform always keeps an administrator.
 - **إعدادات المنصة (settings):** registrations, teacher applications, course
-  review, support e-mail and bank transfer instructions.
+  review, support e-mail and bank transfer instructions (an empty field means
+  "not set").
+- **حالة المنصة (platform status):** each deployment setting with its state
+  (ok, not set, warning, error) and what to do — names only, never values;
+  whether the database matches the deployed code (and which workflow to run
+  if not); storage buckets; a launch checklist computed from real data
+  (chapters, teachers, published courses, plans, a payment method, support
+  e-mail, registrations) with a link to fix each missing item; the public
+  health-check link and monitoring links. **إعادة الفحص** runs the checks
+  again. The overview shows a red alert when something blocks the platform.
 - **خطط الاشتراك (plans):** create a plan with its Arabic name (French and
   English optional), a code (`bac-month`), period and duration, price in
   dinars and what it covers (all levels, middle or secondary school, or one

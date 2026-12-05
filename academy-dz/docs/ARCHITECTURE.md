@@ -238,6 +238,31 @@ Key safeguards (all covered by `tests/db`):
   the restore workflow targets a separate test project by default.
 * **Migrations** are applied by the manual "deploy database migrations"
   workflow or, on an empty project, by pasting `supabase/setup/all-migrations.sql`.
+  `scripts/bundle-migrations.sh` also writes `src/lib/generated/schema-version.ts`
+  (newest migration and count), so a deployment knows which schema it expects.
+* **Configuration check** (`src/lib/env-check.ts`, no imports): classifies
+  each setting as ok / missing / warning / error by shape only (never echoing
+  a value). `next.config.ts` runs it in the production build phase and stops
+  the build on errors (a secret in a `NEXT_PUBLIC_` variable, a malformed
+  address, or — on Vercel production — missing Supabase settings);
+  `src/instrumentation.ts` logs the report when a server starts.
+* **Platform status** (`/dashboard/admin/system`): the configuration report,
+  `public.system_status()` (super admin only, SECURITY DEFINER; migration
+  history, server version, size, buckets, counts and setting flags, no
+  personal data) compared with the expected schema version, and a launch
+  checklist. The admin overview shows an alert when something blocks the
+  platform.
+* **Health and smoke test**: `/api/health` (dynamic, `no-store`) answers 200
+  `ok` or 503 `degraded` with only database/configuration states, the commit
+  and the expected schema. `tests/smoke` (`playwright.smoke.config.ts`) runs
+  read-only checks against `SMOKE_URL` — in CI against the local build, and
+  in `academy-dz-smoke.yml` after each successful Vercel production
+  deployment (`deployment_status`) or on demand.
+* **Install and share metadata**: `app/manifest.ts` (standalone, RTL, start
+  at `/dashboard`), icons and the link-preview image generated from the logo
+  by `scripts/generate-brand-assets.mjs`, `app/robots.ts` (private areas
+  disallowed) and `app/sitemap.ts` (static pages with language alternates
+  and published courses, cached for an hour).
 
 ## 7. Roadmap
 
@@ -250,4 +275,4 @@ Key safeguards (all covered by `tests/db`):
 | 6b | Messaging, course comments and live classes (database ready: `communication_live` migration) |
 | 7 ✅ | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |
 | 8 ✅ | Analytics dashboards with charts, security hardening and guards, performance budget, accessibility audit, backups & restore drill |
-| 9 | Production launch checklist, final guides |
+| 9 ✅ | Platform status page, health endpoint, configuration check, post-deployment smoke test, install manifest and icons, sitemap, Arabic launch/role/maintenance guides (v1.0.0) |

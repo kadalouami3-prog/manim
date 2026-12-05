@@ -26,7 +26,7 @@ designed for phones first.
 | 6 | Video, progress, gamification, notifications | ✅ done |
 | 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | ✅ done |
 | 8 | Analytics, security hardening, performance & accessibility, backups | ✅ done |
-| 9 | Production deployment & guides | next |
+| 9 | Launch readiness: platform status, health check, smoke test, install icons, Arabic guides | ✅ done (v1.0.0) |
 
 ## What works today
 
@@ -88,6 +88,17 @@ designed for phones first.
   an axe (WCAG 2.1 AA) audit of public pages (light and dark) and dashboards.
 - Encrypted nightly backups (data + uploaded files) with a restore workflow
   and a restore drill run in CI — see [docs/BACKUPS.md](docs/BACKUPS.md).
+- Launch readiness: a **platform status** page for the super admin
+  (deployment settings checked by name, never by value; database migration
+  level against the deployed code; storage buckets; a launch checklist from
+  real data), a public `/api/health` for uptime monitors, a configuration
+  check that stops a build when a secret sits in a `NEXT_PUBLIC_` variable,
+  a read-only **smoke test** run after every production deployment (or by
+  hand from GitHub), Android install manifest and icons, link-preview image,
+  `robots.txt` and `sitemap.xml`.
+
+Not built yet (database tables exist, no screens): messaging, lesson
+comments and live classes.
 
 ## Project layout
 
@@ -106,7 +117,8 @@ academy-dz/
 │  ├─ templates/           Arabic e-mail templates
 │  └─ local/               Docker stack for local development & CI
 ├─ tests/unit | db | e2e   unit, database security, browser tests
-└─ docs/                   ARCHITECTURE.md, SETUP.md, GUIDES.md
+├─ tests/smoke/            read-only checks against a deployed site
+└─ docs/                   ARCHITECTURE.md, SETUP.md, GUIDES.md, BACKUPS.md, ar/ (Arabic guides)
 ```
 
 ## Local development (computer with Docker)
@@ -128,14 +140,21 @@ npm run dev              # http://localhost:3000 — e-mails arrive at http://12
 | `npm run db:reset` | wipe and recreate the local database |
 | `npm run check:bundle` | after a build: fail if a secret reached browser files |
 | `bash scripts/backup-drill.sh` | backup → wipe → restore → verify, on the local stack |
+| `npm run test:smoke` | read-only smoke test (local build, or `SMOKE_URL=https://…`) |
+| `node scripts/generate-brand-assets.mjs` | regenerate icons and the link-preview image from the logo |
 
 ## Deploying
 
-See **[docs/SETUP.md](docs/SETUP.md)** — written to be followed from a phone browser.
+See **[docs/ar/launch.md](docs/ar/launch.md)** (Arabic) or
+**[docs/SETUP.md](docs/SETUP.md)** (English) — written to be followed from a
+phone browser — then the [launch checklist](docs/ar/checklist.md).
 
 ## Documentation
+
+- **[docs/ar/](docs/ar/README.md) — الأدلة بالعربية:** الإطلاق، قائمة الإطلاق، دليل لكل دور، الصيانة وحل المشاكل
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — design, database, security model, roadmap
 - [docs/SETUP.md](docs/SETUP.md) — Supabase, Vercel, GitHub configuration step by step
 - [docs/GUIDES.md](docs/GUIDES.md) — guides for administrators, teachers and students
 - [docs/BACKUPS.md](docs/BACKUPS.md) — nightly encrypted backups, restore test, disaster recovery
+- [CHANGELOG.md](CHANGELOG.md) — what each phase delivered
