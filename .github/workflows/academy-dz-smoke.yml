@@ -1,0 +1,56 @@
+name: ACADEMY DZ — smoke test
+
+# Read-only checks against the live site: health check, home page in Arabic,
+# public pages, closed dashboards, security headers, sitemap, install icons.
+# It creates no account and changes no data.
+#
+# Runs by itself after every successful Vercel production deployment, or by
+# hand from a phone: Actions → "ACADEMY DZ — smoke test" → Run workflow →
+# paste the site address (https://…).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Site address to test, e.g. https://academy-dz.vercel.app"
+        required: true
+        type: string
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-dz-smoke
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    # Vercel reports each deployment to GitHub; test only successful production ones.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: academy-dz
+    env:
+      # Passed through the environment, never pasted into a command.
+      SMOKE_URL: ${{ github.event_name == 'workflow_dispatch' && inputs.url || github.event.deployment_status.target_url }}
+    steps:
+      - name: Check the address
+        run: |
+          case "$SMOKE_URL" in
+            https://*) echo "Testing $SMOKE_URL" ;;
+            *) echo "::error::The address must start with https:// (got: $SMOKE_URL)"; exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: academy-dz/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Smoke test
+        run: npm run test:smoke

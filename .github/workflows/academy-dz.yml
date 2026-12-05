@@ -1,0 +1,84 @@
+name: ACADEMY DZ
+
+on:
+  push:
+    paths: ["academy-dz/**", ".github/workflows/academy-dz.yml", ".github/workflows/academy-dz-smoke.yml"]
+  pull_request:
+    paths: ["academy-dz/**", ".github/workflows/academy-dz.yml", ".github/workflows/academy-dz-smoke.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-dz-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: academy-dz
+
+jobs:
+  checks:
+    name: Lint, types, unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: academy-dz/package-lock.json
+      - run: npm ci
+      - name: Single-file database setup is in sync with migrations
+        run: bash scripts/bundle-migrations.sh --check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+
+  integration:
+    name: Database security + end-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The local stack uses throwaway test keys from supabase/local/local-stack.env (no real secrets).
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: academy-dz/package-lock.json
+      - run: npm ci
+      - name: Start local Supabase stack and apply migrations
+        run: npm run db:up
+      - name: Database security tests (RLS, permissions, business rules)
+        run: npm run test:db
+      - name: Build
+        run: |
+          set -a; . supabase/local/local-stack.env; set +a
+          export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" SUPABASE_SECRET_KEY="$SERVICE_ROLE_KEY"
+          npm run build
+      - name: No secrets in files sent to browsers
+        run: |
+          set -a; . supabase/local/local-stack.env; set +a
+          export SUPABASE_SECRET_KEY="$SERVICE_ROLE_KEY"
+          npm run check:bundle
+      - run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (desktop, phone, tablet)
+        run: |
+          set -a; . supabase/local/local-stack.env; set +a
+          export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" SUPABASE_SECRET_KEY="$SERVICE_ROLE_KEY"
+          npm run test:e2e
+      - name: Smoke test (the same read-only checks run after each deployment)
+        run: |
+          set -a; . supabase/local/local-stack.env; set +a
+          export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" SUPABASE_SECRET_KEY="$SERVICE_ROLE_KEY"
+          npm run test:smoke
+      - name: Backup restore drill (backup, wipe, restore, verify every table)
+        run: bash scripts/backup-drill.sh
+      - name: Stack logs on failure
+        if: failure()
+        run: docker compose --env-file supabase/local/local-stack.env -f supabase/local/docker-compose.yml logs --tail 200

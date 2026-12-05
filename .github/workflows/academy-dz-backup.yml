@@ -1,0 +1,69 @@
+name: ACADEMY DZ — encrypted backup
+
+# Every night, and on demand (Actions tab → this workflow → "Run workflow"):
+# copies all production data and uploaded files into one encrypted file, kept
+# 30 days as an artifact of the run. See academy-dz/docs/BACKUPS.md.
+#
+# The repository is public, so the file is encrypted (AES-256) with the secret
+# BACKUP_PASSPHRASE; without that passphrase nobody, including you, can open it.
+# Secrets (environment "production"): SUPABASE_DB_URL and BACKUP_PASSPHRASE;
+# for the uploaded files also SUPABASE_URL and SUPABASE_SECRET_KEY.
+# Without them the run is skipped with a warning. GitHub runs scheduled
+# workflows only from the default branch.
+on:
+  schedule:
+    - cron: "17 1 * * *" # 02:17 in Algeria
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-dz-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: academy-dz
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL || secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - name: Check configuration
+        id: config
+        working-directory: .
+        run: |
+          missing=""
+          [ -n "$SUPABASE_DB_URL" ] || missing="$missing SUPABASE_DB_URL"
+          [ -n "$BACKUP_PASSPHRASE" ] || missing="$missing BACKUP_PASSPHRASE"
+          if [ -n "$missing" ]; then
+            echo "::warning::Backup skipped: add the secret(s)$missing (academy-dz/docs/BACKUPS.md)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.config.outputs.ready == 'true'
+        with:
+          node-version: 22
+      - name: Back up and encrypt
+        if: steps.config.outputs.ready == 'true'
+        run: bash scripts/backup.sh "$SUPABASE_DB_URL" "$RUNNER_TEMP/backup"
+      - name: Keep the encrypted file for 30 days
+        if: steps.config.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-dz-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/backup/*.tar.gz.gpg
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

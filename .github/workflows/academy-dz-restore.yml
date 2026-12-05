@@ -1,0 +1,87 @@
+name: ACADEMY DZ — restore a backup
+
+# Manual only (Actions tab → this workflow → "Run workflow"). Restores a file
+# made by the "encrypted backup" workflow. See academy-dz/docs/BACKUPS.md.
+#
+#  - test-project (default): a separate, empty Supabase project used to check
+#    that backups really restore. Secrets RESTORE_DB_URL, and for the files
+#    RESTORE_SUPABASE_URL and RESTORE_SUPABASE_SECRET_KEY.
+#  - production: only after a real disaster. Replaces ALL current data.
+# Both need BACKUP_PASSPHRASE and a typed confirmation.
+on:
+  workflow_dispatch:
+    inputs:
+      backup_run_id:
+        description: "Backup run number (the digits at the end of the backup run's address)"
+        required: true
+      target:
+        description: "Where to restore"
+        type: choice
+        options: [test-project, production]
+        default: test-project
+      confirm:
+        description: "Type RESTORE for the test project, RESTORE PRODUCTION for production"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: academy-dz
+    env:
+      TARGET: ${{ inputs.target }}
+      CONFIRM: ${{ inputs.confirm }}
+      RUN_ID: ${{ inputs.backup_run_id }}
+    steps:
+      - name: Check the request
+        working-directory: .
+        run: |
+          expected="RESTORE"
+          [ "$TARGET" = "production" ] && expected="RESTORE PRODUCTION"
+          if [ "$CONFIRM" != "$expected" ]; then
+            echo "::error::To restore into $TARGET, type exactly: $expected"
+            exit 1
+          fi
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::The backup run number must be digits only."; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the backup
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.backup_run_id }}
+          github-token: ${{ github.token }}
+          pattern: academy-dz-backup-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/backup
+      - name: Restore and check every table
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          PROD_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PROD_URL: ${{ vars.SUPABASE_URL || secrets.SUPABASE_URL }}
+          PROD_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          TEST_DB_URL: ${{ secrets.RESTORE_DB_URL }}
+          TEST_URL: ${{ vars.RESTORE_SUPABASE_URL || secrets.RESTORE_SUPABASE_URL }}
+          TEST_KEY: ${{ secrets.RESTORE_SUPABASE_SECRET_KEY }}
+        run: |
+          if [ "$TARGET" = "production" ]; then
+            db="$PROD_DB_URL"; export SUPABASE_URL="$PROD_URL" SUPABASE_SECRET_KEY="$PROD_KEY"
+          else
+            db="$TEST_DB_URL"; export SUPABASE_URL="$TEST_URL" SUPABASE_SECRET_KEY="$TEST_KEY"
+            if [ -n "$db" ] && [ "$db" = "$PROD_DB_URL" ]; then
+              echo "::error::RESTORE_DB_URL is the production database. Use a separate project."
+              exit 1
+            fi
+          fi
+          [ -n "$db" ] || { echo "::error::The database address secret for $TARGET is missing (academy-dz/docs/BACKUPS.md)."; exit 1; }
+          [ -n "$BACKUP_PASSPHRASE" ] || { echo "::error::BACKUP_PASSPHRASE is missing."; exit 1; }
+          file="$(ls "$RUNNER_TEMP"/backup/*.tar.gz.gpg | head -1)"
+          bash scripts/restore.sh "$file" "$db" --yes
