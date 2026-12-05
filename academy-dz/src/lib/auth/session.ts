@@ -90,6 +90,13 @@ export async function requireArea(area: DashboardArea): Promise<Viewer> {
   return viewer;
 }
 
+/** Requires an area and a permission within it; the database checks the permission again. */
+export async function requirePermission(area: DashboardArea, permission: string): Promise<Viewer> {
+  const viewer = await requireArea(area);
+  if (!hasPermission(viewer, permission)) return redirectTo(homePath(viewer));
+  return viewer;
+}
+
 export function hasPermission(viewer: Viewer, permission: string): boolean {
   return viewer.roles.includes("super_admin") || viewer.permissions.includes(permission);
 }

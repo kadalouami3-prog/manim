@@ -262,7 +262,8 @@
       "payments": "Payments",
       "plans": "Plans",
       "discounts": "Discount codes",
-      "billing": "Subscription & billing"
+      "billing": "Subscription & billing",
+      "analytics": "Analytics"
     },
     "account": "My account",
     "student": {
@@ -305,7 +306,8 @@
       "pendingApplications": "Pending teacher applications",
       "recent": "Recent sign-ups",
       "noRecent": "No sign-ups yet.",
-      "joined": "Joined {date}"
+      "joined": "Joined {date}",
+      "viewAnalytics": "Detailed analytics"
     },
     "content": {
       "title": "Content management",
@@ -1499,5 +1501,88 @@
       "expired": "Expired",
       "cancelled": "Cancelled"
     }
+  },
+  "analytics": {
+    "title": "Platform analytics",
+    "subtitle": "Real figures computed directly from the database (Algiers time).",
+    "teacherTitle": "My course analytics",
+    "teacherSubtitle": "Your students' enrolments, progress and results.",
+    "period": "Period",
+    "lastDays": "{count, plural, one {Last day} other {Last # days}}",
+    "vsPrevious": "{pct}% vs the previous period",
+    "weekOf": "Week of {date}",
+    "periodFigures": "Figures for the period",
+    "periodTotal": "Total: {value}",
+    "periodUnique": "Distinct over the period: {value}",
+    "trendsDaily": "Day by day",
+    "trendsWeekly": "Week by week",
+    "tableView": "Show the figures as a table",
+    "snapshot": "Platform totals now",
+    "kpi": {
+      "newUsers": "New accounts",
+      "activeLearners": "Active learners",
+      "enrollments": "New course enrolments",
+      "lessons": "Lessons completed",
+      "exams": "Exams submitted",
+      "avgScore": "Average score",
+      "revenue": "Confirmed revenue",
+      "payments": "Confirmed payments",
+      "subscribers": "Current subscribers",
+      "students": "Students enrolled now",
+      "toGrade": "Answers to grade"
+    },
+    "totals": {
+      "users": "All accounts",
+      "students": "Students",
+      "teachers": "Teachers",
+      "courses": "Published courses"
+    },
+    "charts": {
+      "signups": "New accounts",
+      "active": "Active learners",
+      "lessons": "Lessons completed",
+      "exams": "Exams submitted",
+      "revenue": "Confirmed revenue",
+      "enrollments": "New enrolments"
+    },
+    "table": {
+      "period": "Period",
+      "course": "Course",
+      "newEnrollments": "New enrolments",
+      "activeStudents": "Enrolled students",
+      "lessonsCompleted": "Lessons completed",
+      "avgProgress": "Average progress",
+      "finished": "Finished the course",
+      "exams": "Exams submitted",
+      "avgScore": "Average score"
+    },
+    "byLevel": "Students by level",
+    "byWilaya": "Wilayas with most students",
+    "noWilaya": "Students have not set their wilaya yet.",
+    "topCourses": "Most enrolled courses in the period",
+    "noEnrollments": "No enrolments in this period.",
+    "byMethod": "Revenue by payment method (DZD)",
+    "methods": {
+      "bank_transfer": "Bank / postal transfer",
+      "cib": "CIB card",
+      "edahabia": "Edahabia card"
+    },
+    "paymentsCount": "{count, plural, one {# payment} other {# payments}}",
+    "noPayments": "No confirmed payments in this period.",
+    "byPlan": "Subscribers by plan",
+    "noSubscribers": "No current subscribers.",
+    "footnote": "Active learner: completed a lesson, tried an exercise, submitted an exam or earned points in the period. Revenue: confirmed payments only.",
+    "myCourses": "My courses",
+    "lessonDetails": "Lesson details",
+    "toGradeCount": "{count, plural, one {# answer to grade} other {# answers to grade}}",
+    "funnelTitle": "Lesson by lesson: {course}",
+    "funnelHint": "Bar length = students who finished the lesson, out of {count} enrolled. Shows where students stop.",
+    "funnelNote": "Opened by {started}",
+    "watchMinutes": "{minutes} min watched on average",
+    "noLessons": "This course has no published lessons.",
+    "noCourses": "No courses yet",
+    "noCoursesText": "Your students' figures will appear here after you create your first course.",
+    "createCourse": "Create a course",
+    "teacherFootnote": "Average progress: share of published lessons completed by enrolled students. Average score: graded exams only."
   }
 }

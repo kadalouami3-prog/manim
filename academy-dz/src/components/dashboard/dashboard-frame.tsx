@@ -1,4 +1,5 @@
 import {
+  BarChart3,
   BadgePercent,
   CreditCard,
   Package,
@@ -28,7 +29,7 @@ import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { Link } from "@/i18n/navigation";
-import { areasFor, requireViewer, type DashboardArea } from "@/lib/auth/session";
+import { areasFor, hasPermission, requireViewer, type DashboardArea } from "@/lib/auth/session";
 import { BottomNav, MobileSidebar, SidebarNav, type DashNavGroup, type DashNavItem } from "./nav";
 import { NotificationBell } from "./notification-bell";
 import { UserMenu } from "./user-menu";
@@ -67,11 +68,15 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
         { href: "/dashboard/content/reviews", label: t("dashboard.nav.reviews"), icon: <SearchCheck aria-hidden /> },
         { href: "/dashboard/content/curriculum", label: t("dashboard.nav.curriculum"), icon: <ListTree aria-hidden /> },
       );
+      if (hasPermission(viewer, "analytics.view")) {
+        items.push({ href: "/dashboard/content/analytics", label: t("dashboard.nav.analytics"), icon: <BarChart3 aria-hidden /> });
+      }
     }
     if (area === "teacher") {
       items.push(
         { href: "/dashboard/teacher/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> },
         { href: "/dashboard/teacher/questions", label: t("dashboard.nav.questions"), shortLabel: t("dashboard.nav.questionsShort"), icon: <FileQuestion aria-hidden /> },
+        { href: "/dashboard/teacher/analytics", label: t("dashboard.nav.analytics"), icon: <BarChart3 aria-hidden /> },
       );
     }
     if (area === "student") {

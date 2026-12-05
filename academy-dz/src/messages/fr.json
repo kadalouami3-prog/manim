@@ -262,7 +262,8 @@
       "payments": "Paiements",
       "plans": "Formules",
       "discounts": "Codes promo",
-      "billing": "Abonnement et factures"
+      "billing": "Abonnement et factures",
+      "analytics": "Statistiques"
     },
     "account": "Mon compte",
     "student": {
@@ -305,7 +306,8 @@
       "pendingApplications": "Candidatures en attente",
       "recent": "Dernières inscriptions",
       "noRecent": "Aucune inscription pour l'instant.",
-      "joined": "Inscrit le {date}"
+      "joined": "Inscrit le {date}",
+      "viewAnalytics": "Statistiques détaillées"
     },
     "content": {
       "title": "Gestion du contenu",
@@ -1499,5 +1501,88 @@
       "expired": "Expiré",
       "cancelled": "Annulé"
     }
+  },
+  "analytics": {
+    "title": "Statistiques de la plateforme",
+    "subtitle": "Chiffres réels calculés directement depuis la base de données (heure d'Alger).",
+    "teacherTitle": "Statistiques de mes cours",
+    "teacherSubtitle": "Inscriptions, progression et résultats de vos élèves.",
+    "period": "Période",
+    "lastDays": "{count, plural, one {Dernier jour} other {# derniers jours}}",
+    "vsPrevious": "{pct} % par rapport à la période précédente",
+    "weekOf": "Semaine du {date}",
+    "periodFigures": "Chiffres de la période",
+    "periodTotal": "Total : {value}",
+    "periodUnique": "Distincts sur la période : {value}",
+    "trendsDaily": "Évolution quotidienne",
+    "trendsWeekly": "Évolution hebdomadaire",
+    "tableView": "Afficher les chiffres dans un tableau",
+    "snapshot": "Totaux actuels de la plateforme",
+    "kpi": {
+      "newUsers": "Nouveaux comptes",
+      "activeLearners": "Apprenants actifs",
+      "enrollments": "Nouvelles inscriptions aux cours",
+      "lessons": "Leçons terminées",
+      "exams": "Examens rendus",
+      "avgScore": "Moyenne des résultats",
+      "revenue": "Recettes confirmées",
+      "payments": "Paiements confirmés",
+      "subscribers": "Abonnés actuels",
+      "students": "Élèves inscrits actuellement",
+      "toGrade": "Réponses à corriger"
+    },
+    "totals": {
+      "users": "Tous les comptes",
+      "students": "Élèves",
+      "teachers": "Enseignants",
+      "courses": "Cours publiés"
+    },
+    "charts": {
+      "signups": "Nouveaux comptes",
+      "active": "Apprenants actifs",
+      "lessons": "Leçons terminées",
+      "exams": "Examens rendus",
+      "revenue": "Recettes confirmées",
+      "enrollments": "Nouvelles inscriptions"
+    },
+    "table": {
+      "period": "Période",
+      "course": "Cours",
+      "newEnrollments": "Nouvelles inscriptions",
+      "activeStudents": "Élèves inscrits",
+      "lessonsCompleted": "Leçons terminées",
+      "avgProgress": "Progression moyenne",
+      "finished": "Ont terminé le cours",
+      "exams": "Examens rendus",
+      "avgScore": "Moyenne"
+    },
+    "byLevel": "Élèves par niveau",
+    "byWilaya": "Wilayas avec le plus d'élèves",
+    "noWilaya": "Les élèves n'ont pas encore indiqué leur wilaya.",
+    "topCourses": "Cours les plus suivis sur la période",
+    "noEnrollments": "Aucune inscription sur cette période.",
+    "byMethod": "Recettes par moyen de paiement (DA)",
+    "methods": {
+      "bank_transfer": "Virement bancaire / CCP",
+      "cib": "Carte CIB",
+      "edahabia": "Carte Edahabia"
+    },
+    "paymentsCount": "{count, plural, one {# paiement} other {# paiements}}",
+    "noPayments": "Aucun paiement confirmé sur cette période.",
+    "byPlan": "Abonnés par formule",
+    "noSubscribers": "Aucun abonné actuellement.",
+    "footnote": "Apprenant actif : a terminé une leçon, tenté un exercice, rendu un examen ou gagné des points sur la période. Recettes : paiements confirmés uniquement.",
+    "myCourses": "Mes cours",
+    "lessonDetails": "Détail des leçons",
+    "toGradeCount": "{count, plural, one {# réponse à corriger} other {# réponses à corriger}}",
+    "funnelTitle": "Progression leçon par leçon : {course}",
+    "funnelHint": "Longueur de la barre = élèves ayant terminé la leçon, sur {count} inscrits. Montre où les élèves s'arrêtent.",
+    "funnelNote": "Ouverte par {started}",
+    "watchMinutes": "{minutes} min de vidéo en moyenne",
+    "noLessons": "Ce cours n'a pas de leçon publiée.",
+    "noCourses": "Aucun cours pour l'instant",
+    "noCoursesText": "Les statistiques de vos élèves apparaîtront ici après votre premier cours.",
+    "createCourse": "Créer un cours",
+    "teacherFootnote": "Progression moyenne : part des leçons publiées terminées par les élèves inscrits. Moyenne : examens corrigés uniquement."
   }
 }

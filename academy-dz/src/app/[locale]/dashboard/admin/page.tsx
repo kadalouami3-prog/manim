@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BookOpen, FileClock, GraduationCap, Presentation, Users } from "lucide-react";
+import { BarChart3, BookOpen, FileClock, GraduationCap, Presentation, Users } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader, StatCard } from "@/components/dashboard/page-header";
 import { Alert } from "@/components/ui/alert";
@@ -55,13 +55,19 @@ export default async function AdminDashboard() {
         <StatCard label={t("dashboard.admin.pendingApplications")} value={n(pending.count)} icon={<FileClock aria-hidden />} tone="margin" />
       </div>
 
-      {(pending.count ?? 0) > 0 ? (
-        <div className="mt-4">
+      <div className="mt-4 flex flex-wrap gap-2">
+        {(pending.count ?? 0) > 0 ? (
           <Button asChild>
             <Link href="/dashboard/admin/applications">{t("dashboard.nav.applications")}</Link>
           </Button>
-        </div>
-      ) : null}
+        ) : null}
+        <Button asChild variant="outline">
+          <Link href="/dashboard/content/analytics">
+            <BarChart3 aria-hidden />
+            {t("dashboard.admin.viewAnalytics")}
+          </Link>
+        </Button>
+      </div>
 
       <Card className="mt-6">
         <CardHeader>
