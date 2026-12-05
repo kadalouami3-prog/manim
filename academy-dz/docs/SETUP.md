@@ -153,6 +153,7 @@ Payment by transfer works without this. To accept CIB and Edahabia cards:
 - [ ] Super admin bootstrapped
 - [ ] Bank transfer instructions written, first plan created
 - [ ] (optional) `CHARGILY_SECRET_KEY` set and webhook URL registered
+- [ ] Nightly encrypted backup turned on and tested once ([BACKUPS.md](BACKUPS.md))
 
 ### Troubleshooting
 

@@ -25,8 +25,8 @@ designed for phones first.
 | 5 | Question bank, exercises, exam engine, grading | ✅ done |
 | 6 | Video, progress, gamification, notifications | ✅ done |
 | 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | ✅ done |
-| 8 | Analytics, hardening, performance | next |
-| 9 | Production deployment & guides | planned |
+| 8 | Analytics, security hardening, performance & accessibility, backups | ✅ done |
+| 9 | Production deployment & guides | next |
 
 ## What works today
 
@@ -73,6 +73,21 @@ designed for phones first.
   premium course purchase, manual grants for cash payments.
 - Profile page: personal details, wilaya, level/stream, leaderboard privacy,
   interface language.
+- Analytics: platform figures for the super admin and content managers (new
+  accounts, active learners, enrolments, lessons, exams, average score,
+  revenue for the super admin only) over 7 / 30 / 90 days with the change
+  from the previous period, daily or weekly charts with a table view,
+  students by level and wilaya, top courses, payment methods and plans;
+  teachers see their own courses and a lesson-by-lesson progress view.
+  Everything is computed live in the database; access is checked there too.
+- Security guards that fail CI: RLS on every table, safe SECURITY DEFINER
+  functions, no anonymous writes, internal functions closed, no secret in
+  browser files (`npm run check:bundle`), server-only modules kept out of
+  client code.
+- Performance and accessibility checks in CI: JavaScript budget per page and
+  an axe (WCAG 2.1 AA) audit of public pages (light and dark) and dashboards.
+- Encrypted nightly backups (data + uploaded files) with a restore workflow
+  and a restore drill run in CI — see [docs/BACKUPS.md](docs/BACKUPS.md).
 
 ## Project layout
 
@@ -111,6 +126,8 @@ npm run dev              # http://localhost:3000 — e-mails arrive at http://12
 | `npm run test:db` | database security tests (needs `db:up`) |
 | `npm run build && npm run test:e2e` | browser tests on desktop, phone and tablet |
 | `npm run db:reset` | wipe and recreate the local database |
+| `npm run check:bundle` | after a build: fail if a secret reached browser files |
+| `bash scripts/backup-drill.sh` | backup → wipe → restore → verify, on the local stack |
 
 ## Deploying
 
@@ -121,3 +138,4 @@ See **[docs/SETUP.md](docs/SETUP.md)** — written to be followed from a phone b
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — design, database, security model, roadmap
 - [docs/SETUP.md](docs/SETUP.md) — Supabase, Vercel, GitHub configuration step by step
 - [docs/GUIDES.md](docs/GUIDES.md) — guides for administrators, teachers and students
+- [docs/BACKUPS.md](docs/BACKUPS.md) — nightly encrypted backups, restore test, disaster recovery

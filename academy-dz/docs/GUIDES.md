@@ -1,6 +1,6 @@
 # Guides
 
-These guides describe what is available **now** (end of phase 4). They will
+These guides describe what is available **now** (end of phase 8). They will
 grow with each phase.
 
 ## Super administrator
@@ -49,6 +49,19 @@ grow with each phase.
 - **سجل العمليات (audit log):** every role change, suspension, settings
   change and review decision, with who did it, when, and the before/after
   values. It cannot be edited or deleted.
+- **الإحصائيات التفصيلية (analytics):** from the overview, or **الإحصائيات**
+  in the content manager menu. Choose the last 7, 30 or 90 days. You see new
+  accounts, active learners, enrolments, completed lessons, submitted exams
+  and the average score, each with the change from the previous period of
+  the same length (↑/↓ and a percentage); revenue, confirmed payments and
+  current subscribers (super admin only); one chart per measure (by day, or
+  by week for 90 days; touch or hover a bar for its value) and
+  **عرض الأرقام في جدول** for the exact figures; students by level and the
+  ten wilayas with most students; the five courses with most new
+  enrolments; payments by method and subscribers by plan. Every figure is
+  counted from the database at the moment you open the page.
+- **Backups:** see [BACKUPS.md](BACKUPS.md) to turn on the nightly encrypted
+  backup and test a restore once a month.
 - You also see the **content manager** area and can open every page.
 - On a phone, the ☰ button at the top opens the full menu.
 
@@ -70,6 +83,8 @@ grow with each phase.
   cannot be deleted (hide it instead), so no content loses its place.
   Enter the official programme chapters yourself: the platform ships with
   none, so that every title comes from the real curriculum.
+- **الإحصائيات (analytics):** the same figures as the super admin without
+  money (revenue, payments and plans are hidden from this role).
 - A super admin grants this role from **المستخدمون**.
 
 ## Teacher
@@ -82,6 +97,14 @@ grow with each phase.
    **فضاء الأستاذ**, with your courses, published/draft counts and enrolled
    students.
 4. A student account can also apply from **طلب التدريس** in the menu.
+5. **الإحصائيات** (menu) shows your own courses only: enrolled students, new
+   enrolments, completed lessons and submitted exams over 7, 30 or 90 days
+   with the change from the previous period, the average score and the
+   answers waiting for your grading. The table lists each course with its
+   average progress (share of published lessons completed by its students)
+   and how many finished it. **تفاصيل الدروس** shows, lesson by lesson, how
+   many students completed it out of those enrolled, and average watch time:
+   where the bars drop is where students stop.
 
 ### Creating a course
 

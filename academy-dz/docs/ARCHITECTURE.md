@@ -164,6 +164,23 @@ Key safeguards (all covered by `tests/db`):
   immutable.
 * Arabic search: diacritics/tatweel stripped and letter variants unified
   (`normalize_search_text`) + trigram indexes.
+* Analytics (`20261204101600_analytics.sql`): `platform_analytics(_days)`
+  (needs `analytics.view`; revenue, payments and plans only with
+  `payments.view`, otherwise null), `teacher_analytics(_days)` (the caller's
+  own courses) and `course_lesson_funnel(_course_id)` (`can_manage_course`
+  or `analytics.view`). Ranges are 7, 30 or 90 days ending today in Algeria
+  time; 90 days is grouped by week. Every figure is a count over real rows,
+  compared with the previous period of the same length.
+* Hardening (`20261204101700_hardening.sql`): functions in `private` are
+  executable only by their owner, except the five that RLS policies evaluate
+  as the user (`try_uuid`, `object_owner_id`, `can_report_comment`,
+  `can_report_message`, `is_message_reported`). A per-schema `alter default
+  privileges … revoke` cannot remove PostgreSQL's global EXECUTE-to-PUBLIC,
+  so each new private function must revoke it itself; `tests/db/hardening.test.ts`
+  fails otherwise. `private.rate_limits` has RLS with no policy.
+* Indexes (`20261204101800_performance_indexes.sql`) on foreign keys used by
+  pages or by cascading deletes; the others are audit columns on small
+  tables or already led by another index.
 
 ## 5. Front end
 
@@ -195,7 +212,34 @@ Key safeguards (all covered by `tests/db`):
   authoring or review action calls `updateTag`. Per-user data (enrolment,
   progress, access, locked content) is always read live under RLS.
 
-## 6. Roadmap
+* Performance: content pages ship no Supabase client (the header only reads
+  whether a session cookie exists); budgets of initial JavaScript per page
+  (gzip) are enforced by `tests/e2e/quality.spec.ts`: 250 KB for content
+  pages, 360 KB for the sign-in forms (measured at phase 8: 215 / 320 KB).
+* Accessibility: axe (WCAG 2.1 A + AA) runs on public pages in light and dark
+  mode and on every role's dashboard; charts have a text alternative per bar
+  and a table view; nothing relies on colour alone.
+
+## 6. Operations
+
+* **Guards in CI** (`.github/workflows/academy-dz.yml`): lint, types, unit
+  tests (including source security rules), migration bundle in sync,
+  database security tests (feature tests + schema-wide guards), build,
+  client-bundle secret scan, end-to-end tests on desktop, phone and tablet
+  (accessibility, budgets, overflow), then the restore drill.
+* **Backups** (`docs/BACKUPS.md`): `scripts/backup.sh` dumps the rows of
+  `public` and `private` plus `auth.users`/`auth.identities` (pg_dump
+  `--data-only`), counts rows from the dump, copies Storage objects through
+  the API, and encrypts the archive with gpg (AES-256, passphrase from a
+  secret) because artifacts of a public repository are readable by others.
+  `scripts/restore.sh` requires a target at the same or a newer migration,
+  replaces all rows in one transaction with triggers off, then compares
+  every table's count with the backup. The nightly workflow keeps 30 days;
+  the restore workflow targets a separate test project by default.
+* **Migrations** are applied by the manual "deploy database migrations"
+  workflow or, on an empty project, by pasting `supabase/setup/all-migrations.sql`.
+
+## 7. Roadmap
 
 | Phase | Deliverables |
 |---|---|
@@ -205,5 +249,5 @@ Key safeguards (all covered by `tests/db`):
 | 6 ✅ | Video player (YouTube/Vimeo/Bunny, resume, watched time), progress tracking, achievements, weekly challenges, leaderboard, notifications |
 | 6b | Messaging, course comments and live classes (database ready: `communication_live` migration) |
 | 7 ✅ | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |
-| 8 | Analytics dashboards with charts, performance budget, accessibility audit, backups & restore drill |
+| 8 ✅ | Analytics dashboards with charts, security hardening and guards, performance budget, accessibility audit, backups & restore drill |
 | 9 | Production launch checklist, final guides |
