@@ -1,7 +1,10 @@
 import {
   BookOpen,
   BookOpenCheck,
+  ClipboardCheck,
   Library,
+  ListChecks,
+  NotebookPen,
   SearchCheck,
   ClipboardList,
   FileCheck2,
@@ -55,12 +58,19 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
       );
     }
     if (area === "teacher") {
-      items.push({ href: "/dashboard/teacher/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> });
+      items.push(
+        { href: "/dashboard/teacher/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> },
+        { href: "/dashboard/teacher/exams", label: t("dashboard.nav.exams"), icon: <ClipboardCheck aria-hidden /> },
+        { href: "/dashboard/teacher/questions", label: t("dashboard.nav.questions"), icon: <ListChecks aria-hidden /> },
+        { href: "/dashboard/teacher/exercises", label: t("dashboard.nav.exercises"), icon: <NotebookPen aria-hidden /> },
+      );
     }
     if (area === "student") {
       items.push(
         { href: "/dashboard/student/courses", label: t("dashboard.nav.courses"), icon: <BookOpen aria-hidden /> },
+        { href: "/dashboard/student/exams", label: t("dashboard.nav.myExams"), icon: <ClipboardCheck aria-hidden /> },
         { href: "/courses", label: t("dashboard.nav.catalog"), icon: <Library aria-hidden /> },
+        { href: "/exercises", label: t("dashboard.nav.practice"), icon: <NotebookPen aria-hidden /> },
       );
     }
     return { title: t(`dashboard.areas.${area}`), items };

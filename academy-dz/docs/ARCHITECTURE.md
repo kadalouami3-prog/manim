@@ -163,13 +163,51 @@ Key safeguards (all covered by `tests/db`):
   authoring or review action calls `updateTag`. Per-user data (enrolment,
   progress, access, locked content) is always read live under RLS.
 
-## 6. Roadmap
+## 6. Exam engine
+
+* **Everything happens in SQL functions.** Students cannot insert or update
+  attempts or answers directly. `start_exam_attempt` checks eligibility
+  (published, opening hours, attempts left, course/subscription access),
+  serialises concurrent starts with an advisory lock, freezes the question
+  order (shuffled per student if asked) and sets the deadline
+  (`least(now + duration, closes_at)`). `get_attempt_paper` returns the
+  questions and choices only (shuffled per attempt) — no answer keys.
+  `save_attempt_answer` refuses anything after the deadline;
+  `submit_exam_attempt` (or the first call after the deadline) finalises and
+  grades.
+* **Grading** (`private.grade_response`): choices by exact set match
+  (multiple choice is all-or-nothing), short answers after Arabic
+  normalisation (diacritics, alif/ya/ta marbuta variants), numbers with an
+  absolute or relative margin (commas, Arabic digits and fractions accepted),
+  math expressions by **numerical equivalence**: a small evaluator
+  (`private.eval_expression`: implicit multiplication, `^`, `sqrt`, `ln`,
+  `exp`, trig, `pi`) evaluates both expressions at 7 sample points and
+  requires agreement (relative tolerance 1e-6) on at least 4 valid points.
+  Written answers wait for the teacher (`grade_attempt_answer`, audited).
+* **Result privacy:** the `score` column of `exam_attempts` is not granted to
+  students; they read results through `get_my_attempts` /
+  `get_attempt_review`, which reveal scores, keys and explanations only when
+  the exam's review rule allows it (immediately, after closing, or after
+  `publish_exam_results`).
+* **Fairness guards:** an exam cannot be published empty or with a missing
+  key; once someone has started it, its questions and points are locked
+  (only order changes). `regrade_exam` re-applies the keys to every attempt
+  without touching manual marks.
+* **Notifications & points:** `grading_needed` to the author when a written
+  answer arrives, `exam_graded` / `exam_results` to the student;
+  `exam_submitted` (+10, once per exam) and `exam_passed` (+20 when the
+  score reaches the pass mark).
+* Standalone exercises and exams are published by their teacher directly
+  (no content-team review, unlike courses); content managers can manage all
+  of them (`exams.manage_all`).
+
+## 7. Roadmap
 
 | Phase | Deliverables |
 |---|---|
 | 3 ✅ | Users & roles admin (search, suspend, grant roles), curriculum & chapters editor, platform settings UI, audit log viewer |
 | 4 ✅ | Course builder (sections, lessons, LaTeX editor with live preview, resources upload, review workflow), public catalogue & search |
-| 5 | Question bank (all question types), exercises with step-by-step solutions, exam engine (timer, autosave, randomization, server grading, manual grading, corrections release) |
+| 5 ✅ | Question bank (all question types), exercises with step-by-step solutions, exam engine (timer, autosave, randomization, server grading, manual grading, corrections release) |
 | 6 | Video player (YouTube/Vimeo/Bunny, resume), progress tracking, achievements, leaderboard, notifications, messaging, comments, live classes |
 | 7 | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |
 | 8 | Analytics dashboards with charts, performance budget, accessibility audit, backups & restore drill |

@@ -9,9 +9,9 @@ export async function SiteHeader() {
   const t = await getTranslations("nav");
   const items: NavItem[] = [
     { href: "/courses", label: t("courses") },
+    { href: "/exercises", label: t("exercises") },
+    { href: "/exams", label: t("exams") },
     { href: "/#curriculum", label: t("curriculum") },
-    { href: "/#features", label: t("features") },
-    { href: "/#math", label: t("math") },
     { href: "/#pricing", label: t("pricing") },
     { href: "/signup?type=teacher", label: t("teachers") },
   ];

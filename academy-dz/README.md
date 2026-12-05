@@ -22,8 +22,8 @@ designed for phones first.
 | 2 | Visual identity, landing page, navigation, authentication, responsive dashboards | ✅ done |
 | 3 | Admin: users & roles management, curriculum editor, platform settings, audit log | ✅ done |
 | 4 | Course builder, review workflow, catalogue & search, lesson viewer with progress | ✅ done |
-| 5 | Exercises, exam engine, grading | next (database ready) |
-| 6 | Video, progress, gamification, notifications | planned (database ready) |
+| 5 | Question bank, exercises with worked solutions, exam engine, grading | ✅ done |
+| 6 | Video, progress, gamification, notifications | next (database ready) |
 | 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | planned (database ready) |
 | 8 | Analytics, hardening, performance | planned |
 | 9 | Production deployment & guides | planned |
@@ -50,6 +50,20 @@ designed for phones first.
   search and level/subject filters, course pages, enrolment, lesson viewer
   (free previews, locked premium content enforced by the database), lesson
   completion with points, "My courses" with progress.
+- Teacher question bank with 7 question types (single/multiple choice,
+  true/false, short answer, numeric with margin of error and unit, math
+  expression checked for equivalence, written answer), protected figures,
+  LaTeX everywhere, sharing between teachers.
+- Exercises with hints and a step-by-step solution shown always, after the
+  student's own attempt, or when the teacher releases it; "solved / need
+  help" tracking with points and per-exercise statistics for the teacher.
+- Exams and quizzes: opening/closing times (Algiers time), timer, number of
+  attempts, shuffled questions and options, automatic saving while answering,
+  automatic submission when time runs out, grading in the database (answer
+  keys never reach the browser), manual grading of written answers with
+  feedback, regrading after a key fix, corrections shown immediately, after
+  closing or when the teacher publishes results (scores stay hidden until
+  then), notifications and points.
 - Profile page: personal details, wilaya, level/stream, leaderboard privacy,
   interface language.
 

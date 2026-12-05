@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { BookOpen, CheckCircle2, Eye, Lock, PlayCircle, Video } from "lucide-react";
+import { BookOpen, CheckCircle2, ClipboardCheck, Eye, Lock, NotebookPen, PlayCircle, Video } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { RichText } from "@/components/content/rich-text";
@@ -109,6 +109,9 @@ async function CourseDetail({ params }: { params: Promise<{ courseId: string }> 
             </h2>
             {view.lessons.length === 0 ? <p className="text-muted-foreground">{t("course.noLessons")}</p> : <Outline view={view} learner={learner} lessonHref={lessonHref} />}
           </section>
+          <Suspense fallback={null}>
+            <CoursePractice courseId={course.id} />
+          </Suspense>
         </div>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-20 lg:self-start">
@@ -232,5 +235,42 @@ async function Outline({ view, learner, lessonHref }: { view: CourseView; learne
         </div>
       ))}
     </div>
+  );
+}
+
+/** Published exercises and exams attached to the course (RLS shows only what the visitor may open). */
+async function CoursePractice({ courseId }: { courseId: string }) {
+  const [t, supabase] = await Promise.all([getTranslations(), createClient()]);
+  const [{ data: exercises }, { data: exams }] = await Promise.all([
+    supabase.from("exercises").select("id, title, difficulty").eq("course_id", courseId).eq("status", "published").order("sort_order").order("created_at").limit(50),
+    supabase.from("exams").select("id, title, kind, duration_minutes").eq("course_id", courseId).eq("status", "published").order("created_at").limit(50),
+  ]);
+  if (!exercises?.length && !exams?.length) return null;
+  return (
+    <section className="mt-8" aria-labelledby="practice">
+      <h2 id="practice" className="mb-3 text-xl font-bold">
+        {t("course.practice")}
+      </h2>
+      <ul className="divide-y rounded-2xl border bg-card">
+        {(exams ?? []).map((e) => (
+          <li key={e.id}>
+            <Link href={`/exams/${e.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-surface">
+              <ClipboardCheck aria-hidden className="size-5 shrink-0 text-primary" />
+              <span className="flex-1 font-medium">{e.title}</span>
+              <Badge variant="outline">{t(`assess.kinds.${e.kind}`)}</Badge>
+            </Link>
+          </li>
+        ))}
+        {(exercises ?? []).map((x) => (
+          <li key={x.id}>
+            <Link href={`/exercises/${x.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-surface">
+              <NotebookPen aria-hidden className="size-5 shrink-0 text-primary" />
+              <span className="flex-1 font-medium">{x.title}</span>
+              <Badge variant="outline">{t(`assess.difficulty.${x.difficulty}`)}</Badge>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

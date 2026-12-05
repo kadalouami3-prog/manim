@@ -7,7 +7,7 @@ async function expectNoHorizontalScroll(page: import("@playwright/test").Page) {
 }
 
 test.describe("responsive layouts", () => {
-  for (const path of ["/", "/courses", "/login", "/signup", "/legal", "/fr"]) {
+  for (const path of ["/", "/courses", "/exercises", "/exams", "/login", "/signup", "/legal", "/fr"]) {
     test(`no horizontal scrolling on ${path}`, async ({ page }) => {
       await page.goto(path);
       await expectNoHorizontalScroll(page);
@@ -30,9 +30,13 @@ test.describe("responsive layouts", () => {
     await login(page, email);
     const bottomNav = page.locator("nav.fixed");
     await expect(bottomNav).toBeVisible();
-    await bottomNav.getByRole("link", { name: "الملف الشخصي" }).click();
-    await expect(page).toHaveURL(/\/dashboard\/profile$/);
+    await bottomNav.getByRole("link", { name: "نتائج امتحاناتي" }).click();
+    await expect(page).toHaveURL(/\/dashboard\/student\/exams$/);
     await expectNoHorizontalScroll(page);
+    // The profile stays one tap away in the phone menu.
+    await page.getByRole("button", { name: "فتح القائمة" }).click();
+    await page.getByRole("dialog").getByRole("link", { name: "الملف الشخصي" }).click();
+    await expect(page).toHaveURL(/\/dashboard\/profile$/);
   });
 
   test("every admin page is reachable from the phone menu", async ({ page, isMobile }) => {

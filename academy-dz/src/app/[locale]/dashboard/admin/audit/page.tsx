@@ -30,8 +30,10 @@ const ENTITIES = [
   "discount_codes",
   "enrollments",
   "content_reports",
+  "exams",
+  "exam_attempts",
 ] as const;
-const ACTIONS = ["insert", "update", "delete", "approve", "reject"];
+const ACTIONS = ["insert", "update", "delete", "approve", "reject", "grade", "regrade", "publish_results"];
 
 interface AuditRow {
   id: number;

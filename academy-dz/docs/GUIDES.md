@@ -86,6 +86,50 @@ grow with each phase.
    Changes to a published course are live immediately. Only drafts can be
    deleted.
 
+### Question bank
+
+1. **بنك الأسئلة → سؤال جديد:** choose the type, level, subject (and
+   chapter), write the question (LaTeX works: `$v=\frac{d}{t}$`), add a
+   figure if needed (circuit, graph…; it stays private to exam takers), then
+   the correct answer:
+   * **اختيار من متعدد:** type the options and tick the correct one(s).
+   * **إجابة عددية:** the value, an optional margin of error (absolute, or a
+     percentage) and the unit. Students may type `9,81`, `9.81` or `3/4`.
+   * **عبارة رياضية:** the expression in calculator syntax (`2*x^2-3x+1`,
+     `sqrt(x)`, `exp(x)`, `ln(x)`, `sin(x)`, `pi`) and its variables. The
+     form tells you immediately whether it understands it. Any equivalent
+     answer is accepted (`2(x+1)` = `2x+2`).
+   * **إجابة مكتوبة:** no key; you grade it by hand.
+2. Add the worked solution in **الحل المفصَّل**: students see it with the
+   correction. Tick **مشاركة** to let other teachers reuse the question.
+
+### Exercises
+
+**تماريني → تمرين جديد:** statement, optional hints, the step-by-step
+solution, and when the solution appears: **بعد المحاولة** (after the student
+presses "I tried"), **دائمًا**, or **عندما أنشره** (button **نشر الحل الآن**).
+Link it to a course to show it on the course page. Press **نشر** to publish.
+The exercise page shows how many students tried, solved it or asked for help.
+
+### Exams and quizzes
+
+1. **امتحاناتي → امتحان جديد:** title, level, subject, optional course,
+   duration in minutes (empty = untimed), attempts (empty = unlimited),
+   opening/closing times (Algiers time), pass mark, shuffling, and when
+   students see the correction: **فور التسليم**, **بعد إغلاق الامتحان**, or
+   **عندما أنشر النتائج**.
+2. Add questions with **سؤال جديد** (it is saved in your bank too) or
+   **من بنك الأسئلة**, set each question's points, reorder, then
+   **نشر الامتحان**. Publishing is refused if a question has no correct answer.
+3. Once a student has started, questions and points are locked so everyone is
+   graded on the same paper. If you fix a mistaken key, use
+   **إعادة التصحيح الآلي** on the results page.
+4. **النتائج والتصحيح:** every attempt with its score; **صحِّح** opens a paper
+   to mark written answers (points + a note for the student). You are
+   notified when a written answer arrives. With "when I publish results",
+   press **نشر النتائج** once everything is graded: students are notified.
+   **إغلاق المحاولات المنتهية** submits papers whose time ran out.
+
 ## Student
 
 1. Sign up with your name, e-mail, password, **level** (1AM → 3AS) and, from
@@ -102,8 +146,18 @@ grow with each phase.
    attached files, then press **أنهيت هذا الدرس**: you earn points (once per
    lesson) and move to the next lesson. **دوراتي** in your dashboard shows
    every enrolled course with a progress bar.
-5. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
+5. **التمارين** (site menu): exercises by level and subject. Try on paper,
+   then **حاولت، أرني الحل** to see the worked solution, **حللت التمرين** to
+   earn points, or **أحتاج مساعدة**.
+6. **الامتحانات:** press **ابدأ الامتحان**; the timer starts. Answers save by
+   themselves (you can even close the page and come back with **متابعة
+   المحاولة**); if the connection drops, the page says so and saves when it
+   returns. Press **تسليم** when done — when time runs out the exam is
+   submitted automatically. **نتائج امتحاناتي** lists your attempts; the
+   correction with the right answers, the worked solution and your teacher's
+   notes appears according to the exam's rule.
+7. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
    interface language, and how you appear on the leaderboard: real name,
    pseudonym (default) or hidden.
-6. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
+8. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
    link valid on any device.
