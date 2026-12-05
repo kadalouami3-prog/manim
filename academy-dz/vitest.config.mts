@@ -13,6 +13,7 @@ export default defineConfig({
           environment: "jsdom",
           include: ["tests/unit/**/*.test.{ts,tsx}"],
           setupFiles: ["tests/unit/setup.ts"],
+          alias: { "server-only": new URL("./tests/unit/stubs/server-only.ts", import.meta.url).pathname },
         },
       },
       {

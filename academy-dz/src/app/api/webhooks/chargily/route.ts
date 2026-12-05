@@ -30,7 +30,6 @@ export async function POST(request: NextRequest) {
   if (!event) return NextResponse.json({ error: "unknown event" }, { status: 400 });
 
   const db = createAdminClient();
-  // Kept for auditing; a repeated delivery hits the unique index and is ignored.
   // Kept for auditing; a repeated delivery hits the unique index (23505) and is
   // still confirmed below, which is idempotent.
   const logged = await db.from("payment_events").insert({

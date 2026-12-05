@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * Chargily Pay (v2): online payment by CIB and Edahabia cards.
  * The secret key never leaves the server. Payments become "paid" only when a

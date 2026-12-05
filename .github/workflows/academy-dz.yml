@@ -61,6 +61,11 @@ jobs:
           set -a; . supabase/local/local-stack.env; set +a
           export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" SUPABASE_SECRET_KEY="$SERVICE_ROLE_KEY"
           npm run build
+      - name: No secrets in files sent to browsers
+        run: |
+          set -a; . supabase/local/local-stack.env; set +a
+          export SUPABASE_SECRET_KEY="$SERVICE_ROLE_KEY"
+          npm run check:bundle
       - run: npx playwright install --with-deps chromium
       - name: End-to-end tests (desktop, phone, tablet)
         run: |
