@@ -34,11 +34,12 @@ function LanguageMenu({ className }: { className?: string }) {
           "inline-flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-sm font-medium text-muted-foreground hover:bg-surface hover:text-foreground disabled:opacity-60",
           className,
         )}
-        aria-label={t("common.language")}
+        // The spoken name contains the visible "AR"/"FR"/"EN" (WCAG 2.5.3, label in name).
+        aria-label={`${t("common.language")} ${locale.toUpperCase()}`}
         disabled={pending}
       >
         <Languages aria-hidden className="size-[1.15rem]" />
-        <span className="uppercase">{locale}</span>
+        <span>{locale.toUpperCase()}</span>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content

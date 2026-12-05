@@ -20,14 +20,16 @@ function initials(name: string, email: string) {
 export function UserMenu({ name, email, roleLabel }: { name: string; email: string; roleLabel: string }) {
   const t = useTranslations();
   const [pending, startTransition] = useTransition();
+  const letters = initials(name, email);
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
         className="flex items-center gap-2 rounded-xl p-1 hover:bg-surface"
-        aria-label={t("dashboard.account")}
+        // The spoken name contains the visible initials (WCAG 2.5.3, label in name).
+        aria-label={`${t("dashboard.account")} ${letters}`}
       >
         <span className="grid size-9 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
-          {initials(name, email)}
+          {letters}
         </span>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

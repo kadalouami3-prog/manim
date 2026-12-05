@@ -1,34 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/client";
+
+/** Supabase keeps the session in `sb-<project>-auth-token` cookies (split into `.0`, `.1`… when long). */
+const SESSION_COOKIE = /(?:^|;\s*)sb-[^=;]+-auth-token(?:\.\d+)?=[^;]/;
 
 /**
  * Public pages are cached and identical for everyone, so the signed-in state is
- * detected in the browser. This only changes which buttons are shown; every
- * protected page re-verifies the session on the server.
+ * detected in the browser. Reading the session cookie is enough to choose which
+ * buttons to show, and avoids shipping the Supabase client (and its
+ * dependencies) to every visitor. Every protected page re-verifies the session
+ * on the server: a stale cookie only means "Dashboard" leads to the login page.
  */
+const noSubscription = () => () => {};
+
 export function HeaderAuth({ stacked = false }: { stacked?: boolean }) {
   const t = useTranslations("common");
-  const [signedIn, setSignedIn] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    try {
-      const supabase = createClient();
-      supabase.auth.getSession().then(({ data }) => {
-        if (active) setSignedIn(Boolean(data.session));
-      });
-    } catch {
-      // Supabase not configured: keep the signed-out buttons.
-    }
-    return () => {
-      active = false;
-    };
-  }, []);
+  // Server render and first paint show the signed-out buttons; the browser then checks the cookie.
+  const signedIn = useSyncExternalStore(
+    noSubscription,
+    () => SESSION_COOKIE.test(document.cookie),
+    () => false,
+  );
 
   const size = stacked ? "lg" : "sm";
   if (signedIn) {
