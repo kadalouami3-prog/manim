@@ -82,6 +82,7 @@ You will create two free accounts — **Supabase** (database and logins) and
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | *Publishable key* (`sb_publishable_…`) | no (public by design) |
    | `SUPABASE_SECRET_KEY` | *Secret key* (`sb_secret_…`) | **yes — Vercel only** |
    | `NEXT_PUBLIC_SITE_URL` | your site address (optional) | no |
+   | `CHARGILY_SECRET_KEY` | card payments, see step 6 (optional) | **yes — Vercel only** |
 
 4. Tap **Deploy**. After about 2 minutes you get the address of your site.
 5. Vercel publishes the **production** site from the `main` branch. Until
@@ -120,8 +121,24 @@ In the dashboard open **الإدارة العامة → إعدادات المن�
 
 Changes apply immediately and are recorded in **سجل العمليات** (audit log).
 
-Subscription plans are added from the billing screen in phase 7; until
-then the landing page honestly states that offers will be announced.
+Then open **خطط الاشتراك** to create your plans (until there is one, the
+landing page honestly states that offers will be announced) and, if you
+want, **رموز التخفيض** for promotions.
+
+### Card payments with Chargily (optional, ≈ 10 min)
+
+Payment by transfer works without this. To accept CIB and Edahabia cards:
+
+1. Create an account on **pay.chargily.com** and open *Developers corner*.
+2. Copy the **test** secret key (`test_sk_…`) first. In Vercel add the
+   variable `CHARGILY_SECRET_KEY` (secret, never `NEXT_PUBLIC_`) and make
+   sure `SUPABASE_SECRET_KEY` is set too, then redeploy.
+3. In Chargily, set the webhook URL to
+   `https://your-domain.dz/api/webhooks/chargily`.
+4. Make a test payment with Chargily's test card; the payment page turns
+   «مدفوع» by itself and an invoice appears.
+5. When Chargily has approved your account, replace the key with the
+   **live** key (`live_sk_…`) and redeploy. The mode follows the key.
 
 ---
 
@@ -134,6 +151,8 @@ then the landing page honestly states that offers will be announced.
 - [ ] Custom SMTP configured (before inviting real users)
 - [ ] Vercel project with Root Directory `academy-dz` and 3–4 variables
 - [ ] Super admin bootstrapped
+- [ ] Bank transfer instructions written, first plan created
+- [ ] (optional) `CHARGILY_SECRET_KEY` set and webhook URL registered
 
 ### Troubleshooting
 

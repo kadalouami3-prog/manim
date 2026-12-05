@@ -28,5 +28,8 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // A fake test-mode key: card checkout is offered and the webhook route is
+    // live, so its signature handling can be tested. It never reaches a real account.
+    env: { CHARGILY_SECRET_KEY: process.env.CHARGILY_SECRET_KEY ?? "test_sk_e2e_local_only_0000000000" },
   },
 });

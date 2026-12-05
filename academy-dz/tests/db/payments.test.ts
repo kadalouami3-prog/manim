@@ -1,5 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { admin, createCourse, createUser, sql } from "./helpers";
+
+async function upload(user: { client: import("@supabase/supabase-js").SupabaseClient }, path: string) {
+  const file = new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], { type: "image/jpeg" });
+  const { error } = await user.client.storage.from("payment-receipts").upload(path, file);
+  if (error) throw error;
+}
 
 async function createPlan(price = 1500, days = 30) {
   const [plan] = await sql<{ id: string }>(
@@ -9,6 +15,11 @@ async function createPlan(price = 1500, days = 30) {
   );
   return plan.id;
 }
+
+// Fixture plans would otherwise show up on the pricing page of the local stack.
+afterAll(async () => {
+  await sql(`update subscription_plans set is_active = false where code like 'plan-%' and name_ar = 'اشتراك شهري'`);
+});
 
 describe("payment requests", () => {
   it("prices are computed by the database, not supplied by the client", async () => {
@@ -74,8 +85,13 @@ describe("manual verification and fulfilment", () => {
     // Receipt must live in the payer's own folder.
     const wrong = await s.client.rpc("attach_payment_receipt", { _payment_id: payId, _receipt_path: "someone-else/receipt.jpg" });
     expect(wrong.error?.code).toBe("42501");
-    const ok = await s.client.rpc("attach_payment_receipt", { _payment_id: payId, _receipt_path: `${s.id}/receipt.jpg` });
+    // The file must really be in storage before it can be attached.
+    const missing = await s.client.rpc("attach_payment_receipt", { _payment_id: payId, _receipt_path: `${s.id}/receipt.jpg` });
+    expect(missing.error?.message).toMatch(/not found/);
+    await upload(s, `${s.id}/receipt.jpg`);
+    const ok = await s.client.rpc("attach_payment_receipt", { _payment_id: payId, _receipt_path: `${s.id}/receipt.jpg`, _payer_note: "CCP 123" });
     expect(ok.error).toBeNull();
+    expect((await s.client.from("payments").select("status").eq("id", payId).single()).data!.status).toBe("awaiting_verification");
 
     const sa = await createUser(["super_admin"]);
     expect((await sa.client.rpc("verify_payment", { _payment_id: payId, _approve: true, _note: "ok" })).error).toBeNull();
@@ -137,5 +153,81 @@ describe("provider webhooks (server-only)", () => {
     expect(repeat.error).toBeNull();
     const subs = await sql(`select 1 from subscriptions where payment_id = $1`, [payId]);
     expect(subs).toHaveLength(1);
+  });
+});
+
+describe("phase 7: billing operations", () => {
+  it("an online payment confirmed by the provider is fulfilled even after the student gave up", async () => {
+    const planId = await createPlan(1800);
+    const s = await createUser(["student"]);
+    const { data: payId } = await s.client.rpc("create_payment_request", { _purpose: "subscription", _method: "cib", _plan_id: planId });
+    await admin.rpc("set_payment_provider_reference", { _payment_id: payId, _reference: `chk_${payId}` });
+    // Once the checkout exists the student cannot cancel it: the provider settles it.
+    expect((await s.client.rpc("cancel_payment", { _payment_id: payId })).error).not.toBeNull();
+    // A failure report first, then the real payment.
+    expect((await admin.rpc("confirm_provider_payment", { _provider: "chargily", _reference: `chk_${payId}`, _amount_dzd: 1800, _success: false })).error).toBeNull();
+    expect((await s.client.from("payments").select("status").eq("id", payId).single()).data!.status).toBe("failed");
+    expect((await admin.rpc("confirm_provider_payment", { _provider: "chargily", _reference: `chk_${payId}`, _amount_dzd: 1800, _success: true })).error).toBeNull();
+    expect((await s.client.from("payments").select("status").eq("id", payId).single()).data!.status).toBe("paid");
+    // A late failure report does not undo it.
+    await admin.rpc("confirm_provider_payment", { _provider: "chargily", _reference: `chk_${payId}`, _amount_dzd: 1800, _success: false });
+    expect((await s.client.from("payments").select("status").eq("id", payId).single()).data!.status).toBe("paid");
+    expect(await sql(`select 1 from subscriptions where payment_id = $1 and status = 'active'`, [payId])).toHaveLength(1);
+  });
+
+  it("a manual payment can be cancelled by its payer only", async () => {
+    const planId = await createPlan();
+    const s = await createUser(["student"]);
+    const other = await createUser(["student"]);
+    const { data: payId } = await s.client.rpc("create_payment_request", { _purpose: "subscription", _method: "bank_transfer", _plan_id: planId });
+    expect((await other.client.rpc("cancel_payment", { _payment_id: payId })).error).not.toBeNull();
+    expect((await s.client.rpc("cancel_payment", { _payment_id: payId })).error).toBeNull();
+    const sa = await createUser(["super_admin"]);
+    expect((await sa.client.rpc("verify_payment", { _payment_id: payId, _approve: true })).error?.message).toMatch(/already processed/);
+  });
+
+  it("administrators grant and revoke subscriptions; students cannot", async () => {
+    const planId = await createPlan(1000, 30);
+    const t = await createUser(["teacher"]);
+    const courseId = await createCourse(t.id, { access: "premium", price: 2000 });
+    await sql(`update courses set included_in_subscription = true where id = $1`, [courseId]);
+    const s = await createUser(["student"]);
+    expect((await s.client.rpc("grant_subscription", { _user_id: s.id, _plan_id: planId })).error?.code).toBe("42501");
+
+    const sa = await createUser(["super_admin"]);
+    expect((await sa.client.rpc("grant_subscription", { _user_id: s.id, _plan_id: planId, _days: 500 })).error).not.toBeNull();
+    const { data: subId, error } = await sa.client.rpc("grant_subscription", { _user_id: s.id, _plan_id: planId, _days: 7 });
+    expect(error).toBeNull();
+    const [row] = await sql<{ days: number; granted_by: string }>(
+      `select extract(day from ends_at - starts_at)::int as days, granted_by from subscriptions where id = $1`,
+      [subId],
+    );
+    expect(row).toEqual({ days: 7, granted_by: sa.id });
+    expect((await s.client.rpc("can_access_course", { _course_id: courseId })).data).toBe(true);
+    expect((await s.client.from("notifications").select("title").eq("kind", "payment")).data!.map((n) => n.title)).toContain("تم تفعيل اشتراكك");
+
+    expect((await s.client.rpc("revoke_subscription", { _subscription_id: subId })).error?.code).toBe("42501");
+    expect((await sa.client.rpc("revoke_subscription", { _subscription_id: subId })).error).toBeNull();
+    expect((await s.client.rpc("can_access_course", { _course_id: courseId })).data).toBe(false);
+    expect((await sa.client.rpc("revoke_subscription", { _subscription_id: subId })).error).not.toBeNull();
+  });
+
+  it("billing figures are for staff only and count this month's payments", async () => {
+    const s = await createUser(["student"]);
+    expect((await s.client.rpc("billing_stats")).error?.code).toBe("42501");
+    const sa = await createUser(["super_admin"]);
+    const before = (await sa.client.rpc("billing_stats")).data![0];
+    const planId = await createPlan(1234);
+    const { data: payId } = await s.client.rpc("create_payment_request", { _purpose: "subscription", _method: "bank_transfer", _plan_id: planId });
+    await upload(s, `${s.id}/r-${payId}.jpg`);
+    await s.client.rpc("attach_payment_receipt", { _payment_id: payId, _receipt_path: `${s.id}/r-${payId}.jpg` });
+    const mid = (await sa.client.rpc("billing_stats")).data![0];
+    expect(mid.awaiting).toBe(before.awaiting + 1);
+    await sa.client.rpc("verify_payment", { _payment_id: payId, _approve: true });
+    const after = (await sa.client.rpc("billing_stats")).data![0];
+    expect(after.awaiting).toBe(before.awaiting);
+    expect(Number(after.paid_month_dzd)).toBe(Number(before.paid_month_dzd) + 1234);
+    expect(after.paid_month_count).toBe(before.paid_month_count + 1);
+    expect(after.active_subscribers).toBe(before.active_subscribers + 1);
   });
 });

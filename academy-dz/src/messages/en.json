@@ -258,7 +258,11 @@
       "achievementsShort": "Badges",
       "leaderboard": "Leaderboard",
       "leaderboardShort": "Ranking",
-      "challenges": "Weekly challenges"
+      "challenges": "Weekly challenges",
+      "payments": "Payments",
+      "plans": "Plans",
+      "discounts": "Discount codes",
+      "billing": "Subscription & billing"
     },
     "account": "My account",
     "student": {
@@ -717,7 +721,9 @@
     "noLessons": "No lessons have been published yet.",
     "progress": "{done} of {total} lessons completed",
     "resources": "Course files",
-    "notFound": "Course not found."
+    "notFound": "Course not found.",
+    "buy": "Buy this course",
+    "orSubscribe": "Or subscribe to unlock this course and every included course."
   },
   "lesson": {
     "outline": "Course lessons",
@@ -1205,6 +1211,293 @@
       "order": "The end must be after the start.",
       "invalid": "Check this field.",
       "save": "Couldn’t save. Try again."
+    }
+  },
+  "billing": {
+    "title": "Subscription & billing",
+    "subtitle": "Your subscription, payments and invoices.",
+    "dzd": "DZD {amount}",
+    "mySubscription": "My subscription",
+    "noSubscription": "No active subscription. Free courses are always open.",
+    "activeUntil": "Active until {date}",
+    "startsOn": "Starts on {date}",
+    "grantedByStaff": "Granted by the administration",
+    "pastSubscriptions": "Past subscriptions ({count})",
+    "subStates": {
+      "active": "Active",
+      "upcoming": "Upcoming",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "choosePlan": "Choose a plan",
+    "renewOrUpgrade": "Renew or add a plan",
+    "subscribe": "Subscribe",
+    "payments": "My payments",
+    "noPayments": "No payments",
+    "noPaymentsText": "Your payments and invoices will show up here.",
+    "purpose": {
+      "subscription": "Subscription",
+      "course": "Course purchase"
+    },
+    "methods": {
+      "bank_transfer": "Transfer (CCP / BaridiMob / bank)",
+      "cib": "CIB card",
+      "edahabia": "Edahabia card"
+    },
+    "methodHints": {
+      "bank_transfer": "Transfer the amount, then upload the receipt; access is activated once it is checked.",
+      "cib": "Secure payment through Chargily, instant activation.",
+      "edahabia": "Secure payment through Chargily, instant activation."
+    },
+    "onlineSoon": "Card payment isn’t available yet; please use a transfer.",
+    "status": {
+      "pending": "Awaiting payment",
+      "awaiting_verification": "Being checked",
+      "paid": "Paid",
+      "failed": "Declined",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    },
+    "statusLabel": "Status",
+    "checkoutTitle": "Checkout",
+    "itemUnavailable": "This offer isn’t available.",
+    "alreadyHasAccess": "You already have access to this course.",
+    "openCourse": "Open the course",
+    "backToBilling": "Back to billing",
+    "allLevels": "All levels",
+    "cycles": {
+      "middle": "Middle school",
+      "secondary": "Secondary school"
+    },
+    "lifetimeAccess": "Lifetime access to the course",
+    "trust": "The price is computed on the server; nothing unlocks before the payment is confirmed.",
+    "discountCode": "Discount code",
+    "applyCode": "Apply",
+    "discountApplied": "Discount {code}",
+    "discount": "Discount",
+    "price": "Price",
+    "total": "Total",
+    "method": "Payment method",
+    "continueTransfer": "Continue with a transfer",
+    "payOnline": "Pay {amount}",
+    "paymentTitle": "Payment details",
+    "paymentRef": "Ref. {ref}",
+    "paidNotice": "Payment confirmed, access unlocked.",
+    "rejectedNotice": "The administration couldn’t confirm this transfer.",
+    "onlineFailed": "The card payment didn’t go through. Nothing was charged, or your bank will return it.",
+    "onlineWaiting": "Waiting for Chargily to confirm. This can take a minute.",
+    "checkAgain": "Check again",
+    "tryAgain": "Try again",
+    "awaitingNotice": "We have your receipt and are checking it. You’ll be notified once access is on (usually within 24 hours).",
+    "transferTitle": "Paying by transfer",
+    "transferSteps": "Transfer {amount} to the account below, quoting reference {ref} if you can, then upload the receipt.",
+    "noInstructions": "Account details haven’t been added yet. Contact support:",
+    "createdAt": "Created",
+    "paidAt": "Paid",
+    "cancel": "Cancel request",
+    "confirmCancel": "Cancel this payment request?",
+    "cancelled": "Request cancelled.",
+    "optional": "optional",
+    "receipt": {
+      "label": "Transfer receipt",
+      "replace": "Send another receipt",
+      "hint": "Image (JPG, PNG, WebP) or PDF, up to 10 MB.",
+      "note": "Note for the administration",
+      "notePlaceholder": "E.g. transaction number, account holder…",
+      "send": "Send receipt",
+      "sent": "Receipt sent. We’ll check it soon.",
+      "required": "Choose the receipt file.",
+      "badType": "File type not accepted.",
+      "tooLarge": "The file is larger than 10 MB.",
+      "uploadFailed": "Couldn’t upload the file. Try again.",
+      "view": "View receipt",
+      "choose": "Choose a file",
+      "noFile": "No file chosen"
+    },
+    "invoice": {
+      "title": "Invoice",
+      "short": "Invoice",
+      "view": "View invoice",
+      "print": "Print / PDF",
+      "issued": "Issued on {date}",
+      "billedTo": "Billed to",
+      "item": "Item",
+      "amount": "Amount",
+      "paidWith": "Paid by {method} on {date}.",
+      "footer": "Amounts in Algerian dinars."
+    },
+    "errors": {
+      "auth": "Sign in to continue.",
+      "invalid": "Check the details.",
+      "unavailable": "This offer isn’t available.",
+      "code_invalid": "Invalid or expired discount code.",
+      "code_used": "You’ve already used this code.",
+      "code_exhausted": "This code has run out.",
+      "rate_limited": "Too many requests. Try again later.",
+      "online_unavailable": "Card payment isn’t available.",
+      "online_minimum": "Card payment needs at least DZD 50.",
+      "provider": "Couldn’t reach the payment service. Nothing was charged; try again.",
+      "error": "Something went wrong. Try again."
+    },
+    "otherLevel": "Heads up: this plan doesn’t cover the level in your profile."
+  },
+  "adminPayments": {
+    "title": "Payments",
+    "subtitle": "Check transfers and follow revenue.",
+    "stats": {
+      "awaiting": "Awaiting check",
+      "revenue": "Revenue this month",
+      "paidCount": "Payments this month",
+      "subscribers": "Active subscribers"
+    },
+    "onlineNotConfigured": "Card payment (Chargily) is off: add CHARGILY_SECRET_KEY and SUPABASE_SECRET_KEY on the server.",
+    "filter": "Filter by status",
+    "filters": {
+      "awaiting_verification": "To check",
+      "pending": "No receipt",
+      "paid": "Paid",
+      "all": "All"
+    },
+    "empty": "No payments here.",
+    "withDiscount": "after a {amount} discount",
+    "reviewNote": "Review note: {note}",
+    "noReceipt": "No receipt uploaded yet.",
+    "approve": "Approve",
+    "approveFor": "Approve payment: {label}",
+    "reject": "Reject",
+    "rejectFor": "Reject payment: {label}",
+    "reason": "Reason (shown to the student)",
+    "reasonPlaceholder": "E.g. amount differs, receipt unreadable…",
+    "reasonRequired": "Give a reason.",
+    "confirmReject": "Reject payment",
+    "confirmApprove": "Confirm the money was received and unlock access? ({label})",
+    "approved": "Payment approved, access unlocked.",
+    "rejected": "Payment rejected, the student was notified.",
+    "alreadyProcessed": "This payment was already processed.",
+    "error": "Couldn’t save. Try again."
+  },
+  "adminPlans": {
+    "title": "Subscription plans",
+    "subtitle": "Prices and durations shown on the pricing page.",
+    "new": "New plan",
+    "list": "All plans",
+    "empty": "No plans yet.",
+    "visible": "Visible",
+    "hidden": "Hidden",
+    "subscriptions": "{count} subscriptions",
+    "edit": "Edit",
+    "codeHint": "Lowercase letters and digits, e.g. bac-month.",
+    "optional": "optional",
+    "fields": {
+      "nameAr": "Name (Arabic)",
+      "nameFr": "Name (French)",
+      "nameEn": "Name (English)",
+      "code": "Code",
+      "descriptionAr": "Description (Arabic)",
+      "interval": "Billing period",
+      "durationDays": "Duration (days)",
+      "price": "Price (DZD)",
+      "scope": "Covers",
+      "sortOrder": "Order",
+      "active": "Visible to students"
+    },
+    "intervals": {
+      "month": "Monthly",
+      "quarter": "Quarterly",
+      "year": "Yearly"
+    },
+    "scopes": {
+      "all": "All levels",
+      "middle": "Middle school",
+      "secondary": "Secondary school"
+    },
+    "create": "Create plan",
+    "save": "Save",
+    "created": "Plan created.",
+    "saved": "Saved.",
+    "deleted": "Plan deleted.",
+    "delete": "Delete plan {name}",
+    "confirmDelete": "Delete this plan? A plan that was already bought can’t be deleted (hide it instead).",
+    "errors": {
+      "duplicate": "This code is taken.",
+      "code": "Use 2–40 lowercase letters, digits, - or _.",
+      "invalid": "Check this field.",
+      "inUse": "This plan was bought already; hide it instead.",
+      "save": "Couldn’t save. Try again."
+    }
+  },
+  "adminDiscounts": {
+    "title": "Discount codes",
+    "subtitle": "Percentage or fixed discounts with limits and dates.",
+    "new": "New code",
+    "list": "All codes",
+    "empty": "No codes yet.",
+    "codeHint": "Capital letters and digits, e.g. BAC2026.",
+    "optional": "optional",
+    "fields": {
+      "code": "Code",
+      "description": "Internal description",
+      "type": "Type",
+      "valuePercent": "Percentage (%)",
+      "valueFixed": "Amount (DZD)",
+      "appliesTo": "Applies to",
+      "plan": "Specific plan",
+      "maxRedemptions": "Maximum uses",
+      "perUserLimit": "Per student",
+      "validFrom": "From (Algeria time)",
+      "validUntil": "Until (Algeria time)"
+    },
+    "types": {
+      "percent": "Percentage",
+      "fixed": "Fixed amount"
+    },
+    "applies": {
+      "all": "Every purchase",
+      "subscription": "Subscriptions",
+      "course": "Course purchases"
+    },
+    "anyPlan": "Any plan",
+    "create": "Create code",
+    "created": "Code created.",
+    "active": "Active",
+    "inactive": "Disabled",
+    "expired": "Expired",
+    "exhausted": "Used up",
+    "usable": "Usable",
+    "used": "Used {used} of {max}",
+    "until": "until {date}",
+    "delete": "Delete code {code}",
+    "confirmDelete": "Delete this code for good? Past payments stay as they are.",
+    "errors": {
+      "duplicate": "This code already exists.",
+      "code": "Use 3–32 capital letters, digits, - or _.",
+      "percent": "A percentage can’t exceed 100.",
+      "order": "The end must be after the start.",
+      "invalid": "Check this field.",
+      "save": "Couldn’t save. Try again."
+    }
+  },
+  "adminSubscriptions": {
+    "title": "Subscriptions",
+    "hint": "Grant a subscription by hand (cash, gift, correction) or revoke one.",
+    "none": "No subscriptions.",
+    "noPlans": "Create a plan first.",
+    "plan": "Plan",
+    "days": "Days",
+    "daysInvalid": "Between 1 and 400 days.",
+    "grant": "Grant",
+    "granted": "Subscription granted.",
+    "revoke": "Revoke",
+    "revokeNamed": "Revoke subscription {name}",
+    "confirmRevoke": "Revoke this subscription now? No automatic refund is made.",
+    "revoked": "Subscription revoked.",
+    "error": "Couldn’t save. Try again.",
+    "paid": "paid",
+    "manual": "manual",
+    "states": {
+      "active": "Active",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
     }
   }
 }

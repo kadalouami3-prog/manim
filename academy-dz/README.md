@@ -24,8 +24,8 @@ designed for phones first.
 | 4 | Course builder, review workflow, catalogue & search, lesson viewer with progress | ✅ done |
 | 5 | Question bank, exercises, exam engine, grading | ✅ done |
 | 6 | Video, progress, gamification, notifications | ✅ done |
-| 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | next (database ready) |
-| 8 | Analytics, hardening, performance | planned |
+| 7 | Subscriptions & payments (manual transfer, Chargily: CIB / Edahabia) | ✅ done |
+| 8 | Analytics, hardening, performance | next |
 | 9 | Production deployment & guides | planned |
 
 ## What works today
@@ -65,6 +65,12 @@ designed for phones first.
   activity chart and "continue where you left off" on the student dashboard.
 - Notifications: header bell with the unread count, notification centre
   (open, mark all as read, delete).
+- Subscriptions & payments: plans and discount codes managed by the
+  administrator, checkout with prices computed in the database, payment by
+  transfer (CCP / BaridiMob / bank) with receipt upload and a verification
+  queue, or by CIB / Edahabia card through Chargily (signed webhook,
+  idempotent, amount checked), automatic activation, printable invoices,
+  premium course purchase, manual grants for cash payments.
 - Profile page: personal details, wilaya, level/stream, leaderboard privacy,
   interface language.
 

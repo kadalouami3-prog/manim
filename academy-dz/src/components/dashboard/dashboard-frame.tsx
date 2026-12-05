@@ -1,4 +1,8 @@
 import {
+  BadgePercent,
+  CreditCard,
+  Package,
+  Receipt,
   BookOpen,
   BookOpenCheck,
   Award,
@@ -50,6 +54,9 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
       items.push(
         { href: "/dashboard/admin/users", label: t("dashboard.nav.users"), icon: <Users aria-hidden /> },
         { href: "/dashboard/admin/applications", label: t("dashboard.nav.applications"), icon: <FileCheck2 aria-hidden /> },
+        { href: "/dashboard/admin/payments", label: t("dashboard.nav.payments"), icon: <CreditCard aria-hidden /> },
+        { href: "/dashboard/admin/plans", label: t("dashboard.nav.plans"), icon: <Package aria-hidden /> },
+        { href: "/dashboard/admin/discounts", label: t("dashboard.nav.discounts"), icon: <BadgePercent aria-hidden /> },
         { href: "/dashboard/admin/challenges", label: t("dashboard.nav.challenges"), icon: <Target aria-hidden /> },
         { href: "/dashboard/admin/settings", label: t("dashboard.nav.settings"), icon: <Settings aria-hidden /> },
         { href: "/dashboard/admin/audit", label: t("dashboard.nav.audit"), icon: <ScrollText aria-hidden /> },
@@ -83,6 +90,9 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
   const accountItems: DashNavItem[] = [
     { href: "/dashboard/profile", label: t("dashboard.nav.profile"), icon: <UserRound aria-hidden /> },
   ];
+  if (viewer.roles.includes("student")) {
+    accountItems.push({ href: "/dashboard/billing", label: t("dashboard.nav.billing"), icon: <Receipt aria-hidden /> });
+  }
   if (canApply) {
     accountItems.push({ href: "/dashboard/application", label: t("dashboard.nav.application"), icon: <ClipboardList aria-hidden /> });
   }
@@ -107,8 +117,8 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
   const navLabel = t("nav.mainNavigation");
 
   return (
-    <div className="min-h-dvh bg-surface lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh flex-col gap-6 overflow-y-auto border-e bg-card px-3 py-5 lg:flex">
+    <div className="min-h-dvh bg-surface print:block print:bg-white lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh print:!hidden flex-col gap-6 overflow-y-auto border-e bg-card px-3 py-5 lg:flex">
         <Link href="/" className="mx-3 rounded-lg" aria-label="ACADEMY DZ">
           <Logo />
         </Link>
@@ -116,7 +126,7 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
       </aside>
 
       <div className="flex min-h-dvh min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-card/90 px-4 backdrop-blur sm:px-6 lg:px-10">
+        <header className="sticky top-0 z-30 flex h-16 print:hidden items-center gap-2 border-b bg-card/90 px-4 backdrop-blur sm:px-6 lg:px-10">
           <MobileSidebar groups={groups} label={navLabel} openLabel={t("nav.openMenu")} closeLabel={t("nav.closeMenu")} header={<Logo />} />
           <Link href="/" className="rounded-lg lg:hidden" aria-label="ACADEMY DZ">
             <Logo compact />
@@ -142,7 +152,7 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
 
 export function DashboardFrameSkeleton() {
   return (
-    <div className="min-h-dvh bg-surface lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]" aria-busy>
+    <div className="min-h-dvh bg-surface print:block print:bg-white lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]" aria-busy>
       <aside className="hidden border-e bg-card lg:block" />
       <div>
         <div className="h-16 border-b bg-card" />

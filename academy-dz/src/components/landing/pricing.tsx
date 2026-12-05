@@ -59,7 +59,7 @@ export async function PricingSection() {
                 </p>
                 <div className="mt-auto pt-6">
                   <Button asChild className="w-full" size="lg" variant={i === 0 ? "primary" : "outline"}>
-                    <Link href={`/signup?plan=${encodeURIComponent(plan.code)}`}>{t("landing.pricing.choose")}</Link>
+                    <Link href={`/dashboard/billing/checkout?plan=${encodeURIComponent(plan.code)}`}>{t("landing.pricing.choose")}</Link>
                   </Button>
                 </div>
               </article>

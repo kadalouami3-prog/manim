@@ -21,6 +21,24 @@ grow with each phase.
   platform always keeps an administrator.
 - **إعدادات المنصة (settings):** registrations, teacher applications, course
   review, support e-mail and bank transfer instructions.
+- **خطط الاشتراك (plans):** create a plan with its Arabic name (French and
+  English optional), a code (`bac-month`), period and duration, price in
+  dinars and what it covers (all levels, middle or secondary school, or one
+  level). Visible plans appear on the pricing section and in students'
+  billing page. Edit a plan from its card; a plan that was already bought
+  cannot be deleted, hide it instead.
+- **رموز التخفيض (discount codes):** a percentage or a fixed amount, for
+  every purchase, subscriptions or courses (or one plan), with an optional
+  maximum number of uses, a limit per student and dates. A code counts as
+  used only once the payment is confirmed.
+- **المدفوعات (payments):** the month's revenue, paid payments, active
+  subscribers and the queue of transfers to check. Open the receipt, compare
+  the amount and the reference, then **تأكيد الدفع** (access opens at once,
+  the invoice is issued and the student is notified) or **رفض** with a
+  reason the student sees. Card payments confirm themselves.
+- **Manual subscription:** on a student's page (المستخدمون → open the
+  account), grant a plan (with its usual duration or a number of days) for a
+  cash payment or a gift, or revoke one.
 - **التحديات الأسبوعية (weekly challenges):** create a challenge with a
   title, what counts (lessons completed, exercises, exams submitted or points
   earned), a target, a reward in points, a level (or all levels) and its
@@ -169,8 +187,16 @@ grow with each phase.
 9. **The bell** at the top shows unread notifications (results, achievements,
    challenges, payments). Open one to go to the page it is about, or mark all
    as read.
-10. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
+10. **الاشتراك والفواتير:** choose a plan (or **اشترِ الدورة** on a paid
+   course), enter a discount code if you have one, then pay:
+   - **by transfer** (CCP / BaridiMob / bank): send the exact amount to the
+     account shown, then upload a photo or PDF of the receipt. Access opens
+     once the administration checks it (you get a notification);
+   - **by CIB or Edahabia card** (when enabled): you pay on Chargily's
+     secure page and access opens as soon as Chargily confirms.
+   Every confirmed payment has a printable invoice (**طباعة / PDF**).
+11. **الملف الشخصي:** change your name, phone, wilaya, level/stream, school,
    interface language, and how you appear on the leaderboard: real name,
    pseudonym (default) or hidden.
-11. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
+12. Forgot your password? **نسيت كلمة المرور؟** on the login page sends a
    link valid on any device.

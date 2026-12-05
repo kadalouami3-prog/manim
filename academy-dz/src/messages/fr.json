@@ -258,7 +258,11 @@
       "achievementsShort": "Badges",
       "leaderboard": "Classement",
       "leaderboardShort": "Classement",
-      "challenges": "Défis hebdomadaires"
+      "challenges": "Défis hebdomadaires",
+      "payments": "Paiements",
+      "plans": "Formules",
+      "discounts": "Codes promo",
+      "billing": "Abonnement et factures"
     },
     "account": "Mon compte",
     "student": {
@@ -717,7 +721,9 @@
     "noLessons": "Aucune leçon publiée pour le moment.",
     "progress": "{done} leçon(s) terminée(s) sur {total}",
     "resources": "Fichiers du cours",
-    "notFound": "Cours introuvable."
+    "notFound": "Cours introuvable.",
+    "buy": "Acheter le cours",
+    "orSubscribe": "Ou abonnez-vous pour ouvrir ce cours et tous les cours inclus."
   },
   "lesson": {
     "outline": "Leçons du cours",
@@ -1205,6 +1211,293 @@
       "order": "La fin doit être après le début.",
       "invalid": "Vérifiez ce champ.",
       "save": "Enregistrement impossible. Réessayez."
+    }
+  },
+  "billing": {
+    "title": "Abonnement et factures",
+    "subtitle": "Votre abonnement, vos paiements et vos factures.",
+    "dzd": "{amount} DA",
+    "mySubscription": "Mon abonnement",
+    "noSubscription": "Aucun abonnement actif. Les cours gratuits restent accessibles.",
+    "activeUntil": "Valable jusqu’au {date}",
+    "startsOn": "Commence le {date}",
+    "grantedByStaff": "Accordé par l’administration",
+    "pastSubscriptions": "Abonnements précédents ({count})",
+    "subStates": {
+      "active": "Actif",
+      "upcoming": "À venir",
+      "expired": "Expiré",
+      "cancelled": "Annulé"
+    },
+    "choosePlan": "Choisir une formule",
+    "renewOrUpgrade": "Renouveler ou ajouter une formule",
+    "subscribe": "S’abonner",
+    "payments": "Mes paiements",
+    "noPayments": "Aucun paiement",
+    "noPaymentsText": "Vos paiements et factures apparaîtront ici.",
+    "purpose": {
+      "subscription": "Abonnement",
+      "course": "Achat de cours"
+    },
+    "methods": {
+      "bank_transfer": "Virement (CCP / BaridiMob / banque)",
+      "cib": "Carte CIB",
+      "edahabia": "Carte Edahabia"
+    },
+    "methodHints": {
+      "bank_transfer": "Virez le montant puis envoyez le reçu ; l’administration active l’accès après vérification.",
+      "cib": "Paiement sécurisé via Chargily, activation immédiate.",
+      "edahabia": "Paiement sécurisé via Chargily, activation immédiate."
+    },
+    "onlineSoon": "Le paiement par carte n’est pas encore disponible ; utilisez le virement.",
+    "status": {
+      "pending": "En attente de paiement",
+      "awaiting_verification": "En vérification",
+      "paid": "Payé",
+      "failed": "Refusé",
+      "cancelled": "Annulé",
+      "refunded": "Remboursé"
+    },
+    "statusLabel": "Statut",
+    "checkoutTitle": "Paiement",
+    "itemUnavailable": "Cette offre n’est pas disponible.",
+    "alreadyHasAccess": "Vous avez déjà accès à ce cours.",
+    "openCourse": "Ouvrir le cours",
+    "backToBilling": "Retour à l’abonnement",
+    "allLevels": "Tous les niveaux",
+    "cycles": {
+      "middle": "Collège",
+      "secondary": "Lycée"
+    },
+    "lifetimeAccess": "Accès permanent au cours",
+    "trust": "Le prix est calculé par le serveur ; aucun accès n’est ouvert avant confirmation du paiement.",
+    "discountCode": "Code promo",
+    "applyCode": "Appliquer",
+    "discountApplied": "Réduction {code}",
+    "discount": "Réduction",
+    "price": "Prix",
+    "total": "Total",
+    "method": "Moyen de paiement",
+    "continueTransfer": "Continuer par virement",
+    "payOnline": "Payer {amount}",
+    "paymentTitle": "Détail du paiement",
+    "paymentRef": "Réf. {ref}",
+    "paidNotice": "Paiement confirmé, accès activé.",
+    "rejectedNotice": "L’administration n’a pas pu confirmer ce virement.",
+    "onlineFailed": "Le paiement par carte n’a pas abouti. Aucun montant n’a été débité, ou il sera restitué par la banque.",
+    "onlineWaiting": "Nous attendons la confirmation de Chargily. Cela peut prendre une minute.",
+    "checkAgain": "Vérifier à nouveau",
+    "tryAgain": "Réessayer",
+    "awaitingNotice": "Reçu bien reçu, en cours de vérification. Vous serez notifié à l’activation (généralement sous 24 h).",
+    "transferTitle": "Paiement par virement",
+    "transferSteps": "Virez {amount} sur le compte ci-dessous en indiquant la référence {ref} si possible, puis envoyez le reçu.",
+    "noInstructions": "Les coordonnées du compte n’ont pas encore été ajoutées. Contactez le support :",
+    "createdAt": "Créé le",
+    "paidAt": "Payé le",
+    "cancel": "Annuler la demande",
+    "confirmCancel": "Annuler cette demande de paiement ?",
+    "cancelled": "Demande annulée.",
+    "optional": "facultatif",
+    "receipt": {
+      "label": "Reçu du virement",
+      "replace": "Envoyer un autre reçu",
+      "hint": "Image (JPG, PNG, WebP) ou PDF, 10 Mo maximum.",
+      "note": "Note pour l’administration",
+      "notePlaceholder": "Ex. : numéro d’opération, titulaire du compte…",
+      "send": "Envoyer le reçu",
+      "sent": "Reçu envoyé. Nous le vérifions rapidement.",
+      "required": "Choisissez le fichier du reçu.",
+      "badType": "Type de fichier non accepté.",
+      "tooLarge": "Le fichier dépasse 10 Mo.",
+      "uploadFailed": "Échec de l’envoi du fichier. Réessayez.",
+      "view": "Voir le reçu",
+      "choose": "Choisir un fichier",
+      "noFile": "Aucun fichier choisi"
+    },
+    "invoice": {
+      "title": "Facture",
+      "short": "Facture",
+      "view": "Voir la facture",
+      "print": "Imprimer / PDF",
+      "issued": "Émise le {date}",
+      "billedTo": "Facturé à",
+      "item": "Désignation",
+      "amount": "Montant",
+      "paidWith": "Payée par {method} le {date}.",
+      "footer": "Montants en dinars algériens."
+    },
+    "errors": {
+      "auth": "Connectez-vous pour continuer.",
+      "invalid": "Vérifiez les informations.",
+      "unavailable": "Cette offre n’est pas disponible.",
+      "code_invalid": "Code promo invalide ou expiré.",
+      "code_used": "Vous avez déjà utilisé ce code.",
+      "code_exhausted": "Ce code est épuisé.",
+      "rate_limited": "Trop de demandes. Réessayez plus tard.",
+      "online_unavailable": "Le paiement par carte n’est pas disponible.",
+      "online_minimum": "Le paiement par carte exige au moins 50 DA.",
+      "provider": "Le service de paiement est injoignable. Rien n’a été débité ; réessayez.",
+      "error": "Une erreur est survenue. Réessayez."
+    },
+    "otherLevel": "Attention : cette formule ne couvre pas le niveau indiqué dans votre profil."
+  },
+  "adminPayments": {
+    "title": "Paiements",
+    "subtitle": "Vérifiez les virements et suivez les recettes.",
+    "stats": {
+      "awaiting": "À vérifier",
+      "revenue": "Recettes du mois",
+      "paidCount": "Paiements du mois",
+      "subscribers": "Abonnés actifs"
+    },
+    "onlineNotConfigured": "Le paiement par carte (Chargily) n’est pas activé : ajoutez CHARGILY_SECRET_KEY et SUPABASE_SECRET_KEY côté serveur.",
+    "filter": "Filtrer par statut",
+    "filters": {
+      "awaiting_verification": "À vérifier",
+      "pending": "Sans reçu",
+      "paid": "Payés",
+      "all": "Tous"
+    },
+    "empty": "Aucun paiement ici.",
+    "withDiscount": "après réduction de {amount}",
+    "reviewNote": "Note de vérification : {note}",
+    "noReceipt": "Aucun reçu envoyé.",
+    "approve": "Confirmer",
+    "approveFor": "Confirmer le paiement : {label}",
+    "reject": "Refuser",
+    "rejectFor": "Refuser le paiement : {label}",
+    "reason": "Motif du refus (visible par l’élève)",
+    "reasonPlaceholder": "Ex. : montant différent, reçu illisible…",
+    "reasonRequired": "Indiquez un motif.",
+    "confirmReject": "Refuser le paiement",
+    "confirmApprove": "Confirmer la réception et activer l’accès ? ({label})",
+    "approved": "Paiement confirmé, accès activé.",
+    "rejected": "Paiement refusé, l’élève est notifié.",
+    "alreadyProcessed": "Ce paiement a déjà été traité.",
+    "error": "Enregistrement impossible. Réessayez."
+  },
+  "adminPlans": {
+    "title": "Formules d’abonnement",
+    "subtitle": "Prix et durées affichés sur la page des tarifs.",
+    "new": "Nouvelle formule",
+    "list": "Toutes les formules",
+    "empty": "Aucune formule pour l’instant.",
+    "visible": "Visible",
+    "hidden": "Masquée",
+    "subscriptions": "{count} abonnement(s)",
+    "edit": "Modifier",
+    "codeHint": "Minuscules et chiffres, ex. bac-month.",
+    "optional": "facultatif",
+    "fields": {
+      "nameAr": "Nom (arabe)",
+      "nameFr": "Nom (français)",
+      "nameEn": "Nom (anglais)",
+      "code": "Code",
+      "descriptionAr": "Description (arabe)",
+      "interval": "Périodicité",
+      "durationDays": "Durée (jours)",
+      "price": "Prix (DA)",
+      "scope": "Couvre",
+      "sortOrder": "Ordre",
+      "active": "Visible des élèves"
+    },
+    "intervals": {
+      "month": "Mensuel",
+      "quarter": "Trimestriel",
+      "year": "Annuel"
+    },
+    "scopes": {
+      "all": "Tous les niveaux",
+      "middle": "Collège",
+      "secondary": "Lycée"
+    },
+    "create": "Créer la formule",
+    "save": "Enregistrer",
+    "created": "Formule créée.",
+    "saved": "Enregistré.",
+    "deleted": "Formule supprimée.",
+    "delete": "Supprimer la formule {name}",
+    "confirmDelete": "Supprimer cette formule ? Une formule déjà achetée ne peut pas être supprimée (masquez-la).",
+    "errors": {
+      "duplicate": "Ce code existe déjà.",
+      "code": "2 à 40 caractères : minuscules, chiffres, - ou _.",
+      "invalid": "Vérifiez ce champ.",
+      "inUse": "Formule déjà achetée : masquez-la plutôt.",
+      "save": "Enregistrement impossible. Réessayez."
+    }
+  },
+  "adminDiscounts": {
+    "title": "Codes promo",
+    "subtitle": "Réductions en pourcentage ou montant fixe, avec limites et dates.",
+    "new": "Nouveau code",
+    "list": "Tous les codes",
+    "empty": "Aucun code pour l’instant.",
+    "codeHint": "Majuscules et chiffres, ex. BAC2026.",
+    "optional": "facultatif",
+    "fields": {
+      "code": "Code",
+      "description": "Description interne",
+      "type": "Type",
+      "valuePercent": "Pourcentage (%)",
+      "valueFixed": "Montant (DA)",
+      "appliesTo": "S’applique à",
+      "plan": "Formule précise",
+      "maxRedemptions": "Utilisations maximum",
+      "perUserLimit": "Par élève",
+      "validFrom": "Du (heure d’Algérie)",
+      "validUntil": "Au (heure d’Algérie)"
+    },
+    "types": {
+      "percent": "Pourcentage",
+      "fixed": "Montant fixe"
+    },
+    "applies": {
+      "all": "Tous les achats",
+      "subscription": "Abonnements",
+      "course": "Achats de cours"
+    },
+    "anyPlan": "Toute formule",
+    "create": "Créer le code",
+    "created": "Code créé.",
+    "active": "Actif",
+    "inactive": "Désactivé",
+    "expired": "Expiré",
+    "exhausted": "Épuisé",
+    "usable": "Utilisable",
+    "used": "Utilisé {used} / {max}",
+    "until": "jusqu’au {date}",
+    "delete": "Supprimer le code {code}",
+    "confirmDelete": "Supprimer définitivement ce code ? Les paiements passés restent inchangés.",
+    "errors": {
+      "duplicate": "Ce code existe déjà.",
+      "code": "3 à 32 caractères : majuscules, chiffres, - ou _.",
+      "percent": "Le pourcentage ne dépasse pas 100.",
+      "order": "La fin doit être après le début.",
+      "invalid": "Vérifiez ce champ.",
+      "save": "Enregistrement impossible. Réessayez."
+    }
+  },
+  "adminSubscriptions": {
+    "title": "Abonnements",
+    "hint": "Accordez un abonnement à la main (espèces, cadeau, correction) ou retirez-le.",
+    "none": "Aucun abonnement.",
+    "noPlans": "Créez d’abord une formule.",
+    "plan": "Formule",
+    "days": "Durée (jours)",
+    "daysInvalid": "Entre 1 et 400 jours.",
+    "grant": "Accorder",
+    "granted": "Abonnement accordé.",
+    "revoke": "Retirer",
+    "revokeNamed": "Retirer l’abonnement {name}",
+    "confirmRevoke": "Retirer cet abonnement immédiatement ? Aucun remboursement automatique.",
+    "revoked": "Abonnement retiré.",
+    "error": "Enregistrement impossible. Réessayez.",
+    "paid": "payé",
+    "manual": "manuel",
+    "states": {
+      "active": "Actif",
+      "expired": "Expiré",
+      "cancelled": "Annulé"
     }
   }
 }

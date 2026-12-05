@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/page-header";
+import { GrantSubscriptionForm, RevokeSubscriptionButton } from "@/components/billing/grant-subscription";
 import { RoleControls, StatusControls } from "@/components/dashboard/user-admin-controls";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { localeDirection } from "@/i18n/routing";
-import { requireArea } from "@/lib/auth/session";
+import { hasPermission, requireArea } from "@/lib/auth/session";
 import { getWilayas } from "@/lib/data/public";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate, localized } from "@/lib/utils";
@@ -28,11 +29,18 @@ export default async function UserDetailPage({ params }: PageProps<"/[locale]/da
   const locale = await getLocale();
   const supabase = await createClient();
 
-  const [{ data: profile }, { data: roles }, { data: student }, wilayas] = await Promise.all([
+  const [{ data: profile }, { data: roles }, { data: student }, wilayas, { data: subs }, { data: plans }] = await Promise.all([
     supabase.from("profiles").select("id, full_name, email, phone, wilaya_code, status, status_reason, status_changed_at, created_at").eq("id", id).maybeSingle(),
     supabase.from("user_roles").select("role").eq("user_id", id),
     supabase.from("student_profiles").select("school_name, level:levels(name_ar, name_fr, name_en), stream:streams(name_ar, name_fr, name_en)").eq("user_id", id).maybeSingle(),
     getWilayas(),
+    supabase
+      .from("subscriptions")
+      .select("id, status, starts_at, ends_at, granted_by, payment_id, subscription_plans(name_ar, name_fr, name_en)")
+      .eq("user_id", id)
+      .order("ends_at", { ascending: false })
+      .limit(20),
+    supabase.from("subscription_plans").select("id, name_ar, name_fr, name_en, duration_days, is_active").order("sort_order"),
   ]);
   if (!profile) notFound();
 
@@ -41,6 +49,8 @@ export default async function UserDetailPage({ params }: PageProps<"/[locale]/da
   const stream = student?.stream as unknown as Record<string, string> | null;
   const wilaya = wilayas.find((w) => w.code === profile.wilaya_code);
   const isSelf = viewer.id === profile.id;
+  const canBill = hasPermission(viewer, "billing.manage");
+  const nowMs = currentTime();
   const Back = localeDirection(locale) === "rtl" ? ArrowRight : ArrowLeft;
 
   const info: [string, string | null][] = [
@@ -115,6 +125,49 @@ export default async function UserDetailPage({ params }: PageProps<"/[locale]/da
           </Card>
         </div>
       </div>
+      {roleList.includes("student") ? (
+        <Card className="mt-4">
+          <CardHeader>
+            <CardTitle>{t("adminSubscriptions.title")}</CardTitle>
+            <CardDescription>{t("adminSubscriptions.hint")}</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            {(subs ?? []).length === 0 ? <p className="text-sm text-muted-foreground">{t("adminSubscriptions.none")}</p> : null}
+            <ul className="flex flex-col divide-y text-sm">
+              {(subs ?? []).map((s) => {
+                const plan = s.subscription_plans as unknown as Record<string, string> | null;
+                const name = plan ? localized(plan, "name", locale) : "—";
+                const live = s.status === "active" && new Date(s.ends_at).getTime() > nowMs;
+                return (
+                  <li key={s.id} className="flex flex-wrap items-center gap-2 py-2">
+                    <span className="font-medium">{name}</span>
+                    <span className="text-muted-foreground">
+                      {formatDate(locale, s.starts_at)} → {formatDate(locale, s.ends_at)}
+                    </span>
+                    <Badge variant={live ? "success" : "outline"}>{t(`adminSubscriptions.states.${live ? "active" : s.status === "cancelled" ? "cancelled" : "expired"}`)}</Badge>
+                    <span className="text-xs text-muted-foreground">{s.payment_id ? t("adminSubscriptions.paid") : s.granted_by ? t("adminSubscriptions.manual") : ""}</span>
+                    {live && canBill ? (
+                      <span className="ms-auto">
+                        <RevokeSubscriptionButton id={s.id} name={name} />
+                      </span>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+            {canBill && profile.status === "active" ? (
+              <GrantSubscriptionForm
+                userId={profile.id}
+                plans={(plans ?? []).map((p) => ({ id: p.id as string, name: localized(p, "name", locale) + (p.is_active ? "" : ` (${t("adminPlans.hidden")})`), days: p.duration_days as number }))}
+              />
+            ) : null}
+          </CardContent>
+        </Card>
+      ) : null}
     </>
   );
+}
+
+function currentTime() {
+  return Date.now();
 }

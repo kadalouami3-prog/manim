@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { BookOpen, CheckCircle2, ClipboardList, Eye, Lock, PencilLine, PlayCircle, Video } from "lucide-react";
+import { BookOpen, CheckCircle2, ClipboardList, Eye, Lock, PencilLine, PlayCircle, ShoppingCart, Video } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { RichText } from "@/components/content/rich-text";
@@ -140,7 +140,7 @@ async function CourseDetail({ params }: { params: Promise<{ courseId: string }> 
               </>
             ) : !learner.signedIn ? (
               <>
-                {course.access_type === "premium" ? <PremiumNote /> : null}
+                {course.access_type === "premium" ? <PremiumNote courseId={course.id} price={course.price_dzd} included={course.included_in_subscription} /> : null}
                 <Button asChild size="lg">
                   <Link href={`/login?next=${encodeURIComponent(`/courses/${course.id}`)}`}>{t("course.loginToStart")}</Link>
                 </Button>
@@ -157,7 +157,7 @@ async function CourseDetail({ params }: { params: Promise<{ courseId: string }> 
                 </Button>
               ) : null
             ) : (
-              <PremiumNote />
+              <PremiumNote courseId={course.id} price={course.price_dzd} included={course.included_in_subscription} />
             )}
             <dl className="mt-1 grid gap-2 border-t pt-3 text-sm empty:hidden">
               {streams.length ? (
@@ -180,15 +180,32 @@ async function CourseDetail({ params }: { params: Promise<{ courseId: string }> 
   );
 }
 
-async function PremiumNote() {
-  const t = await getTranslations("course");
+async function PremiumNote({ courseId, price, included }: { courseId: string; price: number | null; included: boolean }) {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-semibold">{t("premiumTitle")}</p>
-      <p className="text-sm text-muted-foreground">{t("premiumText")}</p>
-      <Button asChild variant="outline">
-        <Link href="/#pricing">{t("premiumCta")}</Link>
-      </Button>
+      <p className="font-semibold">{t("course.premiumTitle")}</p>
+      {price !== null ? (
+        <>
+          <p className="text-2xl font-bold" data-testid="course-price">
+            {t("billing.dzd", { amount: formatNumber(locale, price) })}
+          </p>
+          <Button asChild size="lg">
+            <Link href={`/dashboard/billing/checkout?course=${courseId}`}>
+              <ShoppingCart aria-hidden />
+              {t("course.buy")}
+            </Link>
+          </Button>
+        </>
+      ) : null}
+      {included || price === null ? (
+        <>
+          <p className="text-sm text-muted-foreground">{price !== null ? t("course.orSubscribe") : t("course.premiumText")}</p>
+          <Button asChild variant="outline">
+            <Link href="/#pricing">{t("course.premiumCta")}</Link>
+          </Button>
+        </>
+      ) : null}
     </div>
   );
 }

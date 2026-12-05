@@ -142,6 +142,16 @@ Key safeguards (all covered by `tests/db`):
   double-notify. `get_my_achievements` / `get_my_challenges` feed the student
   pages; `get_leaderboard` applies the privacy choice (name, pseudonym,
   hidden).
+* Billing (`20261204101500_billing.sql`): a receipt is attached only once
+  the file is in storage; an online checkout can no longer be cancelled by
+  the payer and a provider's "paid" always wins (a late failure report never
+  undoes it); `grant_subscription` / `revoke_subscription` for cash payments
+  and corrections (`billing.manage`); `billing_stats` for the payments page.
+  Chargily: the server creates the checkout with the secret key, stores the
+  checkout id with the service role, and `/api/webhooks/chargily` verifies
+  the HMAC-SHA256 signature of the raw body before logging the event in
+  `payment_events` and calling `confirm_provider_payment`. The return to the
+  site proves nothing by itself.
 * Paid lesson content (`lesson_contents`) is readable only with an active
   enrolment or a subscription that covers the course's level.
 * `verify_payment` (staff) and `confirm_provider_payment` (webhook, server
@@ -194,6 +204,6 @@ Key safeguards (all covered by `tests/db`):
 | 5 ✅ | Question bank (all question types), exercises with step-by-step solutions, exam engine (timer, autosave, randomization, server grading, manual grading, corrections release) |
 | 6 ✅ | Video player (YouTube/Vimeo/Bunny, resume, watched time), progress tracking, achievements, weekly challenges, leaderboard, notifications |
 | 6b | Messaging, course comments and live classes (database ready: `communication_live` migration) |
-| 7 | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |
+| 7 ✅ | Plans admin, checkout (bank transfer + receipt upload, Chargily CIB/Edahabia), payment verification queue, invoices, discount codes |
 | 8 | Analytics dashboards with charts, performance budget, accessibility audit, backups & restore drill |
 | 9 | Production launch checklist, final guides |
