@@ -15,8 +15,19 @@ function flatten(obj: Record<string, unknown>, prefix = ""): Record<string, stri
 const placeholders = (text: string) =>
   [...text.matchAll(/\{(\w+)[,}]/g)].map((m) => m[1]).sort().join(",");
 
+/** next-intl reads a dot as nesting, so a key such as "chargily.test" would never be found. */
+function dottedKeys(obj: Record<string, unknown>, prefix = ""): string[] {
+  return Object.entries(obj).flatMap(([key, value]) => [
+    ...(key.includes(".") ? [`${prefix}${key}`] : []),
+    ...(value && typeof value === "object" ? dottedKeys(value as Record<string, unknown>, `${prefix}${key}/`) : []),
+  ]);
+}
+
 describe("translations", () => {
   const base = flatten(ar);
+  it("no key contains a dot", () => {
+    for (const messages of [ar, fr, en]) expect(dottedKeys(messages)).toEqual([]);
+  });
   for (const [name, messages] of Object.entries({ fr, en })) {
     const other = flatten(messages);
     it(`${name} has exactly the same keys as Arabic`, () => {

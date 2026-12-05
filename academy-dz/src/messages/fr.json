@@ -263,7 +263,8 @@
       "plans": "Formules",
       "discounts": "Codes promo",
       "billing": "Abonnement et factures",
-      "analytics": "Statistiques"
+      "analytics": "Statistiques",
+      "system": "État de la plateforme"
     },
     "account": "Mon compte",
     "student": {
@@ -307,7 +308,9 @@
       "recent": "Dernières inscriptions",
       "noRecent": "Aucune inscription pour l'instant.",
       "joined": "Inscrit le {date}",
-      "viewAnalytics": "Statistiques détaillées"
+      "viewAnalytics": "Statistiques détaillées",
+      "systemAlert": "{count, plural, one {Un problème de configuration demande votre attention.} other {# problèmes de configuration demandent votre attention.}}",
+      "systemOpen": "Ouvrir l'état de la plateforme"
     },
     "content": {
       "title": "Gestion du contenu",
@@ -1584,5 +1587,111 @@
     "noCoursesText": "Les statistiques de vos élèves apparaîtront ici après votre premier cours.",
     "createCourse": "Créer un cours",
     "teacherFootnote": "Progression moyenne : part des leçons publiées terminées par les élèves inscrits. Moyenne : examens corrigés uniquement."
+  },
+  "system": {
+    "title": "État de la plateforme",
+    "subtitle": "Vérification en direct de la configuration, de la base de données et de la préparation au lancement. Aucune valeur secrète n'est affichée : seulement des noms et des états.",
+    "allGood": "Tout fonctionne correctement.",
+    "problems": "{count, plural, one {Un problème empêche la plateforme de fonctionner correctement.} other {# problèmes empêchent la plateforme de fonctionner correctement.}}",
+    "warnings": "{count, plural, one {Un avertissement à traiter.} other {# avertissements à traiter.}}",
+    "refresh": "Vérifier à nouveau",
+    "checkedAt": "Dernière vérification : {time}",
+    "states": {
+      "ok": "OK",
+      "missing": "Non configuré",
+      "warning": "Avertissement",
+      "error": "Erreur"
+    },
+    "env": {
+      "title": "Configuration du déploiement",
+      "hint": "À régler dans Vercel → Settings → Environment Variables, puis redéployer (Deployments → Redeploy).",
+      "names": {
+        "supabaseUrl": "Adresse du projet Supabase",
+        "publishableKey": "Clé publique Supabase",
+        "secretKey": "Clé secrète Supabase (serveur uniquement)",
+        "siteUrl": "Adresse du site",
+        "chargily": "Paiement par carte (Chargily)",
+        "publicSecret": "Clé secrète exposée"
+      },
+      "codes": {
+        "publicSecret": {
+          "leak": "La variable {name} contient une clé secrète ; tout ce qui commence par NEXT_PUBLIC_ est envoyé au navigateur de chaque visiteur. Supprimez-la dans Vercel, créez une nouvelle clé dans le service concerné (l'ancienne est compromise), puis redéployez."
+        },
+        "supabaseUrl": {
+          "ok": "Configuré.",
+          "missing": "NEXT_PUBLIC_SUPABASE_URL est absente : le site ne peut pas joindre sa base de données.",
+          "invalid": "NEXT_PUBLIC_SUPABASE_URL doit être l'adresse du projet, de la forme https://….supabase.co."
+        },
+        "publishableKey": {
+          "ok": "Configuré.",
+          "missing": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY est absente : personne ne peut se connecter."
+        },
+        "secretKey": {
+          "ok": "Configuré, utilisé uniquement côté serveur.",
+          "missing": "SUPABASE_SECRET_KEY est absente : le paiement par carte reste désactivé (le virement fonctionne).",
+          "swapped": "SUPABASE_SECRET_KEY contient par erreur la clé publique : copiez la clé secrète (Secret key) depuis Supabase → Project Settings → API Keys."
+        },
+        "siteUrl": {
+          "ok": "Configuré.",
+          "missing": "NEXT_PUBLIC_SITE_URL est absente : les liens des e-mails utilisent l'adresse Vercel. Indiquez votre domaine.",
+          "invalid": "NEXT_PUBLIC_SITE_URL doit commencer par https:// (votre domaine, sans / final)."
+        },
+        "chargily": {
+          "missing": "CHARGILY_SECRET_KEY est absente : le paiement par carte est désactivé, le virement fonctionne.",
+          "invalid": "CHARGILY_SECRET_KEY ne ressemble pas à une clé secrète Chargily (test_sk_… ou live_sk_…).",
+          "needsSecret": "La clé Chargily est présente mais SUPABASE_SECRET_KEY est absente : le paiement par carte reste désactivé.",
+          "testInProduction": "Chargily est en mode TEST : aucun argent réel n'est encaissé. Mettez une clé live_sk_ au lancement.",
+          "test": "Configuré (mode test).",
+          "live": "Configuré (mode réel)."
+        }
+      }
+    },
+    "db": {
+      "title": "Base de données",
+      "unreachable": "Impossible de lire l'état de la base de données. Vérifiez les clés Supabase dans Vercel et que le projet Supabase n'est pas en pause.",
+      "schema": "Mises à jour de la base",
+      "applied": "Dernière mise à jour appliquée : {version}",
+      "expected": "Mise à jour attendue par le code déployé : {version}",
+      "schemaOk": "La base correspond au code.",
+      "schemaBehind": "La base est plus ancienne que le code : GitHub → Actions → « ACADEMY DZ — deploy database migrations » → Run workflow, puis vérifiez à nouveau.",
+      "schemaAhead": "La base est plus récente que le code déployé : redéployez la dernière version dans Vercel (Deployments → Redeploy).",
+      "schemaUnknown": "Aucun historique des mises à jour dans la base (appliquées à la main). Vérifiez que le dernier fichier appliqué est {version}.",
+      "server": "Version de PostgreSQL",
+      "size": "Taille des données",
+      "megabytes": "{value} Mo",
+      "buckets": "Espaces de stockage des fichiers",
+      "bucketsOk": "Tous présents.",
+      "bucketsMissing": "Manquants : {names}. Appliquez les mises à jour de la base."
+    },
+    "launch": {
+      "title": "Liste de lancement",
+      "hint": "Ce dont la plateforme a besoin avant d'accueillir les élèves. Chaque point est calculé à partir des données réelles.",
+      "done": "Fait",
+      "todo": "À faire",
+      "open": "Ouvrir",
+      "items": {
+        "curriculum": "Niveaux et matières présents",
+        "chapters": "Chapitres du programme ajoutés ({count})",
+        "teachers": "Enseignants validés ({count})",
+        "courses": "Cours publiés ({count})",
+        "plans": "Formules d'abonnement actives ({count})",
+        "payment": "Moyen de paiement prêt (virement ou carte)",
+        "support": "E-mail d'assistance configuré",
+        "registration": "Inscriptions ouvertes aux élèves"
+      }
+    },
+    "monitor": {
+      "title": "Surveillance et maintenance",
+      "version": "Version déployée",
+      "environment": "Environnement",
+      "envProduction": "Site réel (Production)",
+      "envPreview": "Version de prévisualisation (Preview)",
+      "envLocal": "Exécution locale",
+      "health": "Contrôle de santé public",
+      "healthHint": "Ajoutez ce lien à un service de surveillance gratuit pour être alerté si le site tombe. Il ne révèle aucune configuration.",
+      "actions": "GitHub Actions",
+      "actionsHint": "Mises à jour de la base, sauvegarde quotidienne et test après déploiement.",
+      "guide": "Guide de maintenance (arabe)"
+    }
   }
 }

@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { requireArea } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+import { getSystemHealth } from "@/lib/system-health";
 import { formatDate, formatNumber } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,7 +25,7 @@ export default async function AdminDashboard() {
   const head = { count: "exact" as const, head: true };
 
   // Every number below is a live COUNT from the database (no placeholder statistics).
-  const [users, students, teachers, courses, pending, recent] = await Promise.all([
+  const [users, students, teachers, courses, pending, recent, health] = await Promise.all([
     supabase.from("profiles").select("id", head),
     supabase.from("user_roles").select("user_id", head).eq("role", "student"),
     supabase.from("user_roles").select("user_id", head).eq("role", "teacher"),
@@ -35,6 +36,7 @@ export default async function AdminDashboard() {
       .select("id, full_name, email, status, created_at, user_roles!user_roles_user_id_fkey(role)")
       .order("created_at", { ascending: false })
       .limit(8),
+    getSystemHealth(),
   ]);
 
   const n = (v: number | null) => formatNumber(locale, v ?? 0);
@@ -45,6 +47,14 @@ export default async function AdminDashboard() {
       {failed ? (
         <Alert variant="danger" className="mb-4">
           {t("errors.genericText")}
+        </Alert>
+      ) : null}
+      {health.problems > 0 ? (
+        <Alert variant="danger" className="mb-4" data-testid="system-alert">
+          <p>{t("dashboard.admin.systemAlert", { count: health.problems })}</p>
+          <Link href="/dashboard/admin/system" className="font-semibold underline underline-offset-4">
+            {t("dashboard.admin.systemOpen")}
+          </Link>
         </Alert>
       ) : null}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">

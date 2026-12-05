@@ -263,7 +263,8 @@
       "plans": "Plans",
       "discounts": "Discount codes",
       "billing": "Subscription & billing",
-      "analytics": "Analytics"
+      "analytics": "Analytics",
+      "system": "Platform status"
     },
     "account": "My account",
     "student": {
@@ -307,7 +308,9 @@
       "recent": "Recent sign-ups",
       "noRecent": "No sign-ups yet.",
       "joined": "Joined {date}",
-      "viewAnalytics": "Detailed analytics"
+      "viewAnalytics": "Detailed analytics",
+      "systemAlert": "{count, plural, one {A configuration problem needs your attention.} other {# configuration problems need your attention.}}",
+      "systemOpen": "Open platform status"
     },
     "content": {
       "title": "Content management",
@@ -1584,5 +1587,111 @@
     "noCoursesText": "Your students' figures will appear here after you create your first course.",
     "createCourse": "Create a course",
     "teacherFootnote": "Average progress: share of published lessons completed by enrolled students. Average score: graded exams only."
+  },
+  "system": {
+    "title": "Platform status",
+    "subtitle": "Live check of the configuration, the database and launch readiness. No secret value is shown here, only names and states.",
+    "allGood": "Everything is working as it should.",
+    "problems": "{count, plural, one {One problem stops the platform from working properly.} other {# problems stop the platform from working properly.}}",
+    "warnings": "{count, plural, one {One warning worth fixing.} other {# warnings worth fixing.}}",
+    "refresh": "Check again",
+    "checkedAt": "Last checked: {time}",
+    "states": {
+      "ok": "OK",
+      "missing": "Not set",
+      "warning": "Warning",
+      "error": "Error"
+    },
+    "env": {
+      "title": "Deployment settings",
+      "hint": "Set in Vercel → Settings → Environment Variables, then redeploy (Deployments → Redeploy) for them to apply.",
+      "names": {
+        "supabaseUrl": "Supabase project address",
+        "publishableKey": "Supabase publishable key",
+        "secretKey": "Supabase secret key (server only)",
+        "siteUrl": "Site address",
+        "chargily": "Card payments (Chargily)",
+        "publicSecret": "Exposed secret key"
+      },
+      "codes": {
+        "publicSecret": {
+          "leak": "The variable {name} contains a secret key, and everything starting with NEXT_PUBLIC_ is sent to every visitor's browser. Delete it in Vercel, create a new key in that service (consider the old one public), then redeploy."
+        },
+        "supabaseUrl": {
+          "ok": "Set.",
+          "missing": "NEXT_PUBLIC_SUPABASE_URL is not set: the site cannot reach its database.",
+          "invalid": "NEXT_PUBLIC_SUPABASE_URL must be the project address, like https://….supabase.co."
+        },
+        "publishableKey": {
+          "ok": "Set.",
+          "missing": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is not set: nobody can sign in."
+        },
+        "secretKey": {
+          "ok": "Set, and used on the server only.",
+          "missing": "SUPABASE_SECRET_KEY is not set: card payments stay off (bank transfer works).",
+          "swapped": "SUPABASE_SECRET_KEY holds the publishable key by mistake: copy the Secret key from Supabase → Project Settings → API Keys."
+        },
+        "siteUrl": {
+          "ok": "Set.",
+          "missing": "NEXT_PUBLIC_SITE_URL is not set: e-mail links use the Vercel address. Put your domain in it.",
+          "invalid": "NEXT_PUBLIC_SITE_URL must start with https:// (your domain, without a final /)."
+        },
+        "chargily": {
+          "missing": "CHARGILY_SECRET_KEY is not set: card payments are off, bank transfer works.",
+          "invalid": "CHARGILY_SECRET_KEY does not look like a Chargily secret key (test_sk_… or live_sk_…).",
+          "needsSecret": "The Chargily key is set but SUPABASE_SECRET_KEY is not: card payments stay off.",
+          "testInProduction": "Chargily is in TEST mode: no real money is collected. Use a live_sk_ key at launch.",
+          "test": "Set (test mode).",
+          "live": "Set (live mode)."
+        }
+      }
+    },
+    "db": {
+      "title": "Database",
+      "unreachable": "The database status could not be read. Check the Supabase keys in Vercel, and that the Supabase project is not paused.",
+      "schema": "Database updates",
+      "applied": "Last update applied: {version}",
+      "expected": "Update the deployed code needs: {version}",
+      "schemaOk": "The database matches the code.",
+      "schemaBehind": "The database is older than the code: GitHub → Actions → “ACADEMY DZ — deploy database migrations” → Run workflow, then check again.",
+      "schemaAhead": "The database is newer than the deployed code: redeploy the latest version in Vercel (Deployments → Redeploy).",
+      "schemaUnknown": "The database has no update history (applied by hand). Make sure the last file applied is {version}.",
+      "server": "PostgreSQL version",
+      "size": "Data size",
+      "megabytes": "{value} MB",
+      "buckets": "File storage buckets",
+      "bucketsOk": "All present.",
+      "bucketsMissing": "Missing: {names}. Apply the database updates."
+    },
+    "launch": {
+      "title": "Launch checklist",
+      "hint": "What the platform needs before welcoming students. Each item is computed from the real data.",
+      "done": "Done",
+      "todo": "To do",
+      "open": "Open",
+      "items": {
+        "curriculum": "Levels and subjects present",
+        "chapters": "Curriculum chapters added ({count})",
+        "teachers": "Approved teachers ({count})",
+        "courses": "Published courses ({count})",
+        "plans": "Active subscription plans ({count})",
+        "payment": "A payment method is ready (transfer or card)",
+        "support": "Support e-mail set",
+        "registration": "Registration open to students"
+      }
+    },
+    "monitor": {
+      "title": "Monitoring and maintenance",
+      "version": "Deployed version",
+      "environment": "Environment",
+      "envProduction": "Live site (Production)",
+      "envPreview": "Preview deployment",
+      "envLocal": "Local run",
+      "health": "Public health check",
+      "healthHint": "Add this link to a free uptime monitor to be alerted if the site goes down. It reveals no settings.",
+      "actions": "GitHub Actions",
+      "actionsHint": "Database updates, the daily backup and the post-deployment test.",
+      "guide": "Maintenance guide (Arabic)"
+    }
   }
 }

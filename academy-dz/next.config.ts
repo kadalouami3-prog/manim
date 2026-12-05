@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import createNextIntlPlugin from "next-intl/plugin";
+import { checkEnvironment, isProductionDeployment } from "./src/lib/env-check";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -74,4 +76,21 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+/**
+ * Build-time configuration check. A secret in a NEXT_PUBLIC_ variable would be
+ * shipped to every browser, so it always stops the build; on the live Vercel
+ * deployment, missing required settings stop it too (the previous deployment
+ * stays online). Everything else is printed as a warning in the build log.
+ */
+function checkBuildEnvironment() {
+  const report = checkEnvironment(process.env, { production: isProductionDeployment(process.env) });
+  for (const warning of report.warnings) console.warn(`⚠ ACADEMY DZ configuration: ${warning}`);
+  if (report.errors.length) {
+    throw new Error(`ACADEMY DZ configuration problems:\n- ${report.errors.join("\n- ")}\nSee docs/ar/launch.md.`);
+  }
+}
+
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD) checkBuildEnvironment();
+  return withNextIntl(nextConfig);
+}

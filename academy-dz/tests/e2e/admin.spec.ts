@@ -66,8 +66,18 @@ test.describe("super admin tools", () => {
     expect(byKey["support.contact_email"]).toBe("support@example.com");
     expect(byKey["payments.bank_transfer_instructions"]).toContain("CCP");
 
-    // Restore the defaults so other tests are unaffected.
-    await admin.from("platform_settings").update({ value: null }).in("key", ["support.contact_email", "payments.bank_transfer_instructions"]);
+    // Clearing both fields saves them as "not set" (this used to fail), which also restores the defaults.
+    await page.getByLabel("بريد الدعم (يظهر أسفل الموقع)").fill("");
+    await page.getByLabel("تعليمات الدفع بالتحويل (CCP / بريدي موب)").fill("");
+    await page.getByRole("button", { name: "حفظ" }).click();
+    const stored = async () => {
+      const { data: rows } = await admin.from("platform_settings").select("key, value").in("key", ["support.contact_email", "payments.bank_transfer_instructions"]);
+      return (rows ?? []).map((r) => r.value);
+    };
+    await expect.poll(stored).toEqual(["", ""]);
+    await expect(page.getByText("تعذّر حفظ الإعدادات.")).toHaveCount(0);
+    await page.goto("/");
+    await expect(page.locator('footer a[href^="mailto:"]')).toHaveCount(0);
   });
 
   test("non-admin staff cannot open user management", async ({ page }) => {

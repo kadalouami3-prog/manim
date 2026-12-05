@@ -61,6 +61,9 @@ test.describe("responsive layouts", () => {
       await expect(page.getByRole("heading", { level: 1, name: "إحصائيات المنصة" })).toBeVisible();
       await expectNoHorizontalScroll(page);
     }
+    await page.goto("/dashboard/admin/system");
+    await expect(page.getByRole("heading", { level: 1, name: "حالة المنصة" })).toBeVisible();
+    await expectNoHorizontalScroll(page);
   });
 
   test("every admin page is reachable from the phone menu", async ({ page, isMobile }) => {

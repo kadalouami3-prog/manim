@@ -78,8 +78,10 @@ export async function saveSettingsAction(_prev: SettingsState, formData: FormDat
     "registration.open": parsed.data.registrationOpen,
     "teachers.applications_open": parsed.data.teacherApplicationsOpen,
     "content.require_review": parsed.data.requireReview,
-    "support.contact_email": parsed.data.supportEmail || null,
-    "payments.bank_transfer_instructions": parsed.data.bankInstructions || null,
+    // An empty text means "not set". The column is NOT NULL, and the API turns a
+    // JSON null into SQL NULL, so clearing a field used to fail with an error.
+    "support.contact_email": parsed.data.supportEmail,
+    "payments.bank_transfer_instructions": parsed.data.bankInstructions.trim() ? parsed.data.bankInstructions : "",
   };
   const supabase = await createClient();
   for (const [key, value] of Object.entries(values)) {

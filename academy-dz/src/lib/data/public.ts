@@ -122,6 +122,11 @@ async function loadPublicSettings(): Promise<Record<string, unknown>> {
   return Object.fromEntries((data ?? []).map((row) => [row.key, row.value]));
 }
 
+/** A text setting, or null when it is unset (JSON null or an empty text). */
+function textSetting(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value : null;
+}
+
 /** Public platform settings (registration open, support email…). Defaults apply if unavailable. */
 export async function getPublicSettings() {
   let raw: Record<string, unknown> = {};
@@ -136,11 +141,8 @@ export async function getPublicSettings() {
     registrationOpen: raw["registration.open"] !== false,
     teacherApplicationsOpen: raw["teachers.applications_open"] !== false,
     requireReview: raw["content.require_review"] !== false,
-    supportEmail: typeof raw["support.contact_email"] === "string" ? (raw["support.contact_email"] as string) : null,
-    bankTransferInstructions:
-      typeof raw["payments.bank_transfer_instructions"] === "string"
-        ? (raw["payments.bank_transfer_instructions"] as string)
-        : null,
+    supportEmail: textSetting(raw["support.contact_email"]),
+    bankTransferInstructions: textSetting(raw["payments.bank_transfer_instructions"]),
   };
 }
 

@@ -32,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       languages: { ar: "/", fr: "/fr", en: "/en" },
     },
     openGraph: { type: "website", siteName: "ACADEMY DZ", title: t("title"), description: t("description") },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description") },
   };
 }
 

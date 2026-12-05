@@ -22,6 +22,7 @@ import {
   ScrollText,
   Settings,
   ShieldCheck,
+  Activity,
   UserRound,
   Users,
 } from "lucide-react";
@@ -61,6 +62,7 @@ export async function DashboardFrame({ children }: { children: React.ReactNode }
         { href: "/dashboard/admin/challenges", label: t("dashboard.nav.challenges"), icon: <Target aria-hidden /> },
         { href: "/dashboard/admin/settings", label: t("dashboard.nav.settings"), icon: <Settings aria-hidden /> },
         { href: "/dashboard/admin/audit", label: t("dashboard.nav.audit"), icon: <ScrollText aria-hidden /> },
+        { href: "/dashboard/admin/system", label: t("dashboard.nav.system"), icon: <Activity aria-hidden /> },
       );
     }
     if (area === "content") {

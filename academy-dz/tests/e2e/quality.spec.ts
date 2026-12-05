@@ -34,6 +34,7 @@ test.describe("phase 8: accessibility (axe, WCAG 2.1 AA)", () => {
       "/dashboard/admin",
       "/dashboard/admin/users",
       "/dashboard/admin/payments",
+      "/dashboard/admin/system",
       "/dashboard/content/analytics?days=90",
       "/dashboard/teacher",
       "/dashboard/teacher/courses",
