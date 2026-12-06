@@ -159,19 +159,24 @@ class Part1GraphicalReading(BrandScene):
         self.marks = []
         self.build_graph()
 
+        self.mark("p1_01")
         self.intro_template()
         self.title_card("الجزء الأول: القراءة البيانية", "صور، سوابق، إشارة، تغيّرات، مماس")
 
-        self.statement()
-        self.questions()
-        self.q1_images()
-        self.q2_preimages()
-        self.q3_sign()
-        self.q4_variations()
-        self.q5_derivative_sign()
-        self.q6_derivative_numbers()
-        self.q7_tangent()
-        self.ending()
+        for name, part in (
+            ("p1_02", self.statement),
+            ("p1_03", self.questions),
+            ("p1_04", self.q1_images),
+            ("p1_05", self.q2_preimages),
+            ("p1_06", self.q3_sign),
+            ("p1_07", self.q4_variations),
+            ("p1_08", self.q5_derivative_sign),
+            ("p1_09", self.q6_derivative_numbers),
+            ("p1_10", self.q7_tangent),
+            ("p1_11", self.ending),
+        ):
+            self.mark(name)
+            part()
 
     # ------------------------------------------------------------------
     def statement(self):

@@ -9,6 +9,8 @@ content and an Instagram pill at the bottom.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 
 from manim import *
@@ -477,6 +479,24 @@ class BrandScene(Scene):
 
     def step(self, k: int):
         self.play(self.dots.step(k))
+
+    # ------------------------------------------------------------------
+    # Timeline (used to line up the voice-over)
+    # ------------------------------------------------------------------
+    def mark(self, name: str):
+        """Remember when a voice-over segment starts (seconds from the start)."""
+        if not hasattr(self, "timeline"):
+            self.timeline = {}
+        self.timeline[name] = round(float(self.renderer.time), 2)
+
+    def tear_down(self):
+        if getattr(self, "timeline", None):
+            import json
+
+            self.timeline["_end"] = round(float(self.renderer.time), 2)
+            out = Path(config.media_dir) / f"{type(self).__name__}_timeline.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(self.timeline, indent=2))
 
     # ------------------------------------------------------------------
     # Opening and closing cards

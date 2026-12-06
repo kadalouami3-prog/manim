@@ -27,15 +27,20 @@ class Part2RationalFunction(BrandScene):
     def construct(self):
         self.sol = []  # mobjects inside the solution card
 
+        self.mark("p2_01")
         self.intro_template()
         self.title_card("الجزء الثاني: دالة ناطقة", "المشتقة، إشارتها وجدول التغيّرات")
 
-        self.statement()
-        self.q1_derivative()
-        self.q2_sign()
-        self.q3_direction()
-        self.q4_table()
-        self.ending()
+        for name, part in (
+            ("p2_02", self.statement),
+            ("p2_03", self.q1_derivative),
+            ("p2_04", self.q2_sign),
+            ("p2_05", self.q3_direction),
+            ("p2_06", self.q4_table),
+            ("p2_07", self.ending),
+        ):
+            self.mark(name)
+            part()
 
     # ------------------------------------------------------------------
     def put(self, mob, y, right=RIGHT_EDGE, max_w=7.9):
