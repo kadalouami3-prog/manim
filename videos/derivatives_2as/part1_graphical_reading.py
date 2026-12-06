@@ -43,6 +43,7 @@ def c2p(x: float, y: float) -> np.ndarray:
 
 class Part1GraphicalReading(BrandScene):
     n_steps = 9
+    voice_manifest = str(Path(__file__).resolve().parent / "voice" / "clips" / "part1" / "manifest.json")
 
     # ------------------------------------------------------------------
     # Graph
@@ -99,12 +100,14 @@ class Part1GraphicalReading(BrandScene):
         self.curve, self.ends, self.tangent = curve, ends, tangent
         self.cf_label, self.t_label = cf, tl
 
-    def show_graph(self):
+    def show_graph(self, cue_tangent: str | None = None):
         self.play(FadeIn(self.graph_card, scale=0.97), run_time=0.6)
         self.play(Create(self.grid), GrowArrow(self.axes[0]), GrowArrow(self.axes[1]), run_time=1.0)
         self.play(FadeIn(self.axes[2]), FadeIn(self.axes[3]), run_time=0.6)
         self.play(Create(self.curve), run_time=2.2, rate_func=smooth)
         self.play(FadeIn(self.ends, scale=0.5), Write(self.cf_label), run_time=0.7)
+        if cue_tangent:
+            self.say(cue_tangent)
         self.play(Create(self.tangent), Write(self.t_label), run_time=1.0)
 
     def curve_part(self, a: float, b: float, color, width: float = 9) -> ParametricFunction:
@@ -132,6 +135,7 @@ class Part1GraphicalReading(BrandScene):
 
     def clear_answer(self, run_time=0.6):
         if self.answer_mobs:
+            self.voice_sync()
             self.play(*[FadeOut(m) for m in self.answer_mobs], run_time=run_time)
         self.answer_mobs = []
 
@@ -150,6 +154,7 @@ class Part1GraphicalReading(BrandScene):
     def clear_marks(self, *extra, run_time=0.6):
         mobs = [*self.marks, *extra]
         if mobs:
+            self.voice_sync()
             self.play(*[FadeOut(m) for m in mobs], run_time=run_time)
         self.marks = []
 
@@ -160,6 +165,7 @@ class Part1GraphicalReading(BrandScene):
         self.build_graph()
 
         self.mark("p1_01")
+        self.say("p1_01")
         self.intro_template()
         self.title_card("الجزء الأول: القراءة البيانية", "صور، سوابق، إشارة، تغيّرات، مماس")
 
@@ -180,8 +186,9 @@ class Part1GraphicalReading(BrandScene):
 
     # ------------------------------------------------------------------
     def statement(self):
+        self.say("p1_02")
         self.set_section("نص التمرين")
-        self.show_graph()
+        self.show_graph(cue_tangent="p1_02b")
 
         self.answer_card = card(**ANSWER_CARD)
         self.play(FadeIn(self.answer_card, shift=UP * 0.2), run_time=0.5)
@@ -194,15 +201,17 @@ class Part1GraphicalReading(BrandScene):
         col = rtl_column(l1, l2, l3, buff=0.32, right=ANSWER_RIGHT, max_w=7.9)
         col.move_to([0, -2.55, 0]).align_to([ANSWER_RIGHT, 0, 0], RIGHT)
         l4.next_to(col, DOWN, buff=0.38)
-        for ln in (l1, l2, l3):
-            self.play(Write(ln), run_time=1.6)
+        self.play(Write(l1), run_time=1.6)
+        self.play(Write(l2), run_time=1.6)
+        self.say("p1_02c")
+        self.play(Write(l3), run_time=1.6)
         self.play(Write(l4), run_time=1.0)
         self.answer_mobs += [col, l4]
 
         # point at the three roots on the curve
         roots = VGroup(*[self.dot(x, 0, PURPLE) for x in (-SQ3, 0, SQ3)])
         self.play(LaggedStart(*[GrowFromCenter(d) for d in roots], lag_ratio=0.3), run_time=1.0)
-        self.wait(2.5)
+        self.hold(2.5, 0.8)
         self.play(FadeOut(roots), run_time=0.4)
 
     def questions(self):
@@ -224,22 +233,29 @@ class Part1GraphicalReading(BrandScene):
         col = rtl_column(head, *rows, buff=0.13, right=ANSWER_RIGHT, max_w=7.9)
         fit(col, 7.9, 4.2)
         col.move_to([0, ANSWER_CARD["center"][1], 0]).align_to([ANSWER_RIGHT, 0, 0], RIGHT)
+        self.say("p1_03")
         self.play(Write(head), run_time=0.8)
-        for r in rows:
+        cues = {1: "p1_03b", 4: "p1_03e", 5: "p1_03f", 6: "p1_03g"}
+        for i, r in enumerate(rows):
+            if i in cues:
+                self.say(cues[i])
             self.play(FadeIn(r[0], scale=0.5), Write(r[1]), run_time=1.0)
             self.wait(0.6)
         self.answer_mobs.append(col)
-        self.wait(2.5)
+        self.hold(2.5, 1.0)
 
     # ------------------------------------------------------------------
     def q1_images(self):
         self.step(1)
+        self.clear_answer()
+        self.say("p1_04")
         self.set_section("الحل")
         self.new_answer(1, "صور الأعداد")
         rule = line("صورة العدد", M("a"), "هي ترتيب النقطة من", M(r"(\mathcal{C}_f)"), "التي فاصلتها", M("a"), size=31)
         self.put(rule, ANSWER_TOP - 0.68)
+        self.say("p1_04b")
         self.play(Write(rule), run_time=1.6)
-        self.wait(0.8)
+        self.hold(0.8)
 
         pts = [(-2, -2), (-1, 2), (0, 0), (1, -2), (2, 2)]
         results = [tex(rf"f({x})={y}", size=38) for x, y in pts]
@@ -247,7 +263,8 @@ class Part1GraphicalReading(BrandScene):
         row2 = VGroup(*results[3:]).arrange(LEFT, buff=0.75)
         grid = VGroup(row1, row2).arrange(DOWN, buff=0.4)
         self.put_center(grid, -4.25)
-        for (x, y), res in zip(pts, results):
+        for (x, y), res, cue in zip(pts, results, ("p1_04c", "p1_04d", "p1_04e", "p1_04f", "p1_04g")):
+            self.say(cue)
             d = self.dot(x, y)
             anims = []
             if x != 0:
@@ -262,22 +279,24 @@ class Part1GraphicalReading(BrandScene):
                 self.marks.append(d)
             self.play(Write(res), run_time=0.8)
             self.wait(0.6)
-        self.wait(2)
+        self.hold(2, 1.0)
         self.clear_marks()
 
     def q2_preimages(self):
         self.step(2)
+        self.clear_answer()
+        self.say("p1_05")
         self.new_answer(2, "السوابق")
         rule = line("نرسم المستقيم الذي معادلته", M("y=k"), "ونقرأ فواصل نقط تقاطعه مع", M(r"(\mathcal{C}_f)"), size=30)
         self.put(rule, ANSWER_TOP - 0.68)
         self.play(Write(rule), run_time=1.8)
-        self.wait(0.8)
+        self.hold(0.8)
 
-        y_lines = []
-        for k, xs, color, y_text in (
-            (2, (-1, 2), PURPLE, -3.25),
-            (-2, (-2, 1), ORANGE_C, -4.55),
+        for k, xs, color, y_text, cue_line, cue_res in (
+            (2, (-1, 2), PURPLE, -3.25, "p1_05b", "p1_05c"),
+            (-2, (-2, 1), ORANGE_C, -4.55, "p1_05d", "p1_05e"),
         ):
+            self.say(cue_line)
             hl = self.dashed(c2p(X_RANGE[0] + 0.1, k), c2p(X_RANGE[1] - 0.1, k), color, 3.5)
             lab = tex(rf"y={k}", size=28, color=color)
             lab.next_to(c2p(X_RANGE[0] + 0.1, k), UP, buff=0.08).shift(RIGHT * 0.35)
@@ -298,14 +317,17 @@ class Part1GraphicalReading(BrandScene):
             self.put(res, y_text)
             box = highlight_box(res, color)
             self.answer_mobs.append(box)
+            self.say(cue_res)
             self.play(Write(res), run_time=1.4)
             self.play(Create(box), run_time=0.5)
             self.marks += [hl, lab, *ds, *vs, *circles]
-            self.wait(2)
+            self.hold(2, 0.5)
         self.clear_marks()
 
     def q3_sign(self):
         self.step(3)
+        self.clear_answer()
+        self.say("p1_06")
         self.new_answer(3, "إشارة", M("f(x)"))
         l1 = line(M(r"(\mathcal{C}_f)"), "فوق محور الفواصل يعني", M("f(x)>0"), size=31)
         l2 = line(M(r"(\mathcal{C}_f)"), "تحت محور الفواصل يعني", M("f(x)<0"), size=31)
@@ -325,12 +347,15 @@ class Part1GraphicalReading(BrandScene):
             tex(r"-\sqrt{3}", size=26, color=PURPLE).move_to(c2p(-2.02, 0.45)),
             tex(r"\sqrt{3}", size=26, color=PURPLE).move_to(c2p(1.5, 0.45)),
         )
-        self.play(LaggedStart(*[GrowFromCenter(d) for d in roots], lag_ratio=0.25), FadeIn(rl), run_time=0.9)
+        self.say("p1_06b")
         self.play(Write(l1), Create(parts[1]), Create(parts[3]), run_time=1.6)
         self.wait(0.6)
+        self.say("p1_06c")
         self.play(Write(l2), Create(parts[0]), Create(parts[2]), run_time=1.6)
+        self.say("p1_06d")
+        self.play(LaggedStart(*[GrowFromCenter(d) for d in roots], lag_ratio=0.25), FadeIn(rl), run_time=0.9)
         self.marks += [*parts, roots, rl]
-        self.wait(1.2)
+        self.hold(1.2)
 
         table = MathTable(
             ["-2", r"-\sqrt{3}", "0", r"\sqrt{3}", "2"],
@@ -338,15 +363,20 @@ class Part1GraphicalReading(BrandScene):
             width=7.9, label_w=1.35, row_h=0.7, size=32,
         )
         self.put_center(table, -4.45)
+        self.say("p1_06e")
         self.play(Create(table.grid), Write(table.x_label), Write(table.labels), run_time=1.0)
+        self.say("p1_06f")
         self.play(LaggedStart(*[FadeIn(v, shift=DOWN * 0.15) for v in table.x_vals], lag_ratio=0.2), run_time=1.0)
         signs = table.contents[0]
+        self.say("p1_06g")
         self.play(LaggedStart(*[FadeIn(s, scale=0.6) for s in signs], lag_ratio=0.35), run_time=2.4)
-        self.wait(3)
+        self.hold(3, 1.0)
         self.clear_marks()
 
     def q4_variations(self):
         self.step(4)
+        self.clear_answer()
+        self.say("p1_07")
         self.new_answer(4, "اتجاه التغيّر")
         l1 = line(M("f"), "متزايدة تماما على المجالين", M(r"[-2\,;\,-1]"), "و", M(r"[1\,;\,2]"), size=31)
         l2 = line(M("f"), "متناقصة تماما على المجال", M(r"[-1\,;\,1]"), size=31)
@@ -355,25 +385,35 @@ class Part1GraphicalReading(BrandScene):
         l2[2].set_color(RED_C)
         self.put(l1, ANSWER_TOP - 0.7)
         self.put(l2, ANSWER_TOP - 1.35)
+        hint = line("المنحنى طالع يعني", M("f"), "متزايدة، والمنحنى هابط يعني", M("f"), "متناقصة", size=29)
+        hint[2].set_color(GREEN_C)
+        hint[4].set_color(RED_C)
+        self.put(hint, ANSWER_TOP - 2.25)
+        self.play(Write(hint), run_time=2.0)
+        self.hold(0.8)
 
         up1 = self.curve_part(-2, -1, GREEN_C)
         down = self.curve_part(-1, 1, RED_C)
         up2 = self.curve_part(1, 2, GREEN_C)
         rider = Dot(c2p(-2, -2), radius=0.11, color=ORANGE_C).set_z_index(4)
+        self.say("p1_07b")
         self.add(rider)
         self.play(Create(up1), MoveAlongPath(rider, up1.copy()), run_time=1.1, rate_func=linear)
         self.play(Write(l1[:3]), run_time=0.9)
+        self.say("p1_07c")
         self.play(Create(down), MoveAlongPath(rider, down.copy()), run_time=1.6, rate_func=linear)
         self.play(Write(l2), run_time=1.2)
+        self.say("p1_07d")
         self.play(Create(up2), MoveAlongPath(rider, up2.copy()), run_time=1.1, rate_func=linear)
         self.play(Write(l1[3:]), run_time=0.8)
         self.marks += [up1, down, up2]
         self.play(FadeOut(rider), run_time=0.3)
-        self.wait(1.7)
+        self.hold(1.7)
 
         # variation table (the f'(x) row is filled in question 5)
-        self.play(FadeOut(l1), FadeOut(l2), run_time=0.5)
-        self.answer_mobs = [m for m in self.answer_mobs if m not in (l1, l2)]
+        self.say("p1_07e")
+        self.play(FadeOut(l1), FadeOut(l2), FadeOut(hint), run_time=0.5)
+        self.answer_mobs = [m for m in self.answer_mobs if m not in (l1, l2, hint)]
         table = MathTable(
             ["-2", "-1", "1", "2"],
             [
@@ -389,15 +429,16 @@ class Part1GraphicalReading(BrandScene):
         var = table.contents[1]
         self.play(Create(table.grid), Write(table.x_label), Write(table.labels[1]), run_time=1.0)
         self.play(LaggedStart(*[FadeIn(v, shift=DOWN * 0.15) for v in table.x_vals], lag_ratio=0.2), run_time=0.9)
+        self.play(FadeIn(var.values[0], scale=0.6), run_time=0.4)
+        self.say("p1_07f")
         for j in range(3):
-            if j == 0:
-                self.play(FadeIn(var.values[0], scale=0.6), run_time=0.4)
             self.play(GrowArrow(var.arrows[j]), run_time=0.7)
             self.play(FadeIn(var.values[j + 1], scale=0.6), run_time=0.4)
-        self.wait(2.5)
+        self.hold(2.5, 1.0)
 
     def q5_derivative_sign(self):
         self.step(5)
+        self.say("p1_08")
         # keep the table, change the title
         old_chip = self.answer_mobs[0]
         chip = number_chip(5, "إشارة", M("f'(x)"))
@@ -409,8 +450,9 @@ class Part1GraphicalReading(BrandScene):
         r1[2].set_color(GREEN_C)
         r1[6].set_color(RED_C)
         self.put(r1, ANSWER_TOP - 0.62)
+        self.say("p1_08b")
         self.play(Write(r1), run_time=2.0)
-        self.wait(0.8)
+        self.hold(0.8)
 
         # horizontal tangents at the extrema -> f'(-1) = f'(1) = 0
         hts = VGroup(
@@ -422,22 +464,26 @@ class Part1GraphicalReading(BrandScene):
             tex(r"f'(1)=0", size=26, color=PURPLE).move_to(c2p(1.75, -2.6)),
         )
         exts = VGroup(self.dot(-1, 2, PURPLE), self.dot(1, -2, PURPLE))
+        self.say("p1_08c")
         self.play(Create(hts), FadeIn(exts, scale=0.5), run_time=0.9)
         self.play(Write(zl), run_time=0.9)
         self.marks += [hts, zl, exts]
 
         t = self.table
         sign = t.contents[0]
+        self.say("p1_08d")
         self.play(Write(t.labels[0]), run_time=0.5)
         self.play(LaggedStart(*[FadeIn(s, scale=0.6) for s in sign], lag_ratio=0.35), run_time=2.0)
         row_box = highlight_box(VGroup(t.labels[0], sign), PURPLE, buff=0.06)
         self.answer_mobs.append(row_box)
         self.play(Create(row_box), run_time=0.6)
-        self.wait(3)
+        self.hold(3, 1.0)
         self.clear_marks()
 
     def q6_derivative_numbers(self):
         self.step(6)
+        self.clear_answer()
+        self.say("p1_09")
         self.new_answer(6, "العددان المشتقان")
         s = 30
         # f'(1)
@@ -452,9 +498,10 @@ class Part1GraphicalReading(BrandScene):
         self.put_center(r1, ANSWER_TOP - 1.27)
         b1 = highlight_box(r1, PURPLE)
         self.answer_mobs.append(b1)
+        self.say("p1_09b")
         self.play(Write(r1), Create(b1), run_time=1.0)
         self.marks += [ht, a_dot, a_lab]
-        self.wait(1.5)
+        self.hold(1.5)
 
         # f'(0) = slope of (T) through O(0;0) and B(1;-3)
         b_line = VGroup(
@@ -467,6 +514,7 @@ class Part1GraphicalReading(BrandScene):
         b_dot = self.dot(1, -3, GOLD)
         b_lab = tex(r"B", size=28, color=GOLD).next_to(c2p(1, -3), RIGHT, buff=0.14)
         o_dot = self.dot(0, 0, GOLD)
+        self.say("p1_09c")
         self.play(Create(glow), GrowFromCenter(o_dot), GrowFromCenter(b_dot), FadeIn(b_lab), run_time=1.0)
         self.play(Write(b_line[0]), run_time=1.3)
         self.play(Write(b_line[1]), run_time=1.3)
@@ -477,6 +525,7 @@ class Part1GraphicalReading(BrandScene):
                      max_tip_length_to_length_ratio=0.12, tip_length=0.18)
         run_l = tex("+1", size=28, color=GREEN_C).next_to(run, UP, buff=0.08)
         rise_l = tex("-3", size=28, color=RED_C).next_to(rise, RIGHT, buff=0.1).shift(UP * 0.5)
+        self.say("p1_09d")
         self.play(GrowArrow(run), FadeIn(run_l), run_time=0.7)
         self.play(GrowArrow(rise), FadeIn(rise_l), run_time=0.8)
         self.marks += [glow, b_dot, b_lab, o_dot, run, rise, run_l, rise_l]
@@ -484,16 +533,20 @@ class Part1GraphicalReading(BrandScene):
         calc = tex(r"f'(0)=\frac{y_B-y_O}{x_B-x_O}=\frac{-3-0}{1-0}=-3", size=40)
         calc[0][-2:].set_color(GOLD)
         self.put_center(calc, ANSWER_TOP - 3.42)
+        self.say("p1_09e")
         self.play(Write(calc), run_time=2.2)
         b2 = highlight_box(calc, GOLD, buff=0.12)
         self.answer_mobs.append(b2)
+        self.say("p1_09f")
         self.play(Create(b2), run_time=0.6)
-        self.wait(3)
+        self.hold(3, 1.0)
         self.clear_marks()
 
     def q7_tangent(self):
         self.step(7)
-        self.new_answer(7, "معادلة المماس", )
+        self.clear_answer()
+        self.say("p1_10")
+        self.new_answer(7, "معادلة المماس")
         s = 31
         l1 = line("معادلة المماس عند النقطة ذات الفاصلة", M("a"), "هي:", size=s)
         self.put(l1, ANSWER_TOP - 0.66)
@@ -502,14 +555,17 @@ class Part1GraphicalReading(BrandScene):
         fb = highlight_box(formula, PURPLE)
         self.answer_mobs.append(fb)
         self.play(Write(l1), run_time=1.6)
+        self.say("p1_10b")
         self.play(Write(formula), Create(fb), run_time=1.4)
-        self.wait(1)
+        self.hold(1)
 
         l2 = line("من أجل", M("a=0"), ":", M(r"y=f'(0)(x-0)+f(0)"), size=s)
         self.put(l2, ANSWER_TOP - 2.05)
+        self.say("p1_10c")
         self.play(Write(l2), run_time=1.6)
         l3 = tex(r"y=-3(x-0)+0", size=40)
         self.put_center(l3, ANSWER_TOP - 2.72)
+        self.say("p1_10d")
         self.play(Write(l3), run_time=1.2)
         final = tex(r"(T):\ y=-3x", size=46, color=GOLD)
         self.put_center(final, ANSWER_TOP - 3.5)
@@ -517,14 +573,16 @@ class Part1GraphicalReading(BrandScene):
         self.answer_mobs.append(b)
         glow = self.tangent.copy().set_stroke(GOLD, 10, opacity=0.5)
         eq_on_graph = tex(r"y=-3x", size=28, color=GOLD).next_to(self.t_label, RIGHT, buff=0.15)
+        self.say("p1_10e")
         self.play(Write(final), Create(b), Create(glow), FadeIn(eq_on_graph), run_time=1.4)
         self.marks += [glow, eq_on_graph]
-        self.wait(3.5)
+        self.hold(3.5, 1.0)
         self.clear_marks()
 
     def ending(self):
         self.step(8)
         self.clear_answer()
+        self.say("p1_11")
         self.section = None
         self.clear_content()
         self.outro("يتبع: الجزء الثاني ـ دالة ناطقة")

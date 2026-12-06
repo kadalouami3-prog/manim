@@ -1,3 +1,5 @@
 media/
 output/
 __pycache__/
+voice/raw/
+voice/clips/

@@ -45,7 +45,18 @@ $g(x)=\dfrac{x^2+x+1}{x+1}$ على $\mathbb{R}-\{-1\}$:
 manim -r 540,960 --fps 15 part1_graphical_reading.py Part1GraphicalReading
 ```
 
+## التعليق الصوتي
+
+- ضع التسجيل في `voice/raw/part1.opus` (أي صيغة يقرأها ffmpeg) و `voice/raw/part2.<ext>`.
+- `voice/partN_cuts.json` يحدد بداية كل مقطع في التسجيل (بالثواني). `voice_prepare.py` ينقّي الصوت
+  (تنقيص الضجيج وتسوية المستوى) ويقطعه عند أقرب سكتة، ثم يكتب `voice/clips/partN/manifest.json`.
+- في المشهد، `self.say("p1_04c")` يبدأ المقطع مع الحركة التي تليه، والحركة الموالية تنتظر حتى ينتهي الصوت.
+- بدون تسجيل يخرج الفيديو صامتا بوقفات القراءة العادية.
+- التسجيلات والمقاطع لا تُرفع إلى git (`voice/raw/` و `voice/clips/` في `.gitignore`).
+
 ## الملفات
 - `brand.py` — القالب: الخلفية، الترويسة، الشعار، البطاقات، نقاط التقدّم، جداول الإشارة والتغيّرات.
 - `part1_graphical_reading.py`، `part2_rational_function.py` — المشهدان.
-- `render.sh` — توليد الجزأين ودمجهما.
+- `voice_prepare.py` — تنقية التسجيل وقطعه إلى مقاطع.
+- `voiceover_script.md` — نص التعليق الصوتي.
+- `render.sh` — تحضير الصوت، توليد الجزأين ودمجهما.

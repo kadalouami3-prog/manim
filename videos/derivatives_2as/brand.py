@@ -481,15 +481,85 @@ class BrandScene(Scene):
         self.play(self.dots.step(k))
 
     # ------------------------------------------------------------------
+    # Voice-over
+    # ------------------------------------------------------------------
+    # Path of the manifest written by voice_prepare.py (clip id -> wav, duration).
+    # Without it the scene renders silently with its own reading pauses.
+    voice_manifest: str | None = None
+
+    def _voice(self) -> dict[str, tuple[str, float]]:
+        if not hasattr(self, "_voice_clips"):
+            self._voice_clips = {}
+            self._voice_free = 0.0
+            p = Path(self.voice_manifest) if self.voice_manifest else None
+            if p is not None and p.exists():
+                import json
+
+                data = json.loads(p.read_text())
+                for k, v in data["clips"].items():
+                    self._voice_clips[k] = (str((p.parent / v["file"]).resolve()), float(v["dur"]))
+        return self._voice_clips
+
+    @property
+    def has_voice(self) -> bool:
+        return bool(self._voice())
+
+    def voice_sync(self, extra: float = 0.0):
+        """Wait until the clip that is playing has finished."""
+        if not self.has_voice:
+            return
+        dt = self._voice_free + extra - float(self.renderer.time)
+        if dt > 1 / 30:
+            self.wait(dt)
+
+    def say(self, clip: str):
+        """Start a voice clip now, after the previous one has finished."""
+        clips = self._voice()
+        if not clips:
+            return
+        if clip not in clips:
+            logger.warning(f"voice clip {clip} not found")
+            return
+        self.voice_sync()
+        path, dur = clips[clip]
+        if not hasattr(self, "_voice_played"):
+            self._voice_played = []
+        self._voice_played.append(clip)
+        self.mark_clip(clip)
+        self.add_sound(path)
+        self._voice_free = float(self.renderer.time) + dur
+
+    def hold(self, t: float, voiced: float = 0.3):
+        """Reading pause: t seconds when silent; with a voice, let it finish then breathe."""
+        if self.has_voice:
+            self.voice_sync()
+            if voiced > 0:
+                self.wait(min(t, voiced))
+        else:
+            self.wait(t)
+
+    # ------------------------------------------------------------------
     # Timeline (used to line up the voice-over)
     # ------------------------------------------------------------------
     def mark(self, name: str):
         """Remember when a voice-over segment starts (seconds from the start)."""
+        self.voice_sync()
         if not hasattr(self, "timeline"):
             self.timeline = {}
         self.timeline[name] = round(float(self.renderer.time), 2)
 
+    def mark_clip(self, clip: str):
+        if not hasattr(self, "timeline"):
+            self.timeline = {}
+        self.timeline.setdefault("_clips", {})[clip] = round(float(self.renderer.time), 3)
+
     def tear_down(self):
+        if self.has_voice:
+            played = getattr(self, "_voice_played", [])
+            unused = [c for c in self._voice() if c not in played]
+            twice = sorted({c for c in played if played.count(c) > 1})
+            if unused or twice:
+                logger.warning(f"voice clips unused: {unused}, played twice: {twice}")
         if getattr(self, "timeline", None):
             import json
 
@@ -554,7 +624,8 @@ class BrandScene(Scene):
         self.play(Write(thanks), run_time=1.2)
         self.play(FadeIn(msg, shift=UP * 0.2), FadeIn(follow, shift=UP * 0.2), run_time=0.8)
         self.play(Indicate(self.insta, color=GOLD, scale_factor=1.06), run_time=1.2)
-        self.wait(2.5)
+        self.voice_sync()
+        self.wait(2.0)
 
     def clear_content(self, *keep, run_time: float = 0.7):
         """Fade out everything except the template (and the given mobjects)."""
